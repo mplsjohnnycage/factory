@@ -1,0 +1,16 @@
+{
+  "status": "verified",
+  "issue": "Invoice total drops cents",
+  "baseline": {
+    "exit": 1,
+    "stdout": ""
+  },
+  "files": {
+    "app.py": "e4eab1a84e9e829eb116ecd4317be801ad277560c8b5c69bf990d25003ddb248",
+    "test_receipt.py": "cf8d402139c63c967f41577934c0465a5b3ea9ad4ee4921bc0338106b9921a10"
+  },
+  "verification": {
+    "exit": 0,
+    "stdout": "3 assertions passed"
+  }
+}
