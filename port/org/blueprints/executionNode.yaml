@@ -1,0 +1,160 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:36:03.367Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: executionNode
+mirrorProperties: {}
+relations:
+  fleet:
+    description: 'Part of fleet: traverse from this Execution Node to its executionFleet to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Required relation. '
+    many: false
+    required: true
+    target: executionFleet
+    title: Part of fleet
+  hostedOnVm:
+    description: 'Hosted on Freestyle VM: traverse from this Execution Node to its freestyleVm to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: freestyleVm
+    title: Hosted on Freestyle VM
+  managedByPanel:
+    description: 'Managed by panel VM: traverse from this Execution Node to its freestyleVm to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: freestyleVm
+    title: Managed by panel VM
+  managedByProvider:
+    description: 'Managed by provider (ServerOS primary): traverse from this Execution Node to its executionProvider to resolve
+      ownership, placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not
+      none.'
+    many: false
+    required: false
+    target: executionProvider
+    title: Managed by provider (ServerOS primary)
+  sandboxEnvironment:
+    description: 'Sandbox environment (api-executor/ephemeral): traverse from this Execution Node to its sandboxEnvironment
+      to resolve ownership, placement, dependency or blast radius before acting. Single target. Optional; absence means unknown,
+      not none.'
+    many: false
+    required: false
+    target: sandboxEnvironment
+    title: Sandbox environment (api-executor/ephemeral)
+schema:
+  properties:
+    arch:
+      description: Arch of this Execution Node. Synced from the provider/integration or set by a governed Port workflow; treat
+        as observed state, recheck before acting.
+      title: Arch
+      type: string
+    connectionMode:
+      description: 'Connection mode of this Execution Node. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting. Values: serveros-daemon, api-executor, ssh. Set by provider
+        sync or governed workflow, not free text.'
+      enum:
+      - serveros-daemon
+      - api-executor
+      - ssh
+      title: Connection mode
+      type: string
+    daemonVersion:
+      description: Daemon version of this Execution Node. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Daemon version
+      type: string
+    health:
+      description: 'Health of this Execution Node. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: online, offline, unknown. observed health; offline/stale means
+        do not dispatch until rechecked; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - online
+      - offline
+      - unknown
+      title: Health
+      type: string
+    hostname:
+      description: Hostname of this Execution Node. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Hostname
+      type: string
+    jobClassesAllowed:
+      description: Job classes allowed of this Execution Node. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      title: Job classes allowed
+      type: array
+    lastSeenAt:
+      description: Last seen of this Execution Node. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Last seen
+      type: string
+    lastSyncedAt:
+      description: Last sync of this Execution Node. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Last sync
+      type: string
+    os:
+      description: OS of this Execution Node. Synced from the provider/integration or set by a governed Port workflow; treat
+        as observed state, recheck before acting.
+      title: OS
+      type: string
+    providerMachineId:
+      description: Provider machine id of this Execution Node. External provider identifier, copied exactly from the provider;
+        not a Port entity relation.
+      title: Provider machine id
+      type: string
+    substrate:
+      description: 'Substrate of this Execution Node. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: freestyle-vm, docker-sandbox, instabox, local-pc-linux-guest,
+        vps, pi, other. Set by provider sync or governed workflow, not free text.'
+      enum:
+      - freestyle-vm
+      - docker-sandbox
+      - instabox
+      - local-pc-linux-guest
+      - vps
+      - pi
+      - other
+      title: Substrate
+      type: string
+    syncStatus:
+      description: 'Sync status of this Execution Node. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: live, stale, missing, held. sync state; stale/failed means
+        catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      - held
+      title: Sync status
+      type: string
+    trustTier:
+      description: 'Trust tier of this Execution Node. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: guarded-host, production, staging, sacrificial. Set by provider
+        sync or governed workflow, not free text.'
+      enum:
+      - guarded-host
+      - production
+      - staging
+      - sacrificial
+      title: Trust tier
+      type: string
+  required:
+  - providerMachineId
+  - hostname
+  - substrate
+  - connectionMode
+  - trustTier
+  - health
+  - os
+  - arch
+  - daemonVersion
+  - lastSeenAt
+  - jobClassesAllowed
+  - lastSyncedAt
+  - syncStatus
+title: Execution Node
+updatedAt: '2026-12-29T19:22:16.495Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

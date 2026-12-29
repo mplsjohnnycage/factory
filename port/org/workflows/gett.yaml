@@ -1,0 +1,99 @@
+count: 1
+provider: gett
+workflows:
+- allowAnyoneToViewRuns: false
+  category: ''
+  connections:
+  - description: null
+    sourceIdentifier: trigger
+    targetIdentifier: webhook_33ac868f05fe4c21
+  createdAt: '2026-12-25T23:45:59.282Z'
+  createdBy: user_WoDXLqoJZfRpqTyj
+  description: Fixed public synthetic coding proof only. Archil Free and explicitly free OpenCode; no repository credentials,
+    no user-supplied command and no production dispatch.
+  icon: ''
+  identifier: gett_upp_factory_open_code_free_qa
+  nodes:
+  - config:
+      contexts:
+      - 'on': SELF_SERVICE_HUB
+        visible: false
+      permissions: {}
+      published: true
+      type: SELF_SERVE_TRIGGER
+      userInputs:
+        properties: {}
+        required: []
+    description: null
+    icon: null
+    identifier: trigger
+    links: []
+    testOutputs: null
+    title: Run fixed synthetic OpenCode proof
+    uid: wfn_0TiDAVv6nGdHNvnE
+    variables: {}
+    verbose: false
+  - config:
+      agent: false
+      body:
+        command: 'set -eu
+
+          D=$(mktemp -d /tmp/gettupp-opencode-proof.XXXXXX)
+
+          mkdir -p "$D/home" "$D/config" "$D/data" "$D/cache" "$D/state" "$D/work"
+
+          cd "$D"
+
+          env -i PATH="$PATH" HOME="$D/home" XDG_CACHE_HOME="$D/cache" npm install --no-audit --no-fund --no-save @opencode/cli@2.6.7
+          > "$D/install.log" 2>&1 || { printf ''OPEN_CODE_INSTALL_FAILED\n''; exit 1; }
+
+          cd "$D/work"
+
+          printf ''export const sum = (a,b) => a-b;\n'' > sum.mjs
+
+          cat > opencode.json <<''EOF''
+
+          {"$schema":"https://opencode.ai/config.json","model":"opencode/deepseek-v4.1-flash-free","permissions":[{"action":"*","resource":"*","effect":"deny"},{"action":"read","resource":"sum.mjs","effect":"allow"},{"action":"edit","resource":"sum.mjs","effect":"allow"},{"action":"external_directory","resource":"*","effect":"deny"}]}
+
+          EOF
+
+          B="$D/node_modules/.bin/opencode"
+
+          env -i PATH="$PATH" HOME="$D/home" XDG_CONFIG_HOME="$D/config" XDG_DATA_HOME="$D/data" XDG_CACHE_HOME="$D/cache"
+          XDG_STATE_HOME="$D/state" "$B" --version
+
+          if ! env -i PATH="$PATH" HOME="$D/home" XDG_CONFIG_HOME="$D/config" XDG_DATA_HOME="$D/data" XDG_CACHE_HOME="$D/cache"
+          XDG_STATE_HOME="$D/state" timeout -k 5s 85s "$B" run --standalone --format json --model opencode/deepseek-v4.1-flash-free
+          --agent build ''Synthetic public QA only. Read sum.mjs and correct the sum function to add its two inputs. Change
+          only the minus operator to plus. No shell or other files.'' > "$D/events.ndjson" 2> "$D/error.log"; then printf
+          ''OPEN_CODE_INFERENCE_UNVERIFIED\n''; exit 1; fi
+
+          node --input-type=module -e ''import fs from "node:fs";import assert from "node:assert/strict";let code=fs.readFileSync("sum.mjs","utf8");assert.match(code,/^export
+          const sum = \(a,\s*b\) => a\s*\+\s*b;\s*$/);const {sum}=await import("./sum.mjs");assert.equal(sum(2,3),5);assert.equal(sum(-1,2),1);assert.equal(sum(0,0),0);console.log("OPEN_CODE_QA_PASS
+          tests=3 model=opencode/deepseek-v4.1-flash-free")''
+
+          sha256sum sum.mjs'
+      headers:
+        Authorization: Bearer {{ .secrets["gettupp_archil_management_api_key"] }}
+        Content-Type: application/json
+      method: POST
+      onFailure: terminate
+      onTimeout: fail
+      synchronized: true
+      type: WEBHOOK
+      url: https://control.green.us-east-1.aws.prod.archil.com/api/exec
+    description: One bounded zero-cost execution against a disposable synthetic one-file workspace. No input-controlled command.
+    icon: null
+    identifier: webhook_33ac868f05fe4c21
+    links: []
+    testOutputs: null
+    title: Run OpenCode free model on synthetic fixture
+    uid: wfn_lKw7vDN2T4Eh9DdM
+    variables: {}
+    verbose: false
+  orgId: org_gorbjlcdS2vByAui
+  title: GettUpp Factory OpenCode Free QA
+  uid: wf_YuXnXyjw8xi0lM1N
+  updatedAt: '2026-12-25T23:45:59.282Z'
+  updatedBy: user_WoDXLqoJZfRpqTyj
+  workflowVersionIdentifier: wfv_x5MmFpg7m92NhtzZ

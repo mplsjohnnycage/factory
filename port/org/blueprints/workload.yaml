@@ -1,0 +1,35 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:36.959Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+icon: Deployment
+identifier: workload
+mirrorProperties: {}
+ownership:
+  path: service
+  type: Inherited
+relations:
+  environment:
+    description: 'Runs in environment: traverse from this Workload to its environment to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: environment
+    title: Runs in environment
+  service:
+    description: 'Depends on service: traverse from this Workload to its service to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: service
+    title: Depends on service
+schema:
+  properties:
+    version:
+      description: The version of the running service in this environment
+      title: Version
+      type: string
+  required: []
+title: Workload
+updatedAt: '2026-12-29T19:25:10.168Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

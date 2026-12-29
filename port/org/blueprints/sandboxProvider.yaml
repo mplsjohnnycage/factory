@@ -1,0 +1,83 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:38:07.494Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: sandboxProvider
+mirrorProperties: {}
+relations: {}
+schema:
+  properties:
+    apiBase:
+      description: API base of this Sandbox Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: API base
+      type: string
+    authMethod:
+      description: Auth method of this Sandbox Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Auth method
+      type: string
+    kind:
+      description: 'Kind of this Sandbox Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: freestyle, vercel-sandbox, docker-cloud, instabox, sprites,
+        codespaces, e2b, serveros, other. category of this entity; determines which workflows and guardrails apply; Set by
+        provider sync or governed workflow, not free text.'
+      enum:
+      - freestyle
+      - vercel-sandbox
+      - docker-cloud
+      - instabox
+      - sprites
+      - codespaces
+      - e2b
+      - serveros
+      - other
+      title: Kind
+      type: string
+    limits:
+      description: Limits of this Sandbox Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Limits
+      type: string
+    pricing:
+      description: Pricing of this Sandbox Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Pricing
+      type: string
+    role:
+      description: 'freestyle=host-management-only for ServerOS panel/node VMs. serveros=primary-execution. Values: primary-execution,
+        host-management-only, sandbox, other. role in Johnny''s model; primary-execution may run jobs, host-management-only
+        may only wake/pause/list ServerOS host VMs; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - primary-execution
+      - host-management-only
+      - sandbox
+      - other
+      title: Role
+      type: string
+    scopeNote:
+      description: Scope note of this Sandbox Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Scope note
+      type: string
+    secretNames:
+      description: Secret names of this Sandbox Provider. NAME/reference only, never a secret value; value lives in Port secrets/provider
+        vault.
+      title: Secret names
+      type: array
+    status:
+      description: 'Status of this Sandbox Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: active, blocked, held-no-access, unknown. current state; agents
+        must check it before acting and never assume a stale value is live; Set by provider sync or governed workflow, not
+        free text.'
+      enum:
+      - active
+      - blocked
+      - held-no-access
+      - unknown
+      title: Status
+      type: string
+  required: []
+title: Sandbox Provider
+updatedAt: '2026-12-29T19:24:34.380Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

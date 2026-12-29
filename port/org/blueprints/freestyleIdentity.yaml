@@ -1,0 +1,69 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:35:57.780Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: freestyleIdentity
+mirrorProperties: {}
+relations:
+  grantedVms:
+    description: 'Hosted on: traverse from this Freestyle Identity to its freestyleVm to resolve ownership, placement, dependency
+      or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: freestyleVm
+    title: Hosted on
+  provider:
+    description: 'Provided by: traverse from this Freestyle Identity to its sandboxProvider to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Required relation. '
+    many: false
+    required: true
+    target: sandboxProvider
+    title: Provided by
+schema:
+  properties:
+    grantCount:
+      description: VM grants of this Freestyle Identity. Numeric measure agents may compare/threshold; check units in the
+        title and freshness before deciding.
+      title: VM grants
+      type: number
+    lastSyncedAt:
+      description: Last sync of this Freestyle Identity. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Last sync
+      type: string
+    managed:
+      description: Provider-managed (cannot delete) of this Freestyle Identity. Binary flag agents may use directly as a condition.
+      title: Provider-managed (cannot delete)
+      type: boolean
+    providerIdentityId:
+      description: Identity id of this Freestyle Identity. External provider identifier, copied exactly from the provider;
+        not a Port entity relation.
+      title: Identity id
+      type: string
+    syncStatus:
+      description: 'Sync status of this Freestyle Identity. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting. Values: live, stale, missing, held. sync state; stale/failed
+        means catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      - held
+      title: Sync status
+      type: string
+    tokenCount:
+      description: Access tokens (count only) of this Freestyle Identity. NAME/reference only, never a secret value; value
+        lives in Port secrets/provider vault.
+      title: Access tokens (count only)
+      type: number
+  required:
+  - providerIdentityId
+  - managed
+  - grantCount
+  - tokenCount
+  - lastSyncedAt
+  - syncStatus
+title: Freestyle Identity
+updatedAt: '2026-12-29T19:22:27.067Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

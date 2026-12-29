@@ -1,0 +1,81 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:36:17.309Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: nodeMonitor
+mirrorProperties: {}
+relations:
+  node:
+    description: 'Runs on node: traverse from this Node Monitor to its executionNode to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Required relation. '
+    many: false
+    required: true
+    target: executionNode
+    title: Runs on node
+  service:
+    description: 'Depends on service: traverse from this Node Monitor to its nodeService to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: nodeService
+    title: Depends on service
+schema:
+  properties:
+    kind:
+      description: Kind of this Node Monitor. Synced from the provider/integration or set by a governed Port workflow; treat
+        as observed state, recheck before acting.
+      title: Kind
+      type: string
+    lastAlertAt:
+      description: Last alert of this Node Monitor. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Last alert
+      type: string
+    lastSyncedAt:
+      description: Last sync of this Node Monitor. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Last sync
+      type: string
+    providerMonitorId:
+      description: Provider monitor id of this Node Monitor. External provider identifier, copied exactly from the provider;
+        not a Port entity relation.
+      title: Provider monitor id
+      type: string
+    status:
+      description: 'Status of this Node Monitor. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: ok, alerting, disabled, unknown. current state; agents must
+        check it before acting and never assume a stale value is live; Set by provider sync or governed workflow, not free
+        text.'
+      enum:
+      - ok
+      - alerting
+      - disabled
+      - unknown
+      title: Status
+      type: string
+    syncStatus:
+      description: 'Sync status of this Node Monitor. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: live, stale, missing, held. sync state; stale/failed means
+        catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      - held
+      title: Sync status
+      type: string
+    threshold:
+      description: Threshold of this Node Monitor. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Threshold
+      type: string
+  required:
+  - providerMonitorId
+  - kind
+  - status
+  - lastSyncedAt
+  - syncStatus
+title: Node Monitor
+updatedAt: '2026-12-29T19:24:13.828Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

@@ -1,0 +1,117 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:38:16.643Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: DefaultProperty
+identifier: deliveryProject
+mirrorProperties: {}
+relations:
+  branches:
+    description: 'Database branches: traverse delivery project to neonBranch for ownership/dependency/blast radius.'
+    many: true
+    required: false
+    target: neonBranch
+    title: Database branches
+  budget:
+    description: 'Charged against budget: traverse from this Delivery Project to its budget to resolve ownership, placement,
+      dependency or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: budget
+    title: Charged against budget
+  databases:
+    description: 'Databases (Neon): traverse delivery project to neonProject for ownership/dependency/blast radius.'
+    many: true
+    required: false
+    target: neonProject
+    title: Databases (Neon)
+  devEnvironments:
+    description: 'Dev/preview environments: traverse delivery project to deploymentEnvironment for ownership/dependency/blast
+      radius.'
+    many: true
+    required: false
+    target: deploymentEnvironment
+    title: Dev/preview environments
+  executionFleet:
+    description: 'Part of fleet: traverse from this Delivery Project to its executionFleet to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: executionFleet
+    title: Part of fleet
+  executionNodes:
+    description: 'Execution nodes: traverse delivery project to executionNode for ownership/dependency/blast radius.'
+    many: true
+    required: false
+    target: executionNode
+    title: Execution nodes
+  hostingProjects:
+    description: 'Vercel projects: traverse delivery project to vercelProject for ownership/dependency/blast radius.'
+    many: true
+    required: false
+    target: vercelProject
+    title: Vercel projects
+  linearProjects:
+    description: 'Linear projects: traverse delivery project to linearProject for ownership/dependency/blast radius.'
+    many: true
+    required: false
+    target: linearProject
+    title: Linear projects
+  neonDatabases:
+    description: Delivery project -> neonDatabase entities it uses; blast radius before branch/project delete.
+    many: true
+    required: false
+    target: neonDatabase
+    title: Databases (Neon DB)
+  repositories:
+    description: 'Source repos: traverse delivery project to githubRepository for ownership/dependency/blast radius.'
+    many: true
+    required: false
+    target: githubRepository
+    title: Source repos
+schema:
+  properties:
+    criticality:
+      description: 'Values: low, medium, high, critical. Drives approval strictness and pause priority under budget pressure.'
+      enum:
+      - low
+      - medium
+      - high
+      - critical
+      enumColors:
+        critical: red
+        high: yellow
+        low: lightGray
+        medium: blue
+      title: Criticality
+      type: string
+    description:
+      description: Description of this Delivery Project. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Description
+      type: string
+    kind:
+      description: 'Values: client=client delivery; product=own product; factory=factory/platform build; internal=internal
+        tooling; experiment=throwaway/prototype; unknown.'
+      enum:
+      - client
+      - product
+      - factory
+      - internal
+      - experiment
+      - unknown
+      title: Kind
+      type: string
+    slug:
+      description: Stable delivery-project slug used in identifiers/URLs.
+      title: Slug
+      type: string
+    status:
+      description: Status of this Delivery Project. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Status
+      type: string
+  required: []
+title: Delivery Project
+updatedAt: '2026-12-29T20:57:22.590Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

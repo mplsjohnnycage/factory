@@ -1,0 +1,70 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-24T11:01:13.339Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: Database
+identifier: gettupp_neon_backend
+mirrorProperties: {}
+relations: {}
+schema:
+  properties:
+    active_count:
+      description: Active Count of this GettUpp Neon Backend. Numeric measure agents may compare/threshold; check units in
+        the title and freshness before deciding.
+      title: Active Count
+      type: number
+    branch_id:
+      description: Branch ID of this GettUpp Neon Backend. External provider identifier, copied exactly from the provider;
+        not a Port entity relation.
+      title: Branch ID
+      type: string
+    database:
+      description: Database of this GettUpp Neon Backend. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Database
+      type: string
+    observed_at:
+      description: Observed At of this GettUpp Neon Backend. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      format: date-time
+      title: Observed At
+      type: string
+    project_id:
+      description: Project ID of this GettUpp Neon Backend. External provider identifier, copied exactly from the provider;
+        not a Port entity relation.
+      title: Project ID
+      type: string
+    provider:
+      description: Provider of this GettUpp Neon Backend. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Provider
+      type: string
+    ready_count:
+      description: Ready Count of this GettUpp Neon Backend. Numeric measure agents may compare/threshold; check units in
+        the title and freshness before deciding.
+      title: Ready Count
+      type: number
+    request_count:
+      description: Request Count of this GettUpp Neon Backend. Numeric measure agents may compare/threshold; check units in
+        the title and freshness before deciding.
+      title: Request Count
+      type: number
+    rule_count:
+      description: Rule Count of this GettUpp Neon Backend. Numeric measure agents may compare/threshold; check units in the
+        title and freshness before deciding.
+      title: Rule Count
+      type: number
+    state:
+      description: State of this GettUpp Neon Backend. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: State
+      type: string
+    transition_count:
+      description: Transition Count of this GettUpp Neon Backend. Numeric measure agents may compare/threshold; check units
+        in the title and freshness before deciding.
+      title: Transition Count
+      type: number
+  required: []
+title: GettUpp Neon Backend
+updatedAt: '2026-12-29T19:22:48.810Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

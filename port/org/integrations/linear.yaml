@@ -1,0 +1,250 @@
+_id: integration_aAOxIMJzTYLmOxr9
+_orgId: org_gorbjlcdS2vByAui
+actionsProcessingEnabled: true
+arePortResourcesInitialized: true
+changelogDestination: {}
+clientId: ''
+config:
+  createMissingRelatedEntities: true
+  deleteDependentEntities: true
+  enableMergeEntity: true
+  entityDeletionThreshold: 0.9
+  resources:
+  - kind: team
+    port:
+      entity:
+        mappings:
+          blueprint: '"linearTeam"'
+          identifier: .id
+          properties:
+            description: .description
+            key: .key
+            url: '"https://linear.app/" + .organization.urlKey + "/team/" + .key'
+            workspaceName: .organization.name
+          relations:
+            members: '[.members.nodes[].id]'
+            parentTeam: .parent.key
+            subTeams: '[.children[].key]'
+          title: .name
+    selector:
+      query: 'true'
+  - kind: label
+    port:
+      entity:
+        mappings:
+          blueprint: '"linearLabel"'
+          identifier: .id
+          properties:
+            isGroup: .isGroup
+          relations:
+            childLabels: '[.children.edges[].node.id]'
+            parentLabel: .parent.id
+          title: .name
+    selector:
+      query: 'true'
+  - kind: issue
+    port:
+      entity:
+        mappings:
+          blueprint: '"linearIssue"'
+          identifier: .identifier
+          properties:
+            assignee: .assignee.email
+            created: .createdAt
+            creator: .creator.email
+            priority: .priorityLabel
+            status: .state.name
+            updated: .updatedAt
+            url: .url
+          relations:
+            labels: .labelIds
+            parentIssue: .parent.identifier
+            team: .team.id
+            workflowState: .state.id
+          title: .title
+    selector:
+      query: 'true'
+  - kind: document
+    port:
+      entity:
+        mappings:
+          blueprint: '"linearDocument"'
+          identifier: .id
+          properties:
+            content: .content
+            created: .createdAt
+            creator: .creator.email
+            cycle: .cycle.number
+            initiative: .initiative.name
+            owner: .owner.email
+            parentType: if .project then "project" elif .issue then "issue" elif .team then "team" elif .initiative then "initiative"
+              elif .cycle then "cycle" elif .release then "release" else null end
+            project: .project.name
+            slugId: .slugId
+            summary: .summary
+            updated: .updatedAt
+            url: .url
+          relations:
+            issue: .issue.identifier
+            team: .team.id
+          title: .title
+    selector:
+      query: 'true'
+  - kind: user
+    port:
+      entity:
+        mappings:
+          blueprint: '"linearUser"'
+          identifier: .id
+          properties:
+            active: .active
+            admin: .admin
+            created: .createdAt
+            email: .email
+            guest: .guest
+            name: .name
+            title: .title
+            updated: .updatedAt
+            url: .url
+          relations:
+            teams: '[.teamMemberships.nodes[].team.id]'
+          title: .displayName // .name
+    selector:
+      query: 'true'
+  - kind: project
+    port:
+      entity:
+        mappings:
+          blueprint: '"linearProject"'
+          identifier: .id
+          properties:
+            created: .createdAt
+            description: .description
+            health: .health
+            lead: .lead.email
+            priority: .priorityLabel
+            progress: .progress
+            startDate: .startDate
+            status: .status.name
+            targetDate: .targetDate
+            updated: .updatedAt
+            url: .url
+          relations:
+            leadUser: .lead.id
+            teams: '[.teams.nodes[].id]'
+          title: .name
+    selector:
+      query: 'true'
+  - kind: initiative
+    port:
+      entity:
+        mappings:
+          blueprint: '"linearInitiative"'
+          identifier: .id
+          properties:
+            completedAt: .completedAt
+            created: .createdAt
+            creator: .creator.email
+            description: .description
+            health: .health
+            owner: .owner.email
+            priority: .priority
+            slugId: .slugId
+            startedAt: .startedAt
+            status: .status
+            targetDate: if .targetDate then (.targetDate | if test("T") then . else . + "T00:00:00Z" end) else null end
+            updated: .updatedAt
+            url: .url
+          relations:
+            leadTeam: .leadTeam.key
+            ownerUser: .owner.id
+            parentInitiative: .parentInitiative.id
+            projects: '[.projects.nodes[].id]'
+            subInitiatives: '[.subInitiatives.nodes[].id]'
+          title: .name
+    selector:
+      query: 'true'
+  - kind: workflow-state
+    port:
+      entity:
+        mappings:
+          blueprint: '"linearWorkflowState"'
+          identifier: .id
+          properties:
+            color: .color
+            created: .createdAt
+            description: .description
+            position: .position
+            type: .type
+            updated: .updatedAt
+          relations:
+            team: .team.id
+          title: .name
+    selector:
+      query: 'true'
+  - kind: cycle
+    port:
+      entity:
+        mappings:
+          blueprint: '"linearCycle"'
+          identifier: .id
+          properties:
+            completedAt: .completedAt
+            created: .createdAt
+            description: .description
+            endsAt: .endsAt
+            isActive: .isActive
+            isFuture: .isFuture
+            isPast: .isPast
+            number: .number
+            progress: .progress
+            startsAt: .startsAt
+            updated: .updatedAt
+          relations:
+            team: .team.id
+          title: .name // "Cycle " + (.number | tostring)
+    selector:
+      query: 'true'
+createPortResourcesOrigin: Default
+createdAt: '2026-12-22T14:42:34.295Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: linear
+incrementalSyncEnabled: false
+ingestAttributes:
+  ingestUrl: https://ingest.getport.io
+installationAppType: linear
+installationId: linear
+installationType: Saas
+integrationType: linear
+lifecycleAttributes:
+  ingestUrl: https://ingest.getport.io/v1/lifecycle
+logAttributes:
+  ingestId: m2QFNgWIOHGGmuv3
+  ingestUrl: https://ingest.getport.io/logs/integration/m2QFNgWIOHGGmuv3
+metricAttributes:
+  ingestUrl: https://ingest.getport.io/metrics/integration/m2QFNgWIOHGGmuv3
+processingMode: dsp
+resyncState:
+  status: completed
+  updatedAt: '2026-12-29T18:42:18.074Z'
+spec:
+  appSpec:
+    actionsProcessingEnabled: true
+    incrementalSyncEnabled: false
+    liveEventsEnabled: true
+    liveEventsIngestHostname: ingest.ocean.getport.io
+    liveEventsUuid: DI3TAY0zPo43C085
+    scheduledResyncInterval: 4h
+    sendRawDataExamples: true
+  integrationSpec:
+    linearApiKey: <redacted:secret-ref-only>
+  systemSpec:
+    size: S
+statusInfo:
+  integrationStatus:
+    lastSyncedAt: '2026-12-22T14:43:01.000Z'
+    message: integration linear ready
+    status: Running
+updatedAt: '2026-12-29T18:42:18.081Z'
+updatedBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+version: 0.12.85

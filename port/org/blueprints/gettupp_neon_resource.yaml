@@ -1,0 +1,50 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-24T11:28:55.878Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: Database
+identifier: gettupp_neon_resource
+mirrorProperties: {}
+relations: {}
+schema:
+  properties:
+    branch_id:
+      description: Branch ID of this GettUpp Neon Resource. External provider identifier, copied exactly from the provider;
+        not a Port entity relation.
+      title: Branch ID
+      type: string
+    details:
+      description: Details of this GettUpp Neon Resource. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Details
+      type: object
+    kind:
+      description: Kind of this GettUpp Neon Resource. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Kind
+      type: string
+    observed_at:
+      description: Observed At of this GettUpp Neon Resource. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      format: date-time
+      title: Observed At
+      type: string
+    project_id:
+      description: Project ID of this GettUpp Neon Resource. External provider identifier, copied exactly from the provider;
+        not a Port entity relation.
+      title: Project ID
+      type: string
+    state:
+      description: State of this GettUpp Neon Resource. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: State
+      type: string
+  required:
+  - project_id
+  - kind
+  - state
+  - observed_at
+  - details
+title: GettUpp Neon Resource
+updatedAt: '2026-12-29T19:22:52.719Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

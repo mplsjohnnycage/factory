@@ -1,0 +1,89 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:36:21.899Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: factoryJob
+mirrorProperties: {}
+relations:
+  project:
+    description: 'Belongs to project: traverse from this Factory Job to its deliveryProject to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: deliveryProject
+    title: Belongs to project
+  runsOnNode:
+    description: 'Runs on node: traverse from this Factory Job to its executionNode to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: executionNode
+    title: Runs on node
+  runsOnSandbox:
+    description: 'Runs on sandbox: traverse from this Factory Job to its sandboxEnvironment to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: sandboxEnvironment
+    title: Runs on sandbox
+schema:
+  properties:
+    checkpoint:
+      description: Checkpoint of this Factory Job. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Checkpoint
+      type: string
+    executorClass:
+      description: 'Executor class of this Factory Job. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: freestyle-vm, serveros-node, docker-sandbox, instabox, other.
+        Set by provider sync or governed workflow, not free text.'
+      enum:
+      - freestyle-vm
+      - serveros-node
+      - docker-sandbox
+      - instabox
+      - other
+      title: Executor class
+      type: string
+    finishedAt:
+      description: Finished of this Factory Job. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Finished
+      type: string
+    jobClass:
+      description: Job class of this Factory Job. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Job class
+      type: string
+    proofRef:
+      description: Proof reference of this Factory Job. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Proof reference
+      type: string
+    startedAt:
+      description: Started of this Factory Job. Synced from the provider/integration or set by a governed Port workflow; treat
+        as observed state, recheck before acting.
+      title: Started
+      type: string
+    status:
+      description: 'Status of this Factory Job. Synced from the provider/integration or set by a governed Port workflow; treat
+        as observed state, recheck before acting. Values: queued, running, paused, succeeded, failed, cancelled, held. current
+        state; agents must check it before acting and never assume a stale value is live; Set by provider sync or governed
+        workflow, not free text.'
+      enum:
+      - queued
+      - running
+      - paused
+      - succeeded
+      - failed
+      - cancelled
+      - held
+      title: Status
+      type: string
+  required:
+  - executorClass
+  - jobClass
+  - status
+title: Factory Job
+updatedAt: '2026-12-29T19:22:23.847Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

@@ -1,0 +1,63 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:22:27.227Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: neonBranch
+mirrorProperties: {}
+relations:
+  parentBranch:
+    description: Branch -> parent branch it copy-on-write forked from; reset discards own changes.
+    many: false
+    required: false
+    target: neonBranch
+    title: Forked from
+  project:
+    many: false
+    required: false
+    target: neonProject
+    title: Neon project
+schema:
+  properties:
+    branchId:
+      title: Neon branch id
+      type: string
+    consoleUrl:
+      description: Neon console branch page.
+      format: url
+      title: Console URL
+      type: string
+    currentState:
+      description: ready=compute can start; archived=timeline archived, wakes/restores on use; unknown=not probed.
+      enum:
+      - ready
+      - archived
+      - unknown
+      title: Branch state
+      type: string
+    isDefault:
+      title: Default branch
+      type: boolean
+    lastSyncedAt:
+      description: Last inventory read.
+      format: date-time
+      title: Last synced
+      type: string
+    parentBranchId:
+      title: Parent branch id
+      type: string
+    protected:
+      description: 'Protected branch: delete/reset restricted.'
+      title: Protected
+      type: boolean
+    status:
+      enum:
+      - active
+      - archived
+      - unknown
+      title: Status
+      type: string
+  required:
+  - branchId
+title: Neon Branch
+updatedAt: '2026-12-29T20:57:14.786Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

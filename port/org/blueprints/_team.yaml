@@ -1,0 +1,421 @@
+aggregationProperties:
+  deployment_frequency:
+    calculationSpec:
+      averageOf: week
+      calculationBy: entities
+      func: average
+      measureTimeBy: createdAt
+    description: Average successful Production deployments per week by this team
+    query:
+      combinator: and
+      rules:
+      - operator: '='
+        property: deploymentStatus
+        value: Success
+      - operator: '='
+        property: environment
+        value: Production
+    target: deployment
+    title: Deployment Frequency (per week)
+    type: number
+  github_failed_workflow_runs_30d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Workflow runs that ended in failure in the last 30 days
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: createdAt
+        value:
+          preset: lastMonth
+      - operator: '='
+        property: conclusion
+        value: failure
+    target: githubWorkflowRun
+    title: Monthly Failed Workflow Runs
+    type: number
+  github_failed_workflow_runs_7d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Workflow runs that ended in failure in the last 7 days
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: createdAt
+        value:
+          preset: lastWeek
+      - operator: '='
+        property: conclusion
+        value: failure
+    target: githubWorkflowRun
+    title: Weekly Failed Workflow Runs
+    type: number
+  github_lead_time_for_change:
+    calculationSpec:
+      averageOf: total
+      calculationBy: property
+      func: average
+      measureTimeBy: $createdAt
+      property: cycle_time_hours
+    description: Average hours from PR creation to merge in the last 30 days
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: mergedAt
+        value:
+          preset: lastMonth
+    target: githubPullRequest
+    title: Lead Time for Changes (Hours)
+    type: number
+  github_merged_prs_last_month:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Pull requests merged in the last 30 days
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: mergedAt
+        value:
+          preset: lastMonth
+    target: githubPullRequest
+    title: Monthly PR Throughput
+    type: number
+  github_merged_prs_last_week:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Pull requests merged in the last 7 days
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: mergedAt
+        value:
+          preset: lastWeek
+    target: githubPullRequest
+    title: Weekly PR Throughput
+    type: number
+  github_open_prs:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Currently open pull requests
+    query:
+      combinator: and
+      rules:
+      - operator: '='
+        property: status
+        value: open
+    target: githubPullRequest
+    title: Open PRs
+    type: number
+  github_pr_cycle_time:
+    calculationSpec:
+      averageOf: total
+      calculationBy: property
+      func: average
+      measureTimeBy: $createdAt
+      property: cycle_time_hours
+    description: Average hours from PR creation to merge (last 30 days)
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: mergedAt
+        value:
+          preset: lastMonth
+    target: githubPullRequest
+    title: Monthly PR Cycle Time
+    type: number
+  github_pr_cycle_time_weekly:
+    calculationSpec:
+      averageOf: total
+      calculationBy: property
+      func: average
+      measureTimeBy: $createdAt
+      property: cycle_time_hours
+    description: Average hours from PR creation to merge (last 7 days)
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: mergedAt
+        value:
+          preset: lastWeek
+    target: githubPullRequest
+    title: Weekly PR Cycle Time
+    type: number
+  github_stale_prs_7d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Open pull requests older than 7 days
+    query:
+      combinator: and
+      rules:
+      - operator: '='
+        property: status
+        value: open
+      - operator: notBetween
+        property: createdAt
+        value:
+          preset: lastWeek
+    target: githubPullRequest
+    title: Stale PRs (7d+)
+    type: number
+  github_workflow_runs_30d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Total workflow runs in the last 30 days
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: createdAt
+        value:
+          preset: lastMonth
+    target: githubWorkflowRun
+    title: Monthly Workflow Runs
+    type: number
+  github_workflow_runs_7d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Total workflow runs in the last 7 days
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: createdAt
+        value:
+          preset: lastWeek
+    target: githubWorkflowRun
+    title: Weekly Workflow Runs
+    type: number
+  services_count:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Total number of services owned by this team
+    target: service
+    title: Number of Services
+    type: number
+  size:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    pathFilter:
+    - fromBlueprint: _user
+      path:
+      - $team
+    target: _user
+    title: Size
+    type: number
+  total_deployments:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Total successful Production deployments by this team
+    query:
+      combinator: and
+      rules:
+      - operator: '='
+        property: deploymentStatus
+        value: Success
+      - operator: '='
+        property: environment
+        value: Production
+    target: deployment
+    title: Total Deployments
+    type: number
+calculationProperties:
+  deploy_freq_tier:
+    calculation: if (.properties.total_deployments == null or .properties.total_deployments == 0) then "Low" else (if (.properties.services_count
+      != null and .properties.services_count != 0) then ((.properties.deployment_frequency // 0) / .properties.services_count)
+      else 0 end) as $dpf | if $dpf >= 7 then "Elite" elif $dpf >= 1 then "High" elif $dpf >= 0.25 then "Medium" else "Low"
+      end end
+    colorized: true
+    colors:
+      Elite: lime
+      High: blue
+      Low: red
+      Medium: orange
+    description: DORA deployment frequency tier (per service)
+    title: Deployment Frequency
+    type: string
+  deployment_frequency_per_service:
+    calculation: if (.properties.total_deployments == null or .properties.total_deployments == 0) then null elif (.properties.services_count
+      != null and .properties.services_count != 0) then (.properties.deployment_frequency // 0) / .properties.services_count
+      else null end
+    description: Average successful deployments per service per week
+    title: Deployment Frequency per Service (per week)
+    type: number
+  failure_rate_trend:
+    calculation: ((if (.properties.github_workflow_runs_30d != null and .properties.github_workflow_runs_30d != 0) then ((.properties.github_failed_workflow_runs_30d
+      // 0) / .properties.github_workflow_runs_30d) * 100 | floor else 0 end) - (if (.properties.github_workflow_runs_7d !=
+      null and .properties.github_workflow_runs_7d != 0) then ((.properties.github_failed_workflow_runs_7d // 0) / .properties.github_workflow_runs_7d)
+      * 100 | floor else 0 end)) as $diff | if $diff > 0 then "Improving" elif $diff < 0 then "Degrading" else "Stable" end
+    colorized: true
+    colors:
+      Degrading: red
+      Improving: green
+      Stable: blue
+    description: Weekly failure rate vs monthly average — Improving, Stable, or Degrading
+    title: Workflow Failure Rate Trend
+    type: string
+  github_cycle_time_trend:
+    calculation: ((.properties.github_pr_cycle_time // 0) - (.properties.github_pr_cycle_time_weekly // 0)) as $diff | if
+      $diff > 0 then "Improving" elif $diff < 0 then "Degrading" else "Stable" end
+    colorized: true
+    colors:
+      Degrading: red
+      Improving: green
+      Stable: blue
+    description: Weekly vs monthly PR cycle time — Improving, Stable, or Degrading
+    title: PR Cycle Time Trend
+    type: string
+  github_lead_time_tier:
+    calculation: if (.properties.github_lead_time_for_change == null) then "Low" elif .properties.github_lead_time_for_change
+      <= 24 then "Elite" elif .properties.github_lead_time_for_change <= 168 then "High" elif .properties.github_lead_time_for_change
+      <= 720 then "Medium" else "Low" end
+    colorized: true
+    colors:
+      Elite: lime
+      High: blue
+      Low: red
+      Medium: orange
+    description: DORA lead time for changes tier
+    title: Lead Time for Changes
+    type: string
+  github_merged_prs_per_service_last_month:
+    calculation: if (.properties.services_count != null and .properties.services_count != 0) then (.properties.github_merged_prs_last_month
+      / .properties.services_count) else 0 end
+    description: PRs merged in the last 30 days divided by number of services
+    title: Monthly PR Throughput per Service
+    type: number
+  github_open_prs_per_service:
+    calculation: if (.properties.services_count != null and .properties.services_count != 0) then (.properties.github_open_prs
+      / .properties.services_count) else 0 end
+    description: Open PR count divided by number of services owned by the team
+    title: Open PRs per Service
+    type: number
+  github_stale_pr_share_percent:
+    calculation: if (.properties.github_open_prs != null and .properties.github_open_prs != 0) then (.properties.github_stale_prs_7d
+      / .properties.github_open_prs) * 100 else 0 end
+    description: Percentage of open PRs that are older than 7 days
+    title: Stale PR Share (%)
+    type: number
+  github_stale_prs_per_service_7d:
+    calculation: if (.properties.services_count != null and .properties.services_count != 0) then (.properties.github_stale_prs_7d
+      / .properties.services_count) else 0 end
+    description: Open PRs older than 7 days divided by number of services
+    title: Stale PRs per Service
+    type: number
+  github_throughput_trend:
+    calculation: ((.properties.github_merged_prs_last_week // 0) * 30 - (.properties.github_merged_prs_last_month // 0) *
+      7) as $diff | if $diff > 0 then "Improving" elif $diff < 0 then "Degrading" else "Stable" end
+    colorized: true
+    colors:
+      Degrading: red
+      Improving: green
+      Stable: blue
+    description: Weekly vs monthly PR throughput rate — Improving, Stable, or Degrading
+    title: PR Throughput Trend
+    type: string
+  monthly_workflow_failure_rate:
+    calculation: if (.properties.github_workflow_runs_30d != null and .properties.github_workflow_runs_30d != 0) then ((.properties.github_failed_workflow_runs_30d
+      // 0) / .properties.github_workflow_runs_30d) * 100 | floor else 0 end
+    description: Percentage of workflow runs that failed in the last 30 days
+    title: Monthly Workflow Failure Rate (%)
+    type: number
+  weekly_workflow_failure_rate:
+    calculation: if (.properties.github_workflow_runs_7d != null and .properties.github_workflow_runs_7d != 0) then ((.properties.github_failed_workflow_runs_7d
+      // 0) / .properties.github_workflow_runs_7d) * 100 | floor else 0 end
+    description: Percentage of workflow runs that failed in the last 7 days
+    title: Weekly Workflow Failure Rate (%)
+    type: number
+createdAt: '2026-12-22T14:38:16.417Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: This blueprint is synced with Port teams
+icon: Team
+identifier: _team
+mirrorProperties:
+  parent_team_name:
+    path: parent_team.$title
+    title: Parent Team
+relations:
+  organization:
+    many: false
+    required: false
+    target: organization
+    title: Organization
+  parent_team:
+    many: false
+    required: false
+    target: _team
+    title: Parent Team
+schema:
+  properties:
+    description:
+      title: Description
+      type: string
+    type:
+      default: team
+      description: Hierarchy level — team (leaf) or group (intermediate)
+      enum:
+      - team
+      - group
+      enumColors:
+        group: turquoise
+        team: blue
+      title: Type
+      type: string
+  required: []
+scorecards:
+- identifier: team_dora_deploy_freq
+  levels:
+  - Basic
+  - Bronze
+  - Silver
+  - Gold
+- identifier: team_dora_lead_time
+  levels:
+  - Basic
+  - Bronze
+  - Silver
+  - Gold
+- identifier: team_delivery_performance
+  levels:
+  - Basic
+  - Bronze
+  - Silver
+  - Gold
+- identifier: team_reliability_health
+  levels:
+  - Basic
+  - Bronze
+  - Silver
+  - Gold
+- identifier: group_delivery_performance
+  levels:
+  - Basic
+  - Bronze
+  - Silver
+  - Gold
+- identifier: group_reliability_health
+  levels:
+  - Basic
+  - Bronze
+  - Silver
+  - Gold
+title: Team
+updatedAt: '2026-12-22T14:43:48.797Z'
+updatedBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD

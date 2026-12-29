@@ -1,0 +1,31 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:40:06.740Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+icon: Github
+identifier: githubUser
+mirrorProperties: {}
+relations:
+  team:
+    description: 'GitHub Team: traverse from this GitHub User to its githubTeam to resolve ownership, placement, dependency
+      or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: githubTeam
+    title: GitHub Team
+schema:
+  properties:
+    email:
+      description: Email of this GitHub User. Synced from the provider/integration or set by a governed Port workflow; treat
+        as observed state, recheck before acting.
+      title: Email
+      type: string
+    login:
+      description: Login of this GitHub User. Synced from the provider/integration or set by a governed Port workflow; treat
+        as observed state, recheck before acting.
+      title: Login
+      type: string
+  required: []
+title: GitHub User
+updatedAt: '2026-12-29T19:23:15.925Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

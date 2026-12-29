@@ -1,0 +1,81 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:36:26.378Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: deploymentProvider
+mirrorProperties: {}
+relations:
+  budget:
+    description: 'Charged against budget: traverse from this Deployment Provider to its budget to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: budget
+    title: Charged against budget
+  ownerAccount:
+    description: 'Owned by: traverse from this Deployment Provider to its infrastructureAccount to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: infrastructureAccount
+    title: Owned by
+  vercelTeam:
+    description: 'Belongs to team: traverse from this Deployment Provider to its vercelTeam to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: vercelTeam
+    title: Belongs to team
+schema:
+  properties:
+    lastSyncedAt:
+      description: lastSyncedAt of this Deployment Provider. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      format: date-time
+      title: lastSyncedAt
+      type: string
+    provider:
+      description: 'provider of this Deployment Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: vercel, cloudflare, fly, other. which external provider owns
+        this; determines API, billing and budget; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - vercel
+      - cloudflare
+      - fly
+      - other
+      title: provider
+      type: string
+    slug:
+      description: 'e.g. vercel [owner: governance]'
+      title: slug
+      type: string
+    status:
+      description: 'status of this Deployment Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: active, paused, blocked, unknown. current state; agents must
+        check it before acting and never assume a stale value is live; Set by provider sync or governed workflow, not free
+        text.'
+      enum:
+      - active
+      - paused
+      - blocked
+      - unknown
+      title: status
+      type: string
+    syncStatus:
+      description: 'live|stale|missing; missing=tombstone, never sync-delete. Values: live, stale, missing. sync state; stale/failed
+        means catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      title: syncStatus
+      type: string
+    teamId:
+      description: Vercel team id (config, not a secret); pinned from first GET /v2/teams proof, slug-checked Make It Happen
+        Ent LLC
+      title: teamId
+      type: string
+  required: []
+title: Deployment Provider
+updatedAt: '2026-12-29T19:22:02.215Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

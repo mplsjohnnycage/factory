@@ -1,0 +1,48 @@
+blueprint: _team
+createdAt: '2026-12-22T14:40:49.017Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+id: team_dora_lead_time
+identifier: team_dora_lead_time
+levels:
+- color: paleBlue
+  title: Basic
+- color: bronze
+  title: Bronze
+- color: silver
+  title: Silver
+- color: gold
+  title: Gold
+rules:
+- description: DORA Medium tier
+  identifier: github_team_lt_medium
+  level: Bronze
+  query:
+    combinator: and
+    conditions:
+    - operator: <=
+      property: github_lead_time_for_change
+      value: 720
+  title: Lead time under 1 month (< 720h)
+- description: DORA High tier
+  identifier: github_team_lt_high
+  level: Silver
+  query:
+    combinator: and
+    conditions:
+    - operator: <=
+      property: github_lead_time_for_change
+      value: 168
+  title: Lead time under 1 week (< 168h)
+- description: DORA Elite tier
+  identifier: github_team_lt_elite
+  level: Gold
+  query:
+    combinator: and
+    conditions:
+    - operator: <=
+      property: github_lead_time_for_change
+      value: 24
+  title: Lead time under 1 day (< 24h)
+title: Lead Time for Changes
+updatedAt: '2026-12-22T14:40:54.396Z'
+updatedBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD

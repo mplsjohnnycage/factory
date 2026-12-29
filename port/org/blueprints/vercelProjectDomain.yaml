@@ -1,0 +1,84 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:53:20.229Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: DefaultProperty
+identifier: vercelProjectDomain
+mirrorProperties: {}
+relations:
+  domain:
+    description: Traverse attachment -> account-level domain entity when one exists (custom domains; *.vercel.app has none).
+    many: false
+    required: false
+    target: vercelDomain
+    title: Account domain
+  environment:
+    description: Traverse attachment -> environment it serves (production/preview/custom).
+    many: false
+    required: false
+    target: deploymentEnvironment
+    title: Serves environment
+  project:
+    description: Traverse project-domain -> Vercel project serving it.
+    many: false
+    required: false
+    target: vercelProject
+    title: Attached to project
+schema:
+  properties:
+    createdAtMs:
+      description: Attachment creation time, epoch milliseconds.
+      title: Created (ms)
+      type: number
+    customEnvironmentId:
+      description: Custom environment this domain is scoped to, if any.
+      title: Custom environment ID
+      type: string
+    gitBranch:
+      description: Branch this domain serves (preview branch domains); empty for production.
+      title: Git branch
+      type: string
+    lastSyncedAt:
+      description: When this entity was last observed from the provider (UTC). Stale timestamp = do not trust status fields
+        without recheck.
+      format: date-time
+      title: Last synced at
+      type: string
+    name:
+      description: Domain attached to the project (e.g. www.dj-ys-official.app or *.vercel.app).
+      title: Domain
+      type: string
+    redirect:
+      description: Domain this attachment redirects to, if any.
+      title: Redirects to
+      type: string
+    redirectStatusCode:
+      description: HTTP redirect status code (301/302/307/308); -1 when no redirect.
+      title: Redirect status
+      type: number
+    syncStatus:
+      description: 'Catalog sync state. Values: live=seen in last successful sync; stale=not refreshed within window, recheck
+        before acting; missing=absent from a full successful sync (tombstone, never sync-deleted). Set by sync/workflow, not
+        free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      enumColors:
+        live: green
+        missing: red
+        stale: yellow
+      title: Sync status
+      type: string
+    updatedAtMs:
+      description: Attachment last-update time, epoch milliseconds.
+      title: Updated (ms)
+      type: number
+    verified:
+      description: True when domain ownership/attachment is verified and serving.
+      title: Verified
+      type: boolean
+  required: []
+title: Vercel Project Domain
+updatedAt: '2026-12-29T20:53:20.230Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

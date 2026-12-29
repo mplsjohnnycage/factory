@@ -1,0 +1,52 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:52:07.618Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: neonDatabase
+mirrorProperties: {}
+relations:
+  branch:
+    description: Database -> its Neon branch; deleting branch deletes this database.
+    many: false
+    required: false
+    target: neonBranch
+    title: Lives on branch
+  ownerRole:
+    description: Database -> owner Postgres role; credential blast radius.
+    many: false
+    required: false
+    target: neonRole
+    title: Owned by role
+  project:
+    description: Database -> Neon project (quota/billing unit).
+    many: false
+    required: false
+    target: neonProject
+    title: In project
+schema:
+  properties:
+    databaseName:
+      description: Postgres database name on the branch.
+      title: Database name
+      type: string
+    lastSyncedAt:
+      description: Last inventory read.
+      format: date-time
+      title: Last synced
+      type: string
+    ownerName:
+      description: Owning Postgres role name; traverse ownerRole relation for the role entity.
+      title: Owner role name
+      type: string
+    status:
+      description: active=exists on branch; unknown=not probed.
+      enum:
+      - active
+      - unknown
+      title: Status
+      type: string
+  required:
+  - databaseName
+title: Neon Database
+updatedAt: '2026-12-29T20:56:30.948Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

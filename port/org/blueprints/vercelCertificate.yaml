@@ -1,0 +1,73 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:38:38.617Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: DefaultProperty
+identifier: vercelCertificate
+mirrorProperties: {}
+relations:
+  team:
+    description: Traverse certificate -> owning Vercel team.
+    many: false
+    required: false
+    target: vercelTeam
+    title: Owned by team
+  vercelDomains:
+    description: 'Served at domain: traverse from this Vercel Certificate to its vercelDomain to resolve ownership, placement,
+      dependency or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: vercelDomain
+    title: Served at domain
+schema:
+  properties:
+    autoRenew:
+      description: True when Vercel auto-renews the certificate.
+      title: Auto-renew
+      type: boolean
+    cns:
+      description: Domain names covered by this certificate.
+      title: Common names
+      type: array
+    expiresAt:
+      description: Expires at of this Vercel Certificate. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Expires at
+      type: string
+    expiresAtMs:
+      description: Certificate expiry, epoch milliseconds; expiry breaks HTTPS on covered domains.
+      title: Expires (ms)
+      type: number
+    lastSyncedAt:
+      description: When this entity was last observed from the provider (UTC). Stale timestamp = do not trust status fields
+        without recheck.
+      format: date-time
+      title: Last synced at
+      type: string
+    providerCertId:
+      description: Vercel certificate id (cert_...).
+      title: Provider cert ID
+      type: string
+    status:
+      description: Status of this Vercel Certificate. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Status
+      type: string
+    syncStatus:
+      description: 'Catalog sync state. Values: live=seen in last successful sync; stale=not refreshed within window, recheck
+        before acting; missing=absent from a full successful sync (tombstone, never sync-deleted). Set by sync/workflow, not
+        free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      enumColors:
+        live: green
+        missing: red
+        stale: yellow
+      title: Sync status
+      type: string
+  required: []
+title: Vercel Certificate
+updatedAt: '2026-12-29T20:53:56.820Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

@@ -1,0 +1,402 @@
+_id: integration_RuV1TiZYtWwt5luR
+_orgId: org_gorbjlcdS2vByAui
+actionsProcessingEnabled: false
+arePortResourcesInitialized: true
+changelogDestination: {}
+clientId: ''
+config:
+  createMissingRelatedEntities: true
+  deleteDependentEntities: false
+  enableMergeEntity: true
+  entityDeletionThreshold: 0
+  resources:
+  - enableDelete: false
+    kind: /v2/teams
+    port:
+      entity:
+        mappings:
+          blueprint: '"vercelTeam"'
+          identifier: .id
+          properties:
+            dashboardUrl: ("https://vercel.com/" + (.slug // ""))
+            lastSyncedAt: (now | todate)
+            name: (.name // "")
+            plan: ((.billing.plan // .plan // "") as $p | if (["hobby","pro","enterprise"] | index($p)) != null then $p else
+              "unknown" end)
+            slug: (.slug // "")
+            status: '"active"'
+            syncStatus: '"live"'
+            teamId: .id
+          relations:
+            budget: '"vercel"'
+            deploymentProvider: '"vercel"'
+          title: (.name // .slug // .id)
+    selector:
+      dataPath: .teams
+      endpoint: /v2/teams
+      query: (.id | type == "string" and length > 0)
+      queryParams:
+        limit: '100'
+  - enableDelete: false
+    kind: /v10/projects
+    port:
+      entity:
+        mappings:
+          blueprint: '"vercelProject"'
+          identifier: .id
+          properties:
+            createdAtMs: (if (.createdAt | type) == "number" then .createdAt else -1 end)
+            dashboardUrl: ("https://vercel.com/make-it-happen-ent-llc/" + (.name // ""))
+            envVarCount: (if (.env | type) == "array" then (.env | length) else 0 end)
+            framework: (.framework // "")
+            gitProvider: (.link.type // "unknown")
+            gitRepo: (if .link.repo then ((.link.org // "") + "/" + .link.repo) else "" end)
+            lastSyncedAt: (now | todate)
+            latestDeploymentState: ((.latestDeployments[0].readyState // .latestDeployments[0].state // "unknown") | ascii_downcase)
+            name: (.name // "")
+            nodeVersion: (.nodeVersion // "")
+            passwordProtectionEnabled: <redacted:secret-ref-only>
+            paused: (.paused // false)
+            productionBranch: (.link.productionBranch // "")
+            providerProjectId: .id
+            rootDirectory: (.rootDirectory // "")
+            slug: (.name // "")
+            ssoProtectionEnabled: ((.ssoProtection.enabled // false) == true)
+            ssoProtectionScope: (.ssoProtection.deploymentType // "none")
+            status: (if .paused then "paused" else "active" end)
+            syncStatus: '"live"'
+            updatedAtMs: (if (.updatedAt | type) == "number" then .updatedAt else -1 end)
+          relations:
+            budget: '"vercel"'
+            deploymentProvider: '"vercel"'
+            team: '"team_eHaNP4dzaTUp1hiryconCJJm"'
+          title: (.name // .id)
+    selector:
+      dataPath: .projects
+      endpoint: /v10/projects
+      query: (.id | type == "string" and length > 0)
+      queryParams:
+        limit: '100'
+        teamId: team_eHaNP4dzaTUp1hiryconCJJm
+  - enableDelete: false
+    kind: /v7/deployments
+    port:
+      entity:
+        mappings:
+          blueprint: '"vercelDeployment"'
+          identifier: (.uid // .id)
+          properties:
+            alias: (if (.alias | type) == "array" then [.alias[] | select(type == "string")] else [] end)
+            branch: (.meta.githubCommitRef // .meta.gitlabCommitRef // .meta.bitbucketCommitRef // "")
+            commitSha: (.meta.githubCommitSha // .meta.gitlabCommitSha // .meta.bitbucketCommitSha // "")
+            createdAtMs: (if ((.created // .createdAt) | type) == "number" then (.created // .createdAt) else -1 end)
+            creatorUsername: (.creator.username // "")
+            errorCode: (.errorCode // "")
+            gitRepo: (if .meta.githubRepo then ((.meta.githubOrg // "") + "/" + .meta.githubRepo) else "" end)
+            inspectorUrl: (.inspectorUrl // "")
+            isRollbackCandidate: (.isRollbackCandidate // false)
+            lastSyncedAt: (now | todate)
+            projectName: (.name // "")
+            providerDeploymentId: (.uid // .id)
+            readyAtMs: (if (.ready | type) == "number" then .ready else -1 end)
+            regions: (if (.regions | type) == "array" then [.regions[] | select(type == "string")] else [] end)
+            source: (if .meta.githubRepo then "git" else "unknown" end)
+            state: (((.state // .readyState // "unknown") | ascii_downcase) as $s | if (["queued","building","ready","error","canceled","blocked","deleted","initializing"]
+              | index($s)) != null then $s else "unknown" end)
+            syncStatus: '"live"'
+            target: ((.target // "preview") as $t | if (["production","preview","development","staging"] | index($t)) != null
+              then $t else "preview" end)
+            url: (if .url then (if (.url | startswith("http")) then .url else ("https://" + .url) end) else "" end)
+          relations:
+            vercelProject: (if (.projectId | type) == "string" and (.projectId | length) > 0 then .projectId else empty end)
+          title: ((.name // "deployment") + " " + (.uid // .id))
+    selector:
+      dataPath: .deployments
+      endpoint: /v7/deployments
+      query: ((.uid // .id) | type == "string" and length > 0)
+      queryParams:
+        limit: '100'
+        teamId: team_eHaNP4dzaTUp1hiryconCJJm
+  - enableDelete: false
+    kind: /v5/domains
+    port:
+      entity:
+        mappings:
+          blueprint: '"vercelDomain"'
+          identifier: .name
+          properties:
+            cdnEnabled: (.cdnEnabled // false)
+            domain: .name
+            expiresAtMs: (if (.expiresAt | type) == "number" then .expiresAt else -1 end)
+            lastSyncedAt: (now | todate)
+            nameservers: (if (.nameservers | type) == "array" then [.nameservers[] | select(type == "string")] else [] end)
+            providerDomainId: (.id // "")
+            registrar: (.registrar // "")
+            renew: (.renew // false)
+            serviceType: ((.serviceType // "unknown") as $s | if (["zeit.world","external"] | index($s)) != null then $s else
+              "unknown" end)
+            syncStatus: '"live"'
+            verified: (.verified // false)
+            zone: (.zone // false)
+          relations:
+            team: '"team_eHaNP4dzaTUp1hiryconCJJm"'
+          title: .name
+    selector:
+      dataPath: .domains
+      endpoint: /v5/domains
+      query: (.name | type == "string" and length > 0)
+      queryParams:
+        limit: '100'
+        teamId: team_eHaNP4dzaTUp1hiryconCJJm
+  - enableDelete: false
+    kind: /v9/projects/{project_id}/domains
+    port:
+      entity:
+        mappings:
+          blueprint: '"vercelProjectDomain"'
+          identifier: (.__project_id+":"+.name)
+          properties:
+            createdAtMs: (if (.createdAt | type) == "number" then .createdAt else -1 end)
+            customEnvironmentId: (.customEnvironmentId // "")
+            gitBranch: (.gitBranch // "")
+            lastSyncedAt: (now | todate)
+            name: .name
+            redirect: (.redirect // "")
+            redirectStatusCode: (if (.redirectStatusCode | type) == "number" then .redirectStatusCode else -1 end)
+            syncStatus: '"live"'
+            updatedAtMs: (if (.updatedAt | type) == "number" then .updatedAt else -1 end)
+            verified: (.verified // false)
+          relations:
+            project: .__project_id
+          title: .name
+    selector:
+      dataPath: .domains
+      endpoint: /v9/projects/{project_id}/domains
+      pathParameters:
+        project_id:
+          dataPath: .projects
+          endpoint: /v10/projects
+          field: .id
+          filter: 'true'
+          queryParams:
+            limit: '100'
+            teamId: team_eHaNP4dzaTUp1hiryconCJJm
+      query: (.name | type == "string" and length > 0)
+      queryParams:
+        limit: '100'
+        teamId: team_eHaNP4dzaTUp1hiryconCJJm
+  - enableDelete: false
+    kind: /v1/integrations/configurations
+    port:
+      entity:
+        mappings:
+          blueprint: '"vercelIntegrationConfiguration"'
+          identifier: .id
+          properties:
+            allProjects: (.projectSelection == "all")
+            billingPlan: (.billingPlan.name // "")
+            createdAtMs: (if ((.created_at // .createdAt) | type) == "number" then (.created_at // .createdAt) else -1 end)
+            installationType: ((.installation_type // .installationType // "unknown") as $s | if (["marketplace","external","provisioning"]
+              | index($s)) != null then $s else "unknown" end)
+            integrationId: (.integration_id // .integrationId // "")
+            lastSyncedAt: (now | todate)
+            projectIds: (if (.projects | type) == "array" then [.projects[] | if type == "string" then . else (.id // empty)
+              end] else [] end)
+            projectSelection: ((.projectSelection // "unknown") as $s | if (["all","selected"] | index($s)) != null then $s
+              else "unknown" end)
+            providerConfigurationId: .id
+            scopes: (if (.scopes | type) == "array" then [.scopes[] | select(type == "string")] else [] end)
+            slug: (.slug // "")
+            source: (.source // "")
+            status: '"active"'
+            syncStatus: '"live"'
+            updatedAtMs: (if ((.updated_at // .updatedAt) | type) == "number" then (.updated_at // .updatedAt) else -1 end)
+          relations:
+            team: '"team_eHaNP4dzaTUp1hiryconCJJm"'
+          title: (.slug // .id)
+    selector:
+      dataPath: (if type == "array" then . else (.configurations // []) end)
+      endpoint: /v1/integrations/configurations
+      query: (.id | type == "string" and length > 0)
+      queryParams:
+        teamId: team_eHaNP4dzaTUp1hiryconCJJm
+        view: account
+  - enableDelete: false
+    kind: /v10/projects/{project_id}/env
+    port:
+      entity:
+        mappings:
+          blueprint: '"vercelEnvVar"'
+          identifier: ((.__project_id) + ":" + (if (.id | type) == "string" and (.id | length) > 0 then .id else (.key + ":"
+            + ((if (.target | type) == "array" then (.target | sort | join(",")) else (.target // "") end)) + ":" + (.gitBranch
+            // "")) end))
+          properties:
+            configurationId: (.configurationId // "")
+            createdAtMs: (if (.createdAt | type) == "number" then .createdAt else -1 end)
+            customEnvironmentIds: (if (.customEnvironmentIds | type) == "array" then [.customEnvironmentIds[] | select(type
+              == "string")] else [] end)
+            gitBranch: (.gitBranch // "")
+            key: .key
+            lastSyncedAt: (now | todate)
+            providerEnvId: (.id // "")
+            syncStatus: '"live"'
+            system: (.system // false)
+            target: (if (.target | type) == "array" then (if (.target | length) == 1 then .target[0] elif (.target | length)
+              > 1 then "all" else "unknown" end) elif (.target | type) == "string" then .target else "unknown" end)
+            targets: (if (.target | type) == "array" then [.target[] | select(type == "string")] elif (.target | type) ==
+              "string" then [.target] else [] end)
+            updatedAtMs: (if (.updatedAt | type) == "number" then .updatedAt else -1 end)
+            varType: ((.type // "unknown") as $t | if (["plain","encrypted","system","sensitive","secret"] | index($t)) !=
+              null then $t else "unknown" end)
+            visibility: ((.visibility // "unknown") as $v | if (["config","secret"] | index($v)) != null then $v else "unknown"
+              end)
+          relations:
+            vercelProject: .__project_id
+          title: .key
+    selector:
+      dataPath: .envs
+      endpoint: /v10/projects/{project_id}/env
+      pathParameters:
+        project_id:
+          dataPath: .projects
+          endpoint: /v10/projects
+          field: .id
+          filter: 'true'
+          queryParams:
+            limit: '100'
+            teamId: team_eHaNP4dzaTUp1hiryconCJJm
+      query: (.key | type == "string" and length > 0)
+      queryParams:
+        decrypt: 'false'
+        teamId: team_eHaNP4dzaTUp1hiryconCJJm
+  - enableDelete: false
+    kind: /v7/certs
+    port:
+      entity:
+        mappings:
+          blueprint: '"vercelCertificate"'
+          identifier: .id
+          properties:
+            autoRenew: (.autoRenew // false)
+            cns: (if (.cns | type) == "array" then [.cns[] | select(type == "string")] else [] end)
+            expiresAtMs: (if (.expiresAt | type) == "number" then .expiresAt else -1 end)
+            lastSyncedAt: (now | todate)
+            providerCertId: .id
+            status: '"active"'
+            syncStatus: '"live"'
+          relations:
+            team: '"team_eHaNP4dzaTUp1hiryconCJJm"'
+          title: ((.cns // [.id]) | join(", "))
+    selector:
+      dataPath: .certs
+      endpoint: /v7/certs
+      query: (.id | type == "string" and length > 0)
+      queryParams:
+        teamId: team_eHaNP4dzaTUp1hiryconCJJm
+  - enableDelete: false
+    kind: /v4/aliases
+    port:
+      entity:
+        mappings:
+          blueprint: '"vercelAlias"'
+          identifier: .alias
+          properties:
+            alias: .alias
+            createdAtMs: (if (.createdAt | type) == "number" then .createdAt else -1 end)
+            deploymentId: (.deploymentId // "")
+            lastSyncedAt: (now | todate)
+            redirect: (.redirect // "")
+            syncStatus: '"live"'
+            updatedAtMs: (if (.updatedAt | type) == "number" then .updatedAt else -1 end)
+          relations:
+            project: (if (.projectId | type) == "string" then .projectId else empty end)
+          title: .alias
+    selector:
+      dataPath: .aliases
+      endpoint: /v4/aliases
+      query: (.alias | type == "string" and length > 0)
+      queryParams:
+        limit: '100'
+        teamId: team_eHaNP4dzaTUp1hiryconCJJm
+  - enableDelete: false
+    kind: /v1/env
+    port:
+      entity:
+        mappings:
+          blueprint: '"vercelSharedEnvironmentVariable"'
+          identifier: (.id // .key)
+          properties:
+            key: .key
+            lastSyncedAt: (now | todate)
+            providerEnvId: (.id // "")
+            syncStatus: '"live"'
+            target: (if (.target | type) == "array" then (.target | join(",")) else (.target // "") end)
+            varType: ((.type // "unknown") as $t | if (["plain","encrypted","sensitive","system","secret"] | index($t)) !=
+              null then $t else "unknown" end)
+          relations:
+            team: '"team_eHaNP4dzaTUp1hiryconCJJm"'
+            vercelProjects: (if (.projectId | type) == "array" then [.projectId[] | select(type == "string")] else [] end)
+          title: .key
+    selector:
+      dataPath: .envs
+      endpoint: /v1/env
+      query: (.key | type == "string" and length > 0)
+      queryParams:
+        decrypt: 'false'
+        teamId: team_eHaNP4dzaTUp1hiryconCJJm
+createPortResourcesOrigin: Default
+createdAt: '2026-12-29T20:44:12.848Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: vercel-ocean
+incrementalSyncEnabled: false
+ingestAttributes:
+  ingestUrl: https://ingest.getport.io
+installationAppType: custom
+installationId: vercel-ocean
+installationType: Saas
+integrationType: custom
+lifecycleAttributes:
+  ingestUrl: https://ingest.getport.io/v1/lifecycle
+logAttributes:
+  ingestId: GbW2hdfdMJ4Dm1fl
+  ingestUrl: https://ingest.getport.io/logs/integration/GbW2hdfdMJ4Dm1fl
+metricAttributes:
+  ingestUrl: https://ingest.getport.io/metrics/integration/GbW2hdfdMJ4Dm1fl
+processingMode: dsp
+resyncState:
+  status: completed
+  updatedAt: '2026-12-29T21:04:14.572Z'
+spec:
+  appSpec:
+    actionsProcessingEnabled: false
+    incrementalSyncEnabled: false
+    liveEventsEnabled: false
+    liveEventsIngestHostname: ingest.ocean.getport.io
+    liveEventsUuid: dgkK8125BXObi0uc
+    scheduledResyncInterval: 4h
+    sendRawDataExamples: true
+  integrationSpec:
+    apiKeyHeader: <redacted:secret-ref-only>
+    apiToken: <redacted:secret-ref-only>
+    authType: bearer_token
+    baseUrl: https://api.vercel.com
+    headerLinkRel: next
+    initialOffset: '0'
+    maxConcurrentRequests: '10'
+    nextLinkPath: '@odata.nextLink'
+    pageSize: '100'
+    paginationPlacement: query
+    paginationType: none
+    startPage: '1'
+    timeout: '30'
+    verifySsl: true
+  systemSpec:
+    size: L
+statusInfo:
+  integrationStatus:
+    lastSyncedAt: '2026-12-29T20:44:13.000Z'
+    message: integration vercel-ocean ready
+    status: Running
+updatedAt: '2026-12-29T21:04:14.580Z'
+updatedBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+version: 0.6.214

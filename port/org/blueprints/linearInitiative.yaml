@@ -1,0 +1,122 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:43:17.104Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+description: A Linear initiative
+icon: Linear
+identifier: linearInitiative
+mirrorProperties: {}
+relations:
+  leadTeam:
+    description: The team that leads this initiative
+    many: false
+    required: false
+    target: linearTeam
+    title: Belongs to team
+  ownerUser:
+    description: The user who owns this initiative
+    many: false
+    required: false
+    target: linearUser
+    title: Owned by
+  parentInitiative:
+    description: The parent initiative in Linear's initiative hierarchy
+    many: false
+    required: false
+    target: linearInitiative
+    title: Part of
+  projects:
+    description: Projects associated with this initiative
+    many: true
+    required: false
+    target: linearProject
+    title: Belongs to project
+  subInitiatives:
+    description: Sub-initiatives nested under this initiative
+    many: true
+    required: false
+    target: linearInitiative
+    title: Part of
+schema:
+  properties:
+    completedAt:
+      description: When the initiative was completed
+      format: date-time
+      title: Completed At
+      type: string
+    created:
+      description: When the initiative was created
+      format: date-time
+      title: Created At
+      type: string
+    creator:
+      description: The email of the user who created the initiative
+      format: user
+      title: Creator
+      type: string
+    description:
+      description: The initiative description
+      title: Description
+      type: string
+    health:
+      description: 'The overall health of the initiative. Values: onTrack, atRisk, offTrack. observed health; offline/stale
+        means do not dispatch until rechecked; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - onTrack
+      - atRisk
+      - offTrack
+      enumColors:
+        atRisk: yellow
+        offTrack: red
+        onTrack: green
+      title: Health
+      type: string
+    owner:
+      description: The email of the initiative owner
+      format: user
+      title: Owner
+      type: string
+    priority:
+      description: The priority of the initiative (0 = No priority, 1 = Urgent, 2 = High, 3 = Medium, 4 = Low)
+      title: Priority
+      type: number
+    slugId:
+      description: The unique URL slug of the initiative
+      title: Slug ID
+      type: string
+    startedAt:
+      description: When the initiative was moved into Active status
+      format: date-time
+      title: Started At
+      type: string
+    status:
+      description: 'The lifecycle status of the initiative. Values: Proposed, Planned, Active, Completed, Canceled. current
+        state; agents must check it before acting and never assume a stale value is live; Set by provider sync or governed
+        workflow, not free text.'
+      enum:
+      - Proposed
+      - Planned
+      - Active
+      - Completed
+      - Canceled
+      title: Status
+      type: string
+    targetDate:
+      description: The estimated completion date of the initiative
+      format: date-time
+      title: Target Date
+      type: string
+    updated:
+      description: When the initiative was last updated
+      format: date-time
+      title: Updated At
+      type: string
+    url:
+      description: URL to the initiative in Linear
+      format: url
+      title: Initiative URL
+      type: string
+  required: []
+title: Linear Initiative
+updatedAt: '2026-12-29T19:23:40.814Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

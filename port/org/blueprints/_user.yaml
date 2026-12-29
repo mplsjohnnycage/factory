@@ -1,0 +1,75 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:17.065Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: This blueprint is synced with active or invited Port users
+icon: User
+identifier: _user
+mirrorProperties:
+  git_hub_username:
+    path: git_hub_user.$identifier
+    title: GitHub username
+ownership:
+  title: Teams
+  type: Direct
+relations:
+  git_hub_user:
+    many: false
+    required: false
+    target: githubUser
+    title: GitHub User
+schema:
+  properties:
+    moderated_blueprints:
+      items:
+        format: blueprints
+        type: string
+      title: Moderated Blueprints
+      type: array
+    port_role:
+      default: Member
+      enum:
+      - Admin
+      - Admin Readonly
+      - Moderator
+      - Member
+      enumColors:
+        Admin: turquoise
+        Admin Readonly: blue
+        Member: lightGray
+        Moderator: purple
+      icon: DefaultProperty
+      title: Port Role
+      type: string
+    port_type:
+      default: Standard
+      enum:
+      - Standard
+      - Service Account
+      enumColors:
+        Service Account: pink
+        Standard: blue
+      icon: DefaultProperty
+      title: Port Type
+      type: string
+    status:
+      default: Staged
+      enum:
+      - Invited
+      - Active
+      - Disabled
+      - Staged
+      enumColors:
+        Active: green
+        Disabled: red
+        Invited: lightGray
+        Staged: yellow
+      title: Status
+      type: string
+  required:
+  - port_role
+  - status
+  - port_type
+title: User
+updatedAt: '2026-12-22T14:43:50.362Z'
+updatedBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD

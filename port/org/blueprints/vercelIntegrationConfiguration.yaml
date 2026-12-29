@@ -1,0 +1,116 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:53:24.326Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: DefaultProperty
+identifier: vercelIntegrationConfiguration
+mirrorProperties: {}
+relations:
+  projects:
+    description: Traverse configuration -> projects it injects env/resources into.
+    many: true
+    required: false
+    target: vercelProject
+    title: Attached to projects
+  team:
+    description: Traverse integration configuration -> owning team.
+    many: false
+    required: false
+    target: vercelTeam
+    title: Installed on team
+schema:
+  properties:
+    allProjects:
+      description: True when configuration applies team-wide.
+      title: All projects
+      type: boolean
+    billingPlan:
+      description: Marketplace billing plan name (e.g. Supabase Free Plan); paid plans are spend.
+      title: Billing plan
+      type: string
+    createdAtMs:
+      description: Configuration creation time, epoch milliseconds.
+      title: Created (ms)
+      type: number
+    installationType:
+      description: 'Values: marketplace, external, provisioning, unknown.'
+      enum:
+      - marketplace
+      - external
+      - provisioning
+      - unknown
+      title: Installation type
+      type: string
+    integrationId:
+      description: Marketplace integration id (oac_...).
+      title: Integration ID
+      type: string
+    lastSyncedAt:
+      description: When this entity was last observed from the provider (UTC). Stale timestamp = do not trust status fields
+        without recheck.
+      format: date-time
+      title: Last synced at
+      type: string
+    projectIds:
+      description: Provider project ids this configuration is attached to (selected mode).
+      title: Project IDs
+      type: array
+    projectSelection:
+      description: 'Values: all=applies to every project; selected=only listed projects; unknown.'
+      enum:
+      - all
+      - selected
+      - unknown
+      title: Project selection
+      type: string
+    providerConfigurationId:
+      description: Vercel integration configuration id (icfg_...).
+      title: Configuration ID
+      type: string
+    scopes:
+      description: OAuth/API scopes granted to the integration. Read-write scopes = blast radius; tokens never sync.
+      title: Scopes
+      type: array
+    slug:
+      description: Integration slug (supabase, neon, clerk, resend, slack...).
+      title: Slug
+      type: string
+    source:
+      description: How it was installed (marketplace, deploy-button, external...).
+      title: Source
+      type: string
+    status:
+      description: 'Values: active=installed and working; incomplete=install unfinished; error; unknown=not reported by connector.'
+      enum:
+      - active
+      - incomplete
+      - error
+      - unknown
+      enumColors:
+        active: green
+        error: red
+        incomplete: yellow
+      title: Status
+      type: string
+    syncStatus:
+      description: 'Catalog sync state. Values: live=seen in last successful sync; stale=not refreshed within window, recheck
+        before acting; missing=absent from a full successful sync (tombstone, never sync-deleted). Set by sync/workflow, not
+        free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      enumColors:
+        live: green
+        missing: red
+        stale: yellow
+      title: Sync status
+      type: string
+    updatedAtMs:
+      description: Configuration last-update time, epoch milliseconds.
+      title: Updated (ms)
+      type: number
+  required: []
+title: Vercel Integration Configuration
+updatedAt: '2026-12-29T20:53:24.326Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

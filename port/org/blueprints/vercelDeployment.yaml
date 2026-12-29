@@ -1,0 +1,158 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:36:34.934Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: DefaultProperty
+identifier: vercelDeployment
+mirrorProperties: {}
+relations:
+  deploymentEnvironment:
+    description: 'Runs in environment: traverse from this Vercel Deployment to its deploymentEnvironment to resolve ownership,
+      placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: deploymentEnvironment
+    title: Runs in environment
+  projectDeployment:
+    description: 'Belongs to project: traverse from this Vercel Deployment to its projectDeployment to resolve ownership,
+      placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: projectDeployment
+    title: Belongs to project
+  repository:
+    description: Traverse deployment -> source repo for commit/PR context.
+    many: false
+    required: false
+    target: githubRepository
+    title: Code lives in
+  vercelProject:
+    description: 'Belongs to project: traverse from this Vercel Deployment to its vercelProject to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: vercelProject
+    title: Belongs to project
+schema:
+  properties:
+    alias:
+      description: Domain aliases pointing at this deployment (production/branch domains).
+      title: Aliases
+      type: array
+    branch:
+      description: branch of this Vercel Deployment. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: branch
+      type: string
+    commitSha:
+      description: commitSha of this Vercel Deployment. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: commitSha
+      type: string
+    createdAtMs:
+      description: Deployment creation time, epoch milliseconds.
+      title: Created (ms)
+      type: number
+    creatorUsername:
+      description: Vercel username that created the deployment (no email/PII).
+      title: Creator
+      type: string
+    errorCode:
+      description: Provider error code when state=error; empty otherwise. Logs stay workflow-read only, never catalog.
+      title: Error code
+      type: string
+    gitRepo:
+      description: owner/repo the deployment was built from, from deployment meta. Empty=non-git deploy.
+      title: Git repo
+      type: string
+    inspectorUrl:
+      description: Vercel deployment inspector (build logs) URL.
+      format: url
+      title: Inspector URL
+      type: string
+    isRollbackCandidate:
+      description: True when Vercel marks this deployment as a valid production rollback target.
+      title: Rollback candidate
+      type: boolean
+    lastSyncedAt:
+      description: lastSyncedAt of this Vercel Deployment. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      format: date-time
+      title: lastSyncedAt
+      type: string
+    projectName:
+      description: Vercel project name at deploy time. Provider-owned.
+      title: Project name
+      type: string
+    providerDeploymentId:
+      description: 'Vercel dpl_ id [owner: provider]'
+      title: providerDeploymentId
+      type: string
+    readyAtMs:
+      description: When deployment became ready, epoch milliseconds; -1/empty when never ready.
+      title: Ready (ms)
+      type: number
+    regions:
+      description: Regions the deployment's functions run in.
+      title: Regions
+      type: array
+    source:
+      description: 'What triggered the deployment. Values: git=push/PR auto-deploy; cli=vercel CLI; api=API/workflow dispatch;
+        deploy-hook; clone; unknown.'
+      enum:
+      - git
+      - cli
+      - api
+      - deploy-hook
+      - clone
+      - unknown
+      title: Source
+      type: string
+    state:
+      description: 'state of this Vercel Deployment. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: queued, building, ready, error, canceled, unknown. lifecycle
+        state; only terminal success states count as done; Set by provider sync or governed workflow, not free text. Added
+        values: blocked, deleted, initializing.'
+      enum:
+      - queued
+      - building
+      - ready
+      - error
+      - canceled
+      - unknown
+      - blocked
+      - deleted
+      - initializing
+      title: state
+      type: string
+    syncStatus:
+      description: 'live|stale|missing; missing=tombstone, never sync-delete. Values: live, stale, missing. sync state; stale/failed
+        means catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      title: syncStatus
+      type: string
+    target:
+      description: 'target of this Vercel Deployment. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: production, preview, development, unknown. Set by provider
+        sync or governed workflow, not free text. Added values: staging.'
+      enum:
+      - production
+      - preview
+      - development
+      - unknown
+      - staging
+      title: target
+      type: string
+    url:
+      description: url of this Vercel Deployment. Navigable link to the external resource/dashboard; open it to verify live
+        state.
+      format: url
+      title: url
+      type: string
+  required: []
+title: Vercel Deployment
+updatedAt: '2026-12-29T20:53:45.718Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

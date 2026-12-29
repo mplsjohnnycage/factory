@@ -1,0 +1,652 @@
+after: neon_console
+description: 'Vercel dashboard mirror in Port: team overview KPIs, projects, deployments, domains/aliases, environments/env
+  names, integrations, certificates, usage/budget, read + INPUT-gated write actions. Team Make It Happen Ent LLC (Pro), paused
+  except dj-ys+skys Dec 29 2026.'
+icon: Apps
+identifier: vercel_console
+layout:
+- columns:
+  - id: 0f461d96-d12e-5e47-87eb-70e32b85b97e
+    size: 12
+  height: 400
+- columns:
+  - id: 30e063c0-104f-5d4f-b315-31b7ceca18fe
+    size: 3
+  - id: db1397d3-b15d-5bdd-901a-b7a0bafa56f5
+    size: 3
+  - id: d4b60c11-e334-5e4e-9d82-cbc07fcddae3
+    size: 3
+  - id: cffc763f-6b4d-5650-a6a4-5bc9143e51cd
+    size: 3
+  height: 400
+- columns:
+  - id: 1691c931-64c4-5656-ac0a-0f19068a1257
+    size: 3
+  - id: c88e86ae-5f21-54b7-8d5b-48d49ad2efb7
+    size: 3
+  - id: dce97bf5-4482-5e98-bb6c-844f49797d40
+    size: 3
+  - id: b21e019d-6837-5fa1-ae87-e88b04d383dc
+    size: 3
+  height: 400
+- columns:
+  - id: 740a091b-3465-5460-a038-473441748193
+    size: 4
+  - id: ae9c6e46-0d49-50f5-8244-1d835b19f80d
+    size: 4
+  - id: 3bde77c2-346a-5a96-b554-9f988b5dc99e
+    size: 4
+  height: 500
+- columns:
+  - id: 565a8b7e-bb51-535c-aa07-a31d978759e7
+    size: 12
+  height: 600
+- columns:
+  - id: 3f29621f-251a-5e0f-940c-e9637b8a6c28
+    size: 12
+  height: 600
+- columns:
+  - id: e7b21859-1652-5cbf-a60f-8cde3259123c
+    size: 12
+  height: 600
+- columns:
+  - id: bf902ef1-9738-58d9-a073-724c238dff36
+    size: 12
+  height: 600
+- columns:
+  - id: 6ebb508b-882d-5c57-9fab-ef103e23f98f
+    size: 12
+  height: 600
+- columns:
+  - id: e883daed-5782-5649-b7ce-a9c8358bcb75
+    size: 12
+  height: 600
+- columns:
+  - id: b9dac118-9482-5694-a5e6-4036331a4219
+    size: 12
+  height: 600
+- columns:
+  - id: 91eba411-4d54-5918-af0e-a477ae22b25c
+    size: 12
+  height: 600
+- columns:
+  - id: 34a36894-1a11-534a-9fb1-a2223b95046b
+    size: 12
+  height: 600
+- columns:
+  - id: 80c53b83-83a1-5d9c-a630-eea1bd355122
+    size: 12
+  height: 600
+- columns:
+  - id: aa1e82fa-6261-5480-b9cd-91bfc15b8f47
+    size: 12
+  height: 600
+- columns:
+  - id: a7af5b4c-a9a3-5d73-83ec-5bf7e99a322d
+    size: 12
+  height: 600
+- columns:
+  - id: b0e9a50f-e5f2-5906-add1-c6df7d98df27
+    size: 12
+  height: 600
+- columns:
+  - id: 88b03899-9f78-5d48-81f3-f5722d14e7c7
+    size: 6
+  - id: f991bfac-b929-5e1f-bd98-91a2d8018f5e
+    size: 6
+  height: 600
+- columns:
+  - id: f6459a48-b112-5983-97ad-415810bab056
+    size: 12
+  height: 400
+protected: false
+sidebar: catalog
+tabs: []
+title: Vercel Console
+type: dashboard
+visibility: org
+widgets:
+- id: 0f461d96-d12e-5e47-87eb-70e32b85b97e
+  markdown: '## ▲ Vercel — Make It Happen Ent LLC (Pro)
+
+    **Team** `make-it-happen-ent-llc` · **Budget** $40 cycle ends Jan 3, 2027 — check Budget table before spend · **Serving:**
+    dj-ys-official, djys-ops-board-worker, skys-the-limit-estimator · **Paused:** everything else (Dec 29)
+
+
+    Overview → Projects → Deployments → Domains/Aliases → Environments/Env (names only) → Integrations → Usage/Budget → Actions.
+    Reads open. Writes/deploys/promote/rollback/pause/unpause are INPUT approval-gated workflows — none auto-dispatched. Secret
+    `PORT_VERCEL_TEAM_READ_TOKEN` name only (team-scoped, not read-only). Env values never in catalog.'
+  source: custom
+  title: Vercel — Make It Happen Ent LLC
+  type: markdown
+- blueprint: vercelProject
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelProject
+  description: ''
+  func: count
+  id: 30e063c0-104f-5d4f-b315-31b7ceca18fe
+  segmentTableViewConfig:
+    vercelProject:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Projects
+  type: entities-number-chart
+  unit: none
+- blueprint: vercelDeployment
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelDeployment
+  description: ''
+  func: count
+  id: db1397d3-b15d-5bdd-901a-b7a0bafa56f5
+  segmentTableViewConfig:
+    vercelDeployment:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Deployments (catalog)
+  type: entities-number-chart
+  unit: none
+- blueprint: vercelProjectDomain
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelProjectDomain
+  description: ''
+  func: count
+  id: d4b60c11-e334-5e4e-9d82-cbc07fcddae3
+  segmentTableViewConfig:
+    vercelProjectDomain:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Project domains
+  type: entities-number-chart
+  unit: none
+- blueprint: vercelEnvVar
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelEnvVar
+  description: ''
+  func: count
+  id: cffc763f-6b4d-5650-a6a4-5bc9143e51cd
+  segmentTableViewConfig:
+    vercelEnvVar:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Env vars (names)
+  type: entities-number-chart
+  unit: none
+- blueprint: vercelIntegrationConfiguration
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelIntegrationConfiguration
+  description: ''
+  func: count
+  id: 1691c931-64c4-5656-ac0a-0f19068a1257
+  segmentTableViewConfig:
+    vercelIntegrationConfiguration:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Integrations
+  type: entities-number-chart
+  unit: none
+- blueprint: vercelAlias
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelAlias
+  description: ''
+  func: count
+  id: c88e86ae-5f21-54b7-8d5b-48d49ad2efb7
+  segmentTableViewConfig:
+    vercelAlias:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Aliases
+  type: entities-number-chart
+  unit: none
+- blueprint: vercelCertificate
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelCertificate
+  description: ''
+  func: count
+  id: dce97bf5-4482-5e98-bb6c-844f49797d40
+  segmentTableViewConfig:
+    vercelCertificate:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Certificates
+  type: entities-number-chart
+  unit: none
+- blueprint: deliveryProject
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: deliveryProject
+  description: ''
+  func: count
+  id: b21e019d-6837-5fa1-ae87-e88b04d383dc
+  segmentTableViewConfig:
+    deliveryProject:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Delivery projects
+  type: entities-number-chart
+  unit: none
+- blueprint: vercelProject
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelProject
+  description: active=serving, paused=budget-paused
+  id: 740a091b-3465-5460-a038-473441748193
+  property: property#status
+  segmentTableViewConfig:
+    vercelProject:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Projects by status
+  type: entities-pie-chart
+- blueprint: vercelDeployment
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelDeployment
+  description: ''
+  id: ae9c6e46-0d49-50f5-8244-1d835b19f80d
+  property: property#state
+  segmentTableViewConfig:
+    vercelDeployment:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Deployments by state
+  type: entities-pie-chart
+- blueprint: vercelDeployment
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelDeployment
+  description: ''
+  id: 3bde77c2-346a-5a96-b554-9f988b5dc99e
+  property: property#target
+  segmentTableViewConfig:
+    vercelDeployment:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Deployments by target
+  type: entities-pie-chart
+- blueprint: vercelProject
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelProject
+  description: 'Like Vercel dashboard project list: status/paused, framework, production URL, latest deployment, repo, Linear,
+    delivery project. Click entity for relations.'
+  displayMode: widget
+  id: 565a8b7e-bb51-535c-aa07-a31d978759e7
+  title: Projects
+  type: table-entities-explorer
+- blueprint: vercelDeployment
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelDeployment
+  description: 'Recent deployments per project: state, target, branch/commit, repo, inspector. Promote/rollback via gated
+    actions below.'
+  displayMode: widget
+  id: 3f29621f-251a-5e0f-940c-e9637b8a6c28
+  title: Deployments
+  type: table-entities-explorer
+- blueprint: deliveryProject
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: deliveryProject
+  description: 'Johnny-level grouping: deliveryProject → Vercel projects → deployments/domains/env; repos + Linear attached.'
+  displayMode: widget
+  id: e7b21859-1652-5cbf-a60f-8cde3259123c
+  title: Delivery projects
+  type: table-entities-explorer
+- blueprint: vercelDomain
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelDomain
+  description: 'Account domains: registrar, nameservers, expiry, verified. Renewal/buy = spend-gated.'
+  displayMode: widget
+  id: bf902ef1-9738-58d9-a073-724c238dff36
+  title: Domains (account)
+  type: table-entities-explorer
+- blueprint: vercelProjectDomain
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelProjectDomain
+  description: Domain attachments per project incl. www + *.vercel.app, redirects, verification.
+  displayMode: widget
+  id: 6ebb508b-882d-5c57-9fab-ef103e23f98f
+  title: Project domains
+  type: table-entities-explorer
+- blueprint: vercelAlias
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelAlias
+  description: Alias → deployment pointers; promote/rollback moves these.
+  displayMode: widget
+  id: e883daed-5782-5649-b7ce-a9c8358bcb75
+  title: Aliases
+  type: table-entities-explorer
+- blueprint: deploymentEnvironment
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: deploymentEnvironment
+  description: 'Production/preview per project (custom environments: none Dec 29). Env vars + domains scope here.'
+  displayMode: widget
+  id: b9dac118-9482-5694-a5e6-4036331a4219
+  title: Environments
+  type: table-entities-explorer
+- blueprint: vercelEnvVar
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelEnvVar
+  description: Names/targets/type only. Values never sync; decrypt endpoint forbidden as sync kind.
+  displayMode: widget
+  id: 91eba411-4d54-5918-af0e-a477ae22b25c
+  title: Env vars (names only)
+  type: table-entities-explorer
+- blueprint: vercelIntegrationConfiguration
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelIntegrationConfiguration
+  description: 'Marketplace installs: slug, scopes (blast radius), project selection, billing plan.'
+  displayMode: widget
+  id: 34a36894-1a11-534a-9fb1-a2223b95046b
+  title: Integrations
+  type: table-entities-explorer
+- blueprint: vercelCertificate
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelCertificate
+  description: TLS certs, covered names, expiry/auto-renew.
+  displayMode: widget
+  id: 80c53b83-83a1-5d9c-a630-eea1bd355122
+  title: Certificates
+  type: table-entities-explorer
+- blueprint: vercelUsageDay
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelUsageDay
+  description: Daily billed usage by service (FOCUS charges aggregated). Empty until usage sync runs.
+  displayMode: widget
+  id: aa1e82fa-6261-5480-b9cd-91bfc15b8f47
+  title: Usage days
+  type: table-entities-explorer
+- blueprint: budget
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: budget
+  description: Vercel $40 cycle + ration state. Check before any deploy/spend workflow.
+  displayMode: widget
+  id: a7af5b4c-a9a3-5d73-83ec-5bf7e99a322d
+  title: Budget / ration
+  type: table-entities-explorer
+- blueprint: vercelTeam
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: vercelTeam
+  description: Team plan/status/counts; relations to provider record + budget.
+  displayMode: widget
+  id: b0e9a50f-e5f2-5906-add1-c6df7d98df27
+  title: Team
+  type: table-entities-explorer
+- description: Open reads, team-scoped, secret name only.
+  id: 88b03899-9f78-5d48-81f3-f5722d14e7c7
+  items:
+  - workflowIdentifier: vercel_list_projects
+  - workflowIdentifier: vercel_list_deployments
+  - workflowIdentifier: vercel_list_project_domains
+  - workflowIdentifier: vercel_list_account_domains
+  - workflowIdentifier: vercel_list_env_metadata
+  - workflowIdentifier: vercel_list_aliases
+  - workflowIdentifier: vercel_list_integration_configurations
+  - workflowIdentifier: vercel_list_certificates
+  - workflowIdentifier: vercel_list_custom_environments
+  - workflowIdentifier: vercel_list_usage_charges
+  - workflowIdentifier: vercel_get_project
+  - workflowIdentifier: vercel_get_deployment
+  - workflowIdentifier: vercel_get_deployment_events
+  - workflowIdentifier: vercel_sync_topology_catalog
+  title: Read actions (open)
+  type: workflow-card-widget
+- description: Approval INPUT node before dispatch; decline/expire = no dispatch. Budget + paused check first.
+  id: f991bfac-b929-5e1f-bd98-91a2d8018f5e
+  items:
+  - workflowIdentifier: vercel_pause_project
+  - workflowIdentifier: vercel_unpause_project
+  - workflowIdentifier: vercel_create_preview_deployment
+  - workflowIdentifier: vercel_create_production_deployment
+  - workflowIdentifier: vercel_promote_to_production
+  - workflowIdentifier: vercel_rollback_production
+  - workflowIdentifier: vercel_redeploy_preview
+  - workflowIdentifier: vercel_cancel_deployment
+  - workflowIdentifier: vercel_add_project_domain
+  - workflowIdentifier: vercel_create_env_var
+  - workflowIdentifier: vercel_update_env_var
+  title: Write actions (INPUT approval-gated)
+  type: workflow-card-widget
+- id: f6459a48-b112-5983-97ad-415810bab056
+  links:
+  - title: Team dashboard
+    url: https://vercel.com/make-it-happen-ent-llc
+  - title: DJ YS official
+    url: https://vercel.com/make-it-happen-ent-llc/dj-ys-official
+  - title: Skys estimator
+    url: https://vercel.com/make-it-happen-ent-llc/skys-the-limit-estimator
+  - title: Usage / billing
+    url: https://vercel.com/make-it-happen-ent-llc/~/usage
+  - title: Domains
+    url: https://vercel.com/make-it-happen-ent-llc/~/domains
+  title: Vercel dashboard
+  type: links-widget

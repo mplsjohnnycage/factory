@@ -1,0 +1,92 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:32.042Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: Plans created by the AI assistant for building and modifying the developer portal
+icon: Checklist
+identifier: _ai_plan
+mirrorProperties: {}
+ownership:
+  title: Owning Teams
+  type: Direct
+relations:
+  invocation:
+    description: The AI invocation that created this plan
+    many: false
+    required: false
+    target: _ai_invocations
+    title: Invocation
+schema:
+  properties:
+    description:
+      description: A brief summary of the plan
+      icon: DefaultProperty
+      title: Description
+      type: string
+    plan_markdown:
+      description: The full plan content in markdown format
+      format: markdown
+      icon: DefaultProperty
+      title: Plan Document
+      type: string
+    status:
+      default: draft
+      description: The overall plan status
+      enum:
+      - draft
+      - in_progress
+      - completed
+      enumColors:
+        completed: green
+        draft: lightGray
+        in_progress: blue
+      icon: DefaultProperty
+      title: Status
+      type: string
+    title:
+      description: The plan title
+      icon: DefaultProperty
+      title: Title
+      type: string
+    todos:
+      description: Summarized task checklist for progress tracking
+      icon: DefaultProperty
+      items:
+        properties:
+          description:
+            title: Description
+            type: string
+          id:
+            title: ID
+            type: string
+          status:
+            default: pending
+            enum:
+            - pending
+            - in_progress
+            - completed
+            - skipped
+            title: Status
+            type: string
+          title:
+            title: Title
+            type: string
+        required:
+        - id
+        - title
+        - status
+        type: object
+      title: Todos
+      type: array
+    version:
+      description: The plan version number
+      icon: DefaultProperty
+      title: Version
+      type: number
+  required:
+  - title
+  - todos
+  - plan_markdown
+title: AI Plan
+updatedAt: '2026-12-22T14:38:32.042Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

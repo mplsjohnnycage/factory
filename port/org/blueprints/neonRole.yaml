@@ -1,0 +1,54 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:52:02.956Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: neonRole
+mirrorProperties: {}
+relations:
+  branch:
+    description: Role -> branch where it exists; roles branch with data.
+    many: false
+    required: false
+    target: neonBranch
+    title: Defined on branch
+  project:
+    description: Role -> Neon project.
+    many: false
+    required: false
+    target: neonProject
+    title: In project
+schema:
+  properties:
+    authMethod:
+      description: password=can log in with secret password; no_login=group/permission role only.
+      enum:
+      - password
+      - no_login
+      - unknown
+      title: Auth method
+      type: string
+    lastSyncedAt:
+      description: Last inventory read.
+      format: date-time
+      title: Last synced
+      type: string
+    protected:
+      description: Neon-protected role (cannot delete/reset casually).
+      title: Protected
+      type: boolean
+    roleName:
+      description: Postgres role name (e.g. neondb_owner, app).
+      title: Role name
+      type: string
+    status:
+      description: active=exists; unknown=not probed.
+      enum:
+      - active
+      - unknown
+      title: Status
+      type: string
+  required:
+  - roleName
+title: Neon Role
+updatedAt: '2026-12-29T20:56:26.295Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

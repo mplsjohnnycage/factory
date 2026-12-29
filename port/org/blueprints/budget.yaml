@@ -1,0 +1,240 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:35:18.847Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: budget
+mirrorProperties: {}
+relations:
+  hostingProject:
+    description: 'Belongs to project: traverse from this Budget / Ration to its hostingProject to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: hostingProject
+    title: Belongs to project
+  ownerAccount:
+    description: 'Owned by: traverse from this Budget / Ration to its infrastructureAccount to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: infrastructureAccount
+    title: Owned by
+  project:
+    description: 'Belongs to project: traverse from this Budget / Ration to its deliveryProject to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: deliveryProject
+    title: Belongs to project
+  vercelTeam:
+    description: 'Belongs to team: traverse from this Budget / Ration to its vercelTeam to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: vercelTeam
+    title: Belongs to team
+schema:
+  properties:
+    accountingSource:
+      description: accountingSource of this Budget / Ration. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      title: accountingSource
+      type: string
+    alertThresholdPercent:
+      description: alertThresholdPercent of this Budget / Ration. Numeric measure agents may compare/threshold; check units
+        in the title and freshness before deciding.
+      title: alertThresholdPercent
+      type: number
+    currency:
+      description: 'USD or ration unit label [owner: governance]'
+      title: currency
+      type: string
+    estimatedGibHoursUsedMtd:
+      description: estimated
+      title: estimatedGibHoursUsedMtd
+      type: number
+    estimatedVcpuHoursUsedMtd:
+      description: estimated, no provider usage API
+      title: estimatedVcpuHoursUsedMtd
+      type: number
+    kind:
+      description: 'kind of this Budget / Ration. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: team-spend, ai-gateway, sandbox, ration, project. category
+        of this entity; determines which workflows and guardrails apply; Set by provider sync or governed workflow, not free
+        text.'
+      enum:
+      - team-spend
+      - ai-gateway
+      - sandbox
+      - ration
+      - project
+      title: kind
+      type: string
+    lastObservedAt:
+      description: lastObservedAt of this Budget / Ration. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      title: lastObservedAt
+      type: string
+    limitAmount:
+      description: 'Johnny-set; workflow-owned, never in Ocean JQ [owner: governance]'
+      title: limitAmount
+      type: number
+    maxConcurrentVms:
+      description: maxConcurrentVms of this Budget / Ration. Numeric measure agents may compare/threshold; check units in
+        the title and freshness before deciding.
+      title: maxConcurrentVms
+      type: number
+    maxSavedVms:
+      description: maxSavedVms of this Budget / Ration. Numeric measure agents may compare/threshold; check units in the title
+        and freshness before deciding.
+      title: maxSavedVms
+      type: number
+    maxSnapshots:
+      description: maxSnapshots of this Budget / Ration. Numeric measure agents may compare/threshold; check units in the
+        title and freshness before deciding.
+      title: maxSnapshots
+      type: number
+    monthlyGibHours:
+      description: monthlyGibHours of this Budget / Ration. Numeric measure agents may compare/threshold; check units in the
+        title and freshness before deciding.
+      title: monthlyGibHours
+      type: number
+    monthlyStorageGibHours:
+      description: monthlyStorageGibHours of this Budget / Ration. Numeric measure agents may compare/threshold; check units
+        in the title and freshness before deciding.
+      title: monthlyStorageGibHours
+      type: number
+    monthlyTransferGb:
+      description: monthlyTransferGb of this Budget / Ration. Numeric measure agents may compare/threshold; check units in
+        the title and freshness before deciding.
+      title: monthlyTransferGb
+      type: number
+    monthlyVcpuHours:
+      description: monthlyVcpuHours of this Budget / Ration. Numeric measure agents may compare/threshold; check units in
+        the title and freshness before deciding.
+      title: monthlyVcpuHours
+      type: number
+    panelCpu:
+      description: panelCpu of this Budget / Ration. Numeric measure agents may compare/threshold; check units in the title
+        and freshness before deciding.
+      title: panelCpu
+      type: number
+    panelDutyCycleTargetPercent:
+      description: Johnny decision; absent = unset
+      title: panelDutyCycleTargetPercent
+      type: number
+    panelMemoryGiB:
+      description: panelMemoryGiB of this Budget / Ration. Numeric measure agents may compare/threshold; check units in the
+        title and freshness before deciding.
+      title: panelMemoryGiB
+      type: number
+    panelSlug:
+      description: serveros-panel (reconciled; freestyle budgetEntity said 'panel')
+      title: panelSlug
+      type: string
+    panelStorageGiB:
+      description: panelStorageGiB of this Budget / Ration. Numeric measure agents may compare/threshold; check units in the
+        title and freshness before deciding.
+      title: panelStorageGiB
+      type: number
+    perVmMaxCpu:
+      description: perVmMaxCpu of this Budget / Ration. Numeric measure agents may compare/threshold; check units in the title
+        and freshness before deciding.
+      title: perVmMaxCpu
+      type: number
+    perVmMaxMemoryGiB:
+      description: perVmMaxMemoryGiB of this Budget / Ration. Numeric measure agents may compare/threshold; check units in
+        the title and freshness before deciding.
+      title: perVmMaxMemoryGiB
+      type: number
+    perVmMaxStorageGiB:
+      description: perVmMaxStorageGiB of this Budget / Ration. Numeric measure agents may compare/threshold; check units in
+        the title and freshness before deciding.
+      title: perVmMaxStorageGiB
+      type: number
+    period:
+      description: 'period of this Budget / Ration. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: monthly, weekly, daily, total. Set by provider sync or governed
+        workflow, not free text.'
+      enum:
+      - monthly
+      - weekly
+      - daily
+      - total
+      title: period
+      type: string
+    periodEndsAt:
+      description: periodEndsAt of this Budget / Ration. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: periodEndsAt
+      type: string
+    plan:
+      description: plan of this Budget / Ration. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: plan
+      type: string
+    provider:
+      description: 'provider of this Budget / Ration. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: cloudflare, fly, freestyle, other, vercel. which external
+        provider owns this; determines API, billing and budget; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - cloudflare
+      - fly
+      - freestyle
+      - other
+      - vercel
+      title: provider
+      type: string
+    reservePolicy:
+      description: reservePolicy of this Budget / Ration. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: reservePolicy
+      type: string
+    reservedConcurrentSlots:
+      description: reservedConcurrentSlots of this Budget / Ration. Numeric measure agents may compare/threshold; check units
+        in the title and freshness before deciding.
+      title: reservedConcurrentSlots
+      type: number
+    reservedSavedVmSlots:
+      description: reservedSavedVmSlots of this Budget / Ration. Numeric measure agents may compare/threshold; check units
+        in the title and freshness before deciding.
+      title: reservedSavedVmSlots
+      type: number
+    reservedSnapshotSlots:
+      description: reservedSnapshotSlots of this Budget / Ration. Numeric measure agents may compare/threshold; check units
+        in the title and freshness before deciding.
+      title: reservedSnapshotSlots
+      type: number
+    spentAmount:
+      description: 'label via spentSource; estimated/manual until provider usage API proven [owner: provider-or-estimate]'
+      title: spentAmount
+      type: number
+    spentSource:
+      description: 'spentSource of this Budget / Ration. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: provider, estimated, manual, unknown. Set by provider sync
+        or governed workflow, not free text.'
+      enum:
+      - provider
+      - estimated
+      - manual
+      - unknown
+      title: spentSource
+      type: string
+    status:
+      description: 'Dec 28 $40 exhaustion / 11 paused projects is the state this must surface [owner: provider-or-estimate].
+        Values: ok, warning, exhausted, paused-projects, unknown. current state; agents must check it before acting and never
+        assume a stale value is live; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - ok
+      - warning
+      - exhausted
+      - paused-projects
+      - unknown
+      title: status
+      type: string
+  required:
+  - kind
+  - provider
+title: Budget / Ration
+updatedAt: '2026-12-29T19:21:47.253Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

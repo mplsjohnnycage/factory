@@ -1,0 +1,48 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:52:24.924Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: neonOperation
+mirrorProperties: {}
+relations:
+  branch:
+    description: Operation -> branch, when branch-scoped.
+    many: false
+    required: false
+    target: neonBranch
+    title: On branch
+  project:
+    description: Operation -> project it acted on.
+    many: false
+    required: false
+    target: neonProject
+    title: In project
+schema:
+  properties:
+    action:
+      description: e.g. start_compute, suspend_compute, apply_config, timeline_archive, tenant_detach.
+      title: Action
+      type: string
+    createdAt:
+      description: Operation creation time.
+      format: date-time
+      title: Created
+      type: string
+    operationId:
+      description: Provider operation uuid.
+      title: Operation id
+      type: string
+    status:
+      description: finished=done; running=in flight, poll; failed=error, read detail; unknown=not probed.
+      enum:
+      - finished
+      - running
+      - failed
+      - unknown
+      title: Status
+      type: string
+  required:
+  - operationId
+title: Neon Operation
+updatedAt: '2026-12-29T20:56:46.460Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

@@ -1,0 +1,30 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:38:21.039Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: hostingProject
+mirrorProperties: {}
+relations:
+  budget:
+    description: 'Charged against budget: traverse from this Hosting Project to its budget to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: budget
+    title: Charged against budget
+schema:
+  properties:
+    provider:
+      description: Provider of this Hosting Project. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Provider
+      type: string
+    status:
+      description: Status of this Hosting Project. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Status
+      type: string
+  required: []
+title: Hosting Project
+updatedAt: '2026-12-29T19:23:26.675Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

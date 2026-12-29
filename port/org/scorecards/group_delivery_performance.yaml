@@ -1,0 +1,105 @@
+blueprint: _team
+createdAt: '2026-12-22T14:40:50.922Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+filter:
+  combinator: and
+  conditions:
+  - operator: '='
+    property: type
+    value: group
+id: group_delivery_performance
+identifier: group_delivery_performance
+levels:
+- color: paleBlue
+  title: Basic
+- color: bronze
+  title: Bronze
+- color: silver
+  title: Silver
+- color: gold
+  title: Gold
+rules:
+- identifier: github_cycle_time_under_24h
+  level: Silver
+  query:
+    combinator: and
+    conditions:
+    - operator: <
+      property: github_pr_cycle_time
+      value: 24
+  title: Avg PR cycle time < 24h
+- identifier: github_cycle_time_under_7d
+  level: Bronze
+  query:
+    combinator: and
+    conditions:
+    - operator: <
+      property: github_pr_cycle_time
+      value: 168
+  title: Avg PR cycle time < 7 days
+- identifier: github_has_merged_prs
+  level: Bronze
+  query:
+    combinator: and
+    conditions:
+    - operator: '>='
+      property: github_merged_prs_per_service_last_month
+      value: 8
+  title: Merged PRs ≥ 2/week per service
+- identifier: github_low_stale_prs
+  level: Bronze
+  query:
+    combinator: and
+    conditions:
+    - operator: <=
+      property: github_stale_pr_share_percent
+      value: 10
+  title: Stale PR share ≤ 10%
+- identifier: github_good_throughput
+  level: Silver
+  query:
+    combinator: and
+    conditions:
+    - operator: '>='
+      property: github_merged_prs_per_service_last_month
+      value: 20
+  title: Merged PRs ≥ 5/week per service
+- identifier: github_throughput_not_degrading
+  level: Silver
+  query:
+    combinator: and
+    conditions:
+    - operator: '!='
+      property: github_throughput_trend
+      value: Degrading
+  title: Throughput not degrading
+- identifier: github_excellent_throughput
+  level: Gold
+  query:
+    combinator: and
+    conditions:
+    - operator: '>='
+      property: github_merged_prs_per_service_last_month
+      value: 40
+  title: Merged PRs ≥ 10/week per service
+- identifier: github_cycle_time_under_1h
+  level: Gold
+  query:
+    combinator: and
+    conditions:
+    - operator: <
+      property: github_pr_cycle_time
+      value: 1
+  title: Avg PR cycle time < 1h
+- identifier: github_cycle_time_not_degrading
+  level: Gold
+  query:
+    combinator: and
+    conditions:
+    - operator: '!='
+      property: github_cycle_time_trend
+      value: Degrading
+  title: PR cycle time not degrading
+title: Delivery Performance (Group)
+updatedAt: '2026-12-22T14:40:54.396Z'
+updatedBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD

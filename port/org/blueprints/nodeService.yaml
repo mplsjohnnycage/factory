@@ -1,0 +1,87 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:36:08.663Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: nodeService
+mirrorProperties: {}
+relations:
+  node:
+    description: 'Runs on node: traverse from this Node Service to its executionNode to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Required relation. '
+    many: false
+    required: true
+    target: executionNode
+    title: Runs on node
+  servesProject:
+    description: 'Belongs to project: traverse from this Node Service to its deliveryProject to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: deliveryProject
+    title: Belongs to project
+schema:
+  properties:
+    description:
+      description: Description of this Node Service. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Description
+      type: string
+    enabled:
+      description: Enabled of this Node Service. Binary flag agents may use directly as a condition.
+      title: Enabled
+      type: boolean
+    lastSyncedAt:
+      description: Last sync of this Node Service. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Last sync
+      type: string
+    loadState:
+      description: Load state of this Node Service. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Load state
+      type: string
+    providerServiceId:
+      description: Provider service id of this Node Service. External provider identifier, copied exactly from the provider;
+        not a Port entity relation.
+      title: Provider service id
+      type: string
+    state:
+      description: 'State of this Node Service. Synced from the provider/integration or set by a governed Port workflow; treat
+        as observed state, recheck before acting. Values: active, inactive, failed, unknown. lifecycle state; only terminal
+        success states count as done; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - active
+      - inactive
+      - failed
+      - unknown
+      title: State
+      type: string
+    syncStatus:
+      description: 'Sync status of this Node Service. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: live, stale, missing, held. sync state; stale/failed means
+        catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      - held
+      title: Sync status
+      type: string
+    unitName:
+      description: Unit name of this Node Service. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Unit name
+      type: string
+  required:
+  - providerServiceId
+  - unitName
+  - state
+  - loadState
+  - enabled
+  - description
+  - lastSyncedAt
+  - syncStatus
+title: Node Service
+updatedAt: '2026-12-29T19:24:17.110Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

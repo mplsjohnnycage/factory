@@ -1,0 +1,68 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-25T04:37:30.706Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: Port-governed execution provider registry. Discovery is not dispatch authorization. Neon leases and verified
+  provider receipts remain mandatory.
+identifier: gettupp_runtime_provider
+mirrorProperties: {}
+relations: {}
+schema:
+  properties:
+    capabilities:
+      description: Capabilities of this GettUpp Runtime Provider. Synced from the provider/integration or set by a governed
+        Port workflow; treat as observed state, recheck before acting.
+      items:
+        type: string
+      title: Capabilities
+      type: array
+    costPolicy:
+      description: 'Cost policy of this GettUpp Runtime Provider. Synced from the provider/integration or set by a governed
+        Port workflow; treat as observed state, recheck before acting. Values: free_only, approval_required. Set by provider
+        sync or governed workflow, not free text.'
+      enum:
+      - free_only
+      - approval_required
+      title: Cost policy
+      type: string
+    dispatchEnabled:
+      default: false
+      description: Dispatch enabled of this GettUpp Runtime Provider. Binary flag agents may use directly as a condition.
+      title: Dispatch enabled
+      type: boolean
+    evidence:
+      description: Verification evidence of this GettUpp Runtime Provider. Synced from the provider/integration or set by
+        a governed Port workflow; treat as observed state, recheck before acting.
+      title: Verification evidence
+      type: string
+    provider:
+      description: 'Provider of this GettUpp Runtime Provider. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting. Values: archil, instabox, sprites. which external provider
+        owns this; determines API, billing and budget; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - archil
+      - instabox
+      - sprites
+      title: Provider
+      type: string
+    state:
+      description: 'Connection state of this GettUpp Runtime Provider. Synced from the provider/integration or set by a governed
+        Port workflow; treat as observed state, recheck before acting. Values: discovered, credential_pending, registered,
+        verified, blocked. lifecycle state; only terminal success states count as done; Set by provider sync or governed workflow,
+        not free text.'
+      enum:
+      - discovered
+      - credential_pending
+      - registered
+      - verified
+      - blocked
+      title: Connection state
+      type: string
+  required:
+  - provider
+  - state
+  - costPolicy
+  - dispatchEnabled
+title: GettUpp Runtime Provider
+updatedAt: '2026-12-29T19:22:56.038Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

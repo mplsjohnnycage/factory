@@ -1,0 +1,127 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:35:24.141Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: DefaultProperty
+identifier: deploymentEnvironment
+mirrorProperties: {}
+relations:
+  budget:
+    description: 'Charged against budget: traverse from this Deployment Environment to its budget to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: budget
+    title: Charged against budget
+  currentDeployment:
+    description: 'Deployed as: traverse from this Deployment Environment to its projectDeployment to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: projectDeployment
+    title: Deployed as
+  hostingProject:
+    description: 'Belongs to project: traverse from this Deployment Environment to its hostingProject to resolve ownership,
+      placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: hostingProject
+    title: Belongs to project
+  project:
+    description: 'Belongs to project: traverse from this Deployment Environment to its deliveryProject to resolve ownership,
+      placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: deliveryProject
+    title: Belongs to project
+  vercelProject:
+    description: Traverse environment (production/preview/custom) -> its Vercel project; env vars and domains scope to this.
+    many: false
+    required: false
+    target: vercelProject
+    title: Belongs to Vercel project
+schema:
+  properties:
+    branch:
+      description: 'branch matcher / production branch [owner: provider]'
+      title: branch
+      type: string
+    dashboardUrl:
+      description: Vercel environment settings URL for the project.
+      format: url
+      title: Dashboard URL
+      type: string
+    kind:
+      description: 'kind of this Deployment Environment. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: production, preview, development, custom. category of this
+        entity; determines which workflows and guardrails apply; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - production
+      - preview
+      - development
+      - custom
+      title: kind
+      type: string
+    lastSyncedAt:
+      description: When this entity was last observed from the provider (UTC). Stale timestamp = do not trust status fields
+        without recheck.
+      format: date-time
+      title: Last synced at
+      type: string
+    protection:
+      description: 'Port-owned policy label; NEVER in Ocean JQ [owner: governance]'
+      title: protection
+      type: string
+    provider:
+      description: 'provider of this Deployment Environment. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting. Values: vercel, cloudflare, fly, other. which external provider
+        owns this; determines API, billing and budget; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - vercel
+      - cloudflare
+      - fly
+      - other
+      title: provider
+      type: string
+    slug:
+      description: 'production|preview|development|<custom slug> [owner: provider]'
+      title: slug
+      type: string
+    sourceId:
+      description: 'Vercel custom-environment id; empty for built-in kinds [owner: provider]'
+      title: sourceId
+      type: string
+    sourceUrl:
+      description: sourceUrl of this Deployment Environment. Navigable link to the external resource/dashboard; open it to
+        verify live state.
+      format: url
+      title: sourceUrl
+      type: string
+    status:
+      description: 'missing = tombstone, never sync-delete [owner: provider]. Values: active, paused, missing, unknown. current
+        state; agents must check it before acting and never assume a stale value is live; Set by provider sync or governed
+        workflow, not free text.'
+      enum:
+      - active
+      - paused
+      - missing
+      - unknown
+      title: status
+      type: string
+    syncStatus:
+      description: 'syncStatus of this Deployment Environment. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting. Values: live, stale, missing. sync state; stale/failed means
+        catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      title: syncStatus
+      type: string
+  required:
+  - kind
+  - provider
+  - slug
+title: Deployment Environment
+updatedAt: '2026-12-29T20:54:04.784Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

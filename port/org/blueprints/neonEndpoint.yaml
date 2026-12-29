@@ -1,0 +1,71 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:52:12.193Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: neonEndpoint
+mirrorProperties: {}
+relations:
+  branch:
+    description: Endpoint -> branch it computes for; suspend drops its connections.
+    many: false
+    required: false
+    target: neonBranch
+    title: Serves branch
+  project:
+    description: Endpoint -> Neon project (CU quota owner).
+    many: false
+    required: false
+    target: neonProject
+    title: In project
+schema:
+  properties:
+    currentState:
+      description: active=awake/billing CU; idle=suspended scale-to-zero, wakes on query; unknown=not probed.
+      enum:
+      - active
+      - idle
+      - unknown
+      title: Compute state
+      type: string
+    endpointId:
+      description: Provider endpoint id ep-... copied exactly.
+      title: Endpoint id
+      type: string
+    endpointType:
+      description: read_write=primary compute, accepts writes; read_only=replica, reads only.
+      enum:
+      - read_write
+      - read_only
+      - unknown
+      title: Type
+      type: string
+    host:
+      description: Direct (non-pooled) hostname; migrations/admin. Not a credential.
+      title: Direct host
+      type: string
+    lastSyncedAt:
+      description: Last inventory read.
+      format: date-time
+      title: Last synced
+      type: string
+    maxCu:
+      description: Maximum compute units; quota is the dollar cap.
+      title: Autoscaling max CU
+      type: number
+    minCu:
+      description: Minimum compute units (1 CU ~4GB RAM).
+      title: Autoscaling min CU
+      type: number
+    pooledHost:
+      description: PgBouncer transaction-mode hostname (-pooler); app DATABASE_URL host. Not a credential.
+      title: Pooled host
+      type: string
+    region:
+      description: AWS region id; backend services only in us-east-1/us-east-2/eu-central-1/ap-southeast-1.
+      title: Region
+      type: string
+  required:
+  - endpointId
+title: Neon Endpoint (Compute)
+updatedAt: '2026-12-29T20:56:35.298Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

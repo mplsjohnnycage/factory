@@ -1,0 +1,93 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:33.040Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: Agent skills available to AI agents and coding assistants
+icon: Book
+identifier: _ai_skill
+mirrorProperties: {}
+ownership:
+  title: Owning Teams
+  type: Direct
+relations: {}
+schema:
+  properties:
+    allowed_tools:
+      description: Space-delimited list of pre-approved tools, as declared in the `allowed-tools` field of the SKILL.md frontmatter
+      icon: DefaultProperty
+      title: Allowed Tools
+      type: string
+    compatibility:
+      description: Environment requirements (intended product, system packages, network access), as declared in the SKILL.md
+        frontmatter
+      icon: DefaultProperty
+      maxLength: 500
+      title: Compatibility
+      type: string
+    description:
+      description: What the skill does and when to use it, as declared in the SKILL.md frontmatter
+      icon: DefaultProperty
+      maxLength: 1024
+      minLength: 1
+      title: Description
+      type: string
+    expose_through_port_ai:
+      default: true
+      description: If true, this skill is available to Port AI
+      icon: DefaultProperty
+      title: Expose through Port AI
+      type: boolean
+    expose_through_port_mcp:
+      default: true
+      description: If true, this skill is loadable via Port MCP
+      icon: DefaultProperty
+      title: Expose through Port MCP
+      type: boolean
+    files:
+      description: Supporting files of the skill folder (e.g. references, scripts, assets)
+      icon: DefaultProperty
+      items:
+        properties:
+          content:
+            title: Content
+            type: string
+          path:
+            title: Path
+            type: string
+        required:
+        - path
+        - content
+        type: object
+      title: Files
+      type: array
+    instructions:
+      description: The SKILL.md body, without the frontmatter
+      format: markdown
+      icon: Markdown
+      title: Instructions
+      type: string
+    license:
+      description: License name or reference to a bundled license file, as declared in the SKILL.md frontmatter
+      icon: DefaultProperty
+      title: License
+      type: string
+    metadata:
+      description: Additional key-value pairs, as declared in the `metadata` field of the SKILL.md frontmatter
+      icon: DefaultProperty
+      title: Metadata
+      type: object
+    name:
+      description: The skill name, as declared in the SKILL.md frontmatter. Lowercase letters, digits and single hyphens,
+        up to 64 characters
+      icon: DefaultProperty
+      maxLength: 64
+      minLength: 1
+      pattern: ^[a-z0-9]+(-[a-z0-9]+)*$
+      title: Name
+      type: string
+  required:
+  - name
+  - description
+title: AI Skill
+updatedAt: '2026-12-22T14:38:33.040Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

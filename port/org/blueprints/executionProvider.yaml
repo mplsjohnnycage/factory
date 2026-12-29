@@ -1,0 +1,104 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:55:38.337Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: executionProvider
+mirrorProperties: {}
+relations:
+  fleet:
+    description: 'Part of fleet: traverse from this Execution Provider to its executionFleet to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: executionFleet
+    title: Part of fleet
+  nodeHostVm:
+    description: 'Node host VM (Freestyle, host only): traverse from this Execution Provider to its freestyleVm to resolve
+      ownership, placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not
+      none.'
+    many: false
+    required: false
+    target: freestyleVm
+    title: Node host VM (Freestyle, host only)
+  nodes:
+    description: 'Execution nodes: traverse from this Execution Provider to its executionNode to resolve ownership, placement,
+      dependency or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: executionNode
+    title: Execution nodes
+  panelHostVm:
+    description: 'Panel host VM (Freestyle, host only): traverse from this Execution Provider to its freestyleVm to resolve
+      ownership, placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not
+      none.'
+    many: false
+    required: false
+    target: freestyleVm
+    title: Panel host VM (Freestyle, host only)
+schema:
+  properties:
+    apiBase:
+      description: API base of this Execution Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: API base
+      type: string
+    kind:
+      description: 'Kind of this Execution Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: serveros, freestyle, other. category of this entity; determines
+        which workflows and guardrails apply; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - serveros
+      - freestyle
+      - other
+      title: Kind
+      type: string
+    panelUrl:
+      description: Panel URL of this Execution Provider. Navigable link to the external resource/dashboard; open it to verify
+        live state.
+      title: Panel URL
+      type: string
+    role:
+      description: 'ServerOS=primary-execution. Freestyle=host-management-only (wake/pause/list panel+node VMs), never general
+        execution. Values: primary-execution, host-management-only, other. role in Johnny''s model; primary-execution may
+        run jobs, host-management-only may only wake/pause/list ServerOS host VMs; Set by provider sync or governed workflow,
+        not free text.'
+      enum:
+      - primary-execution
+      - host-management-only
+      - other
+      title: Role
+      type: string
+    scopeNote:
+      description: Scope note of this Execution Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Scope note
+      type: string
+    secretName:
+      description: Port secret name (name only) of this Execution Provider. NAME/reference only, never a secret value; value
+        lives in Port secrets/provider vault.
+      title: Port secret name (name only)
+      type: string
+    status:
+      description: 'Status of this Execution Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: active, blocked, held, unknown. current state; agents must
+        check it before acting and never assume a stale value is live; Set by provider sync or governed workflow, not free
+        text.'
+      enum:
+      - active
+      - blocked
+      - held
+      - unknown
+      title: Status
+      type: string
+    workspace:
+      description: Workspace of this Execution Provider. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Workspace
+      type: string
+  required:
+  - kind
+  - role
+  - status
+title: Execution Provider
+updatedAt: '2026-12-29T19:22:20.091Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

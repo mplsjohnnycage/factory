@@ -1,0 +1,333 @@
+aggregationProperties:
+  failed_workflow_runs_30d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Workflow runs that ended in failure in the last 30 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: createdAt
+        value:
+          preset: lastMonth
+      - operator: '='
+        property: conclusion
+        value: failure
+    target: githubWorkflowRun
+    title: Monthly Failed Workflow Runs
+    type: number
+  failed_workflow_runs_7d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Workflow runs that ended in failure in the last 7 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: createdAt
+        value:
+          preset: lastWeek
+      - operator: '='
+        property: conclusion
+        value: failure
+    target: githubWorkflowRun
+    title: Weekly Failed Workflow Runs
+    type: number
+  merged_prs_last_month:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Pull requests merged in the last 30 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: mergedAt
+        value:
+          preset: lastMonth
+    target: githubPullRequest
+    title: Monthly PR Throughput
+    type: number
+  merged_prs_last_week:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Pull requests merged in the last 7 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: mergedAt
+        value:
+          preset: lastWeek
+    target: githubPullRequest
+    title: Weekly PR Throughput
+    type: number
+  open_prs:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Open pull requests
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: '='
+        property: status
+        value: open
+    target: githubPullRequest
+    title: Open PRs
+    type: number
+  pr_cycle_time:
+    calculationSpec:
+      averageOf: total
+      calculationBy: property
+      func: average
+      measureTimeBy: $createdAt
+      property: cycle_time_hours
+    description: Average time from PR creation to merge (last month)
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: mergedAt
+        value:
+          preset: lastMonth
+    target: githubPullRequest
+    title: Monthly PR Cycle Time
+    type: number
+  pr_cycle_time_weekly:
+    calculationSpec:
+      averageOf: total
+      calculationBy: property
+      func: average
+      measureTimeBy: $createdAt
+      property: cycle_time_hours
+    description: Average time from PR creation to merge (last week)
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: mergedAt
+        value:
+          preset: lastWeek
+    target: githubPullRequest
+    title: Weekly PR Cycle Time
+    type: number
+  stale_prs_7d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Open PRs older than 7 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: '='
+        property: status
+        value: open
+      - operator: notBetween
+        property: createdAt
+        value:
+          preset: lastWeek
+    target: githubPullRequest
+    title: Stale PRs (7d+)
+    type: number
+  workflow_runs_30d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Total workflow runs in the last 30 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: createdAt
+        value:
+          preset: lastMonth
+    target: githubWorkflowRun
+    title: Monthly Workflow Runs
+    type: number
+  workflow_runs_7d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Total workflow runs in the last 7 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: createdAt
+        value:
+          preset: lastWeek
+    target: githubWorkflowRun
+    title: Weekly Workflow Runs
+    type: number
+calculationProperties:
+  cycle_time_trend:
+    calculation: ((.properties.pr_cycle_time // 0) - (.properties.pr_cycle_time_weekly // 0)) as $diff | if $diff > 0 then
+      "Improving" elif $diff < 0 then "Degrading" else "Stable" end
+    colorized: true
+    colors:
+      Degrading: red
+      Improving: green
+      Stable: blue
+    description: Weekly vs monthly PR cycle time — Improving, Stable, or Degrading
+    icon: DefaultProperty
+    title: PR Cycle Time Trend
+    type: string
+  failure_rate_trend:
+    calculation: ((if (.properties.workflow_runs_30d != null and .properties.workflow_runs_30d != 0) then ((.properties.failed_workflow_runs_30d
+      // 0) / .properties.workflow_runs_30d) * 100 | floor else 0 end) - (if (.properties.workflow_runs_7d != null and .properties.workflow_runs_7d
+      != 0) then ((.properties.failed_workflow_runs_7d // 0) / .properties.workflow_runs_7d) * 100 | floor else 0 end)) as
+      $diff | if $diff > 0 then "Improving" elif $diff < 0 then "Degrading" else "Stable" end
+    colorized: true
+    colors:
+      Degrading: red
+      Improving: green
+      Stable: blue
+    description: Weekly failure rate vs monthly average — Improving, Stable, or Degrading
+    icon: DefaultProperty
+    title: Workflow Failure Rate Trend
+    type: string
+  monthly_workflow_failure_rate:
+    calculation: if (.properties.workflow_runs_30d != null and .properties.workflow_runs_30d != 0) then ((.properties.failed_workflow_runs_30d
+      // 0) / .properties.workflow_runs_30d) * 100 | floor else 0 end
+    description: Percentage of workflow runs that failed in the last 30 days
+    icon: DefaultProperty
+    title: Monthly Workflow Failure Rate (%)
+    type: number
+  stale_pr_share_percent:
+    calculation: if (.properties.open_prs != null and .properties.open_prs != 0) then (.properties.stale_prs_7d / .properties.open_prs)
+      * 100 else 0 end
+    description: Percentage of open PRs that are older than 7 days
+    icon: DefaultProperty
+    title: Stale PR Share (%)
+    type: number
+  throughput_trend:
+    calculation: ((.properties.merged_prs_last_week // 0) * 30 - (.properties.merged_prs_last_month // 0) * 7) as $diff |
+      if $diff > 0 then "Improving" elif $diff < 0 then "Degrading" else "Stable" end
+    colorized: true
+    colors:
+      Degrading: red
+      Improving: green
+      Stable: blue
+    description: Weekly vs monthly PR throughput rate — Improving, Stable, or Degrading
+    icon: DefaultProperty
+    title: PR Throughput Trend
+    type: string
+  weekly_workflow_failure_rate:
+    calculation: if (.properties.workflow_runs_7d != null and .properties.workflow_runs_7d != 0) then ((.properties.failed_workflow_runs_7d
+      // 0) / .properties.workflow_runs_7d) * 100 | floor else 0 end
+    description: Percentage of workflow runs that failed in the last 7 days
+    icon: DefaultProperty
+    title: Weekly Workflow Failure Rate (%)
+    type: number
+createdAt: '2026-12-22T14:39:59.032Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+icon: Github
+identifier: githubRepository
+mirrorProperties: {}
+ownership:
+  type: Direct
+relations:
+  deliveryProjects:
+    description: Traverse repo -> delivery projects it serves.
+    many: true
+    required: false
+    target: deliveryProject
+    title: Delivered in
+  githubTeams:
+    description: 'Belongs to team: traverse from this GitHub Repository to its githubTeam to resolve ownership, placement,
+      dependency or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: githubTeam
+    title: Belongs to team
+  neonBranches:
+    description: Repo -> Neon preview branches created for its PRs.
+    many: true
+    required: false
+    target: neonBranch
+    title: Preview branches
+  neonProjects:
+    description: Repo -> Neon projects it deploys against; branch-per-PR previews fork there.
+    many: true
+    required: false
+    target: neonProject
+    title: Uses Neon projects
+  vercelProjects:
+    description: Traverse repo -> Vercel projects deploying it; check paused/status before merging to production branch.
+    many: true
+    required: false
+    target: vercelProject
+    title: Deployed as Vercel projects
+schema:
+  properties:
+    codeowners:
+      description: CODEOWNERS of this GitHub Repository. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: markdown
+      title: CODEOWNERS
+      type: string
+    defaultBranch:
+      description: Default branch of this GitHub Repository. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      title: Default branch
+      type: string
+    description:
+      description: Description of this GitHub Repository. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Description
+      type: string
+    gitignore:
+      description: Git Ignore of this GitHub Repository. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Git Ignore
+      type: string
+    language:
+      description: Language of this GitHub Repository. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Language
+      type: string
+    last_push:
+      description: Last commit to the main branch
+      format: date-time
+      title: Last Repository Push
+      type: string
+    pr_template:
+      description: PR Template of this GitHub Repository. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: PR Template
+      type: string
+    readme:
+      description: README of this GitHub Repository. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: markdown
+      title: README
+      type: string
+    url:
+      description: Repository URL of this GitHub Repository. Navigable link to the external resource/dashboard; open it to
+        verify live state.
+      format: url
+      title: Repository URL
+      type: string
+    visibility:
+      description: Visibility of this GitHub Repository. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Visibility
+      type: string
+  required: []
+title: GitHub Repository
+updatedAt: '2026-12-29T20:57:30.527Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

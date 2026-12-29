@@ -1,0 +1,151 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:40:00.594Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+icon: Github
+identifier: githubWorkflowRun
+mirrorProperties:
+  service_name:
+    path: service.$title
+    title: Service Name
+  workflow_current_result:
+    path: workflow.result
+    title: Workflow Current Result
+  workflow_name:
+    path: workflow.path
+    title: Workflow Name
+ownership:
+  path: service
+  title: Owning Teams
+  type: Inherited
+relations:
+  pullRequests:
+    description: 'Pull Requests: traverse from this GitHub Workflow Run to its githubPullRequest to resolve ownership, placement,
+      dependency or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: githubPullRequest
+    title: Pull Requests
+  repository:
+    description: 'Code lives in: traverse from this GitHub Workflow Run to its githubRepository to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: githubRepository
+    title: Code lives in
+  service:
+    description: 'Depends on service: traverse from this GitHub Workflow Run to its service to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: service
+    title: Depends on service
+  workflow:
+    description: 'Automated by workflow: traverse from this GitHub Workflow Run to its githubWorkflow to resolve ownership,
+      placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: githubWorkflow
+    title: Automated by workflow
+schema:
+  properties:
+    conclusion:
+      description: 'Conclusion of this GitHub Workflow Run. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting. Values: success, failure, cancelled, skipped, timed_out,
+        action_required, neutral, stale, startup_failure. Set by provider sync or governed workflow, not free text.'
+      enum:
+      - success
+      - failure
+      - cancelled
+      - skipped
+      - timed_out
+      - action_required
+      - neutral
+      - stale
+      - startup_failure
+      enumColors:
+        action_required: yellow
+        cancelled: lightGray
+        failure: red
+        neutral: lightGray
+        skipped: lightGray
+        stale: darkGray
+        startup_failure: red
+        success: green
+        timed_out: orange
+      title: Conclusion
+      type: string
+    createdAt:
+      description: Created At of this GitHub Workflow Run. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      format: date-time
+      title: Created At
+      type: string
+    headBranch:
+      description: Head Branch of this GitHub Workflow Run. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      title: Head Branch
+      type: string
+    link:
+      description: Link of this GitHub Workflow Run. Navigable link to the external resource/dashboard; open it to verify
+        live state.
+      format: url
+      title: Link
+      type: string
+    name:
+      description: Name of this GitHub Workflow Run. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Name
+      type: string
+    runAttempt:
+      description: Run Attempt of this GitHub Workflow Run. Numeric measure agents may compare/threshold; check units in the
+        title and freshness before deciding.
+      title: Run Attempt
+      type: number
+    runNumber:
+      description: Run Number of this GitHub Workflow Run. Numeric measure agents may compare/threshold; check units in the
+        title and freshness before deciding.
+      title: Run Number
+      type: number
+    runStartedAt:
+      description: Run Started At of this GitHub Workflow Run. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      format: date-time
+      title: Run Started At
+      type: string
+    status:
+      description: 'Status of this GitHub Workflow Run. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: queued, in_progress, completed, waiting, requested, pending.
+        current state; agents must check it before acting and never assume a stale value is live; Set by provider sync or
+        governed workflow, not free text.'
+      enum:
+      - queued
+      - in_progress
+      - completed
+      - waiting
+      - requested
+      - pending
+      enumColors:
+        completed: green
+        in_progress: blue
+        pending: yellow
+        queued: lightGray
+        requested: orange
+        waiting: yellow
+      title: Status
+      type: string
+    triggeringActor:
+      description: Triggering Actor of this GitHub Workflow Run. Synced from the provider/integration or set by a governed
+        Port workflow; treat as observed state, recheck before acting.
+      title: Triggering Actor
+      type: string
+    updatedAt:
+      description: Updated At of this GitHub Workflow Run. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      format: date-time
+      title: Updated At
+      type: string
+  required: []
+title: GitHub Workflow Run
+updatedAt: '2026-12-29T19:23:23.051Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

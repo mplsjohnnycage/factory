@@ -1,0 +1,82 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:38:12.183Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: sandboxEnvironment
+mirrorProperties: {}
+relations:
+  freestyleVm:
+    description: 'Hosted on: traverse from this Sandbox Environment to its freestyleVm to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: freestyleVm
+    title: Hosted on
+  providerEntity:
+    description: 'Provided by: traverse from this Sandbox Environment to its sandboxProvider to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: sandboxProvider
+    title: Provided by
+schema:
+  properties:
+    createdAt:
+      description: Created at of this Sandbox Environment. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      title: Created at
+      type: string
+    environment:
+      description: Environment of this Sandbox Environment. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      title: Environment
+      type: string
+    image:
+      description: Image of this Sandbox Environment. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Image
+      type: string
+    provider:
+      description: 'Provider of this Sandbox Environment. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: freestyle, docker, sprites, codespaces, vercel, fly, other.
+        which external provider owns this; determines API, billing and budget; Set by provider sync or governed workflow,
+        not free text.'
+      enum:
+      - freestyle
+      - docker
+      - sprites
+      - codespaces
+      - vercel
+      - fly
+      - other
+      title: Provider
+      type: string
+    providerId:
+      description: Provider ID of this Sandbox Environment. External provider identifier, copied exactly from the provider;
+        not a Port entity relation.
+      title: Provider ID
+      type: string
+    sourceId:
+      description: Source ID of this Sandbox Environment. External provider identifier, copied exactly from the provider;
+        not a Port entity relation.
+      title: Source ID
+      type: string
+    sourceUrl:
+      description: Source URL of this Sandbox Environment. Navigable link to the external resource/dashboard; open it to verify
+        live state.
+      title: Source URL
+      type: string
+    status:
+      description: Status of this Sandbox Environment. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Status
+      type: string
+    updatedAt:
+      description: Updated at of this Sandbox Environment. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      title: Updated at
+      type: string
+  required: []
+title: Sandbox Environment
+updatedAt: '2026-12-29T19:24:30.734Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

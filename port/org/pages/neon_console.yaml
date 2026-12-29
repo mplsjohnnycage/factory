@@ -1,0 +1,248 @@
+after: serveros_console
+description: 'Mirror Neon dashboard: org, projects, branches, databases, roles, endpoints, Auth/Realtime/Functions/Object
+  Storage/AI Gateway, connections (names only), operations, repo integrations. Reads open, writes approval-gated. Secret PORT_NEON_API_TOKEN
+  name only (blocked).'
+icon: Apps
+identifier: neon_console
+layout:
+- columns:
+  - id: c7f886f3-dde6-5e0b-8dce-0a9e9905eb19
+    size: 12
+  height: 500
+- columns:
+  - id: b054c49e-eb3e-58ad-9ff1-27d58fcdecdf
+    size: 12
+  height: 500
+- columns:
+  - id: 28c843c6-a691-5293-8ef5-6053e2b3c72c
+    size: 12
+  height: 500
+- columns:
+  - id: 67ef4944-f5df-5cea-97e4-cd160d0245d9
+    size: 12
+  height: 500
+- columns:
+  - id: 15a6be2c-36d4-5d31-9d71-919889c69957
+    size: 12
+  height: 500
+- columns:
+  - id: ac83a902-9ccf-5946-8e38-a6d5806c65db
+    size: 12
+  height: 500
+- columns:
+  - id: 954f2ecf-499d-5fb7-9ea6-7da2665dc1c9
+    size: 12
+  height: 500
+- columns:
+  - id: bf7a9b72-ca66-5ca5-b3b5-9162e53dcb2b
+    size: 12
+  height: 500
+- columns:
+  - id: c35d5e2b-aac1-5a68-a5a7-ebdfa3758167
+    size: 12
+  height: 500
+- columns:
+  - id: f4878178-616d-57f5-90a2-b0cb55268bc7
+    size: 12
+  height: 500
+- columns:
+  - id: f59deae5-8a7e-59e6-a85b-2dd7aa5fe8ce
+    size: 12
+  height: 500
+- columns:
+  - id: 35b321f7-015a-5f22-8820-5e00eabc941d
+    size: 12
+  height: 500
+- columns:
+  - id: 8423951f-74d2-5ff9-a6c8-7bd246348008
+    size: 12
+  height: 500
+- columns:
+  - id: ff02af32-9e33-54e8-bebe-bfe6ded39820
+    size: 12
+  height: 500
+- columns:
+  - id: 279b98d3-5303-58d9-86da-fd27ded6bd09
+    size: 12
+  height: 500
+protected: false
+sidebar: catalog
+tabs: []
+title: Neon Console
+type: dashboard
+visibility: org
+widgets:
+- id: c7f886f3-dde6-5e0b-8dce-0a9e9905eb19
+  markdown: '## Neon Console
+
+    Org **Johnny** (free) → Projects → Branches → Databases/Roles/Endpoints. Backend per branch: Auth · Realtime · Functions
+    · Object Storage · AI Gateway · Data API (4 AWS regions only; us-west-2 unavailable).
+
+
+    **Status: BLOCKED secret** — `PORT_NEON_API_TOKEN` missing/invalid in Port, workflow dispatch 401. Browser lane: Neon
+    console org API key → Port Credentials>Secrets (name only here). Reads open, writes INPUT approval-gated, none dispatched.
+    Connection strings/passwords never catalogued — names only.'
+  source: custom
+  title: Neon
+  type: markdown
+- blueprint: neonProject
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: neonProject
+  displayMode: widget
+  id: b054c49e-eb3e-58ad-9ff1-27d58fcdecdf
+  title: Projects
+  type: table-entities-explorer
+- blueprint: neonBranch
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: neonBranch
+  displayMode: widget
+  id: 28c843c6-a691-5293-8ef5-6053e2b3c72c
+  title: Branches
+  type: table-entities-explorer
+- blueprint: neonDatabase
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: neonDatabase
+  displayMode: widget
+  id: 67ef4944-f5df-5cea-97e4-cd160d0245d9
+  title: Databases
+  type: table-entities-explorer
+- blueprint: neonRole
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: neonRole
+  displayMode: widget
+  id: 15a6be2c-36d4-5d31-9d71-919889c69957
+  title: Roles
+  type: table-entities-explorer
+- blueprint: neonEndpoint
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: neonEndpoint
+  displayMode: widget
+  id: ac83a902-9ccf-5946-8e38-a6d5806c65db
+  title: Endpoints (compute)
+  type: table-entities-explorer
+- blueprint: neonBackendService
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: neonBackendService
+  displayMode: widget
+  id: 954f2ecf-499d-5fb7-9ea6-7da2665dc1c9
+  title: Backend services (Auth/Realtime/Functions/Storage/AI Gateway)
+  type: table-entities-explorer
+- blueprint: neonConnection
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: neonConnection
+  displayMode: widget
+  id: bf7a9b72-ca66-5ca5-b3b5-9162e53dcb2b
+  title: Connections (names only)
+  type: table-entities-explorer
+- blueprint: neonOrganization
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: neonOrganization
+  displayMode: widget
+  id: c35d5e2b-aac1-5a68-a5a7-ebdfa3758167
+  title: Organization
+  type: table-entities-explorer
+- blueprint: neonOperation
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: neonOperation
+  displayMode: widget
+  id: f4878178-616d-57f5-90a2-b0cb55268bc7
+  title: Operations
+  type: table-entities-explorer
+- blueprint: neonRepoIntegration
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: neonRepoIntegration
+  displayMode: widget
+  id: f59deae5-8a7e-59e6-a85b-2dd7aa5fe8ce
+  title: Repo integrations
+  type: table-entities-explorer
+- blueprint: gettupp_neon_backend
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: gettupp_neon_backend
+  displayMode: widget
+  id: 35b321f7-015a-5f22-8820-5e00eabc941d
+  title: GettUpp Neon backends (custom Ocean)
+  type: table-entities-explorer
+- id: 8423951f-74d2-5ff9-a6c8-7bd246348008
+  items:
+  - workflowIdentifier: neon_list_projects
+  - workflowIdentifier: neon_list_branches
+  - workflowIdentifier: neon_list_organizations
+  - workflowIdentifier: neon_get_project
+  - workflowIdentifier: neon_list_databases
+  - workflowIdentifier: neon_list_roles
+  - workflowIdentifier: neon_list_endpoints
+  - workflowIdentifier: neon_list_operations
+  - workflowIdentifier: neon_consumption_projects
+  title: Neon read actions
+  type: workflow-card-widget
+- id: ff02af32-9e33-54e8-bebe-bfe6ded39820
+  items:
+  - workflowIdentifier: neon_create_project
+  - workflowIdentifier: neon_create_branch
+  - workflowIdentifier: neon_create_database
+  - workflowIdentifier: neon_create_role
+  - workflowIdentifier: neon_create_endpoint
+  - workflowIdentifier: neon_update_project
+  - workflowIdentifier: neon_update_endpoint
+  - workflowIdentifier: neon_suspend_endpoint
+  - workflowIdentifier: neon_provision_auth
+  - workflowIdentifier: neon_enable_realtime
+  - workflowIdentifier: neon_create_bucket
+  - workflowIdentifier: neon_deploy_function
+  - workflowIdentifier: neon_provision_data_api
+  title: Neon write actions (approval-gated)
+  type: workflow-card-widget
+- id: 279b98d3-5303-58d9-86da-fd27ded6bd09
+  items:
+  - workflowIdentifier: neon_delete_project
+  - workflowIdentifier: neon_delete_branch
+  - workflowIdentifier: neon_get_connection_uri
+  - workflowIdentifier: neon_reset_role_password
+  - workflowIdentifier: neon_restore_branch
+  - workflowIdentifier: neon_set_spending_limit
+  title: Neon destructive / credential (approval-gated)
+  type: workflow-card-widget

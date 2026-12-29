@@ -1,0 +1,192 @@
+after: ontology
+description: Send Linear tickets to coding agents with Port context and track the GitHub pull requests that come back.
+icon: AI
+identifier: idea_to_production_dashboard
+layout:
+- columns:
+  - id: run_workflow
+    size: 4
+  - id: tickets_ready
+    size: 4
+  - id: open_prs
+    size: 4
+  height: 400
+- columns:
+  - id: tickets_by_status
+    size: 4
+  - id: ticket_queue
+    size: 8
+  height: 500
+- columns:
+  - id: recent_prs
+    size: 12
+  height: 500
+protected: false
+sidebar: catalog
+tabs: []
+title: Idea to Production
+type: dashboard
+visibility: org
+widgets:
+- description: Enrich a Linear ticket with Port context and open a GitHub issue for the coding agent.
+  icon: AI
+  id: run_workflow
+  items:
+  - triggerIdentifier: trigger
+    workflowIdentifier: idea_to_production
+  title: Send a ticket to a coding agent
+  type: workflow-card-widget
+- blueprint: linearIssue
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: in
+      property: status
+      value:
+      - Todo
+      - Backlog
+      - In Progress
+  func: count
+  icon: Linear
+  id: tickets_ready
+  segmentTableViewConfig:
+    linearIssue:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Tickets ready for work
+  type: entities-number-chart
+  unit: none
+- blueprint: githubPullRequest
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: status
+      value: open
+  func: count
+  icon: Github
+  id: open_prs
+  segmentTableViewConfig:
+    githubPullRequest:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Open pull requests
+  type: entities-number-chart
+  unit: none
+- blueprint: linearIssue
+  dataset:
+    combinator: and
+    rules: []
+  icon: Linear
+  id: tickets_by_status
+  property: property#status
+  segmentTableViewConfig:
+    linearIssue:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Tickets by status
+  type: entities-pie-chart
+- blueprint: linearIssue
+  blueprintConfig:
+    linearIssue:
+      propertiesSettings:
+        order:
+        - $title
+        - status
+        - priority
+        - resolution_status
+        - url
+        - created
+        shown:
+        - $title
+        - status
+        - priority
+        - resolution_status
+        - url
+        - created
+      sortSettings:
+        sortBy:
+        - order: desc
+          property: created
+  dataset:
+    combinator: and
+    rules:
+    - operator: in
+      property: status
+      value:
+      - Todo
+      - Backlog
+      - In Progress
+  displayMode: widget
+  icon: Linear
+  id: ticket_queue
+  title: Ticket queue
+  type: table-entities-explorer
+- blueprint: githubPullRequest
+  blueprintConfig:
+    githubPullRequest:
+      propertiesSettings:
+        order:
+        - $title
+        - status
+        - repository
+        - createdAt
+        - link
+        shown:
+        - $title
+        - status
+        - repository
+        - createdAt
+        - link
+      sortSettings:
+        sortBy:
+        - order: desc
+          property: createdAt
+  dataset:
+    combinator: and
+    rules: []
+  displayMode: widget
+  icon: Github
+  id: recent_prs
+  title: Recent pull requests
+  type: table-entities-explorer

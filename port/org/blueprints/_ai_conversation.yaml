@@ -1,0 +1,63 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:28.969Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: A logical conversation grouping one or more AI invocation segments
+icon: Chat
+identifier: _ai_conversation
+mirrorProperties:
+  latest_invocation_status:
+    path: latest_invocation.status
+    title: Latest Invocation Status
+ownership:
+  title: Owning Teams
+  type: Direct
+relations:
+  asked_by:
+    description: The user who started the conversation
+    many: false
+    required: false
+    target: _user
+    title: Asked By
+  latest_invocation:
+    description: The most recent invocation in the conversation chain
+    many: false
+    required: false
+    target: _ai_invocations
+    title: Latest Invocation
+schema:
+  properties:
+    asked_at:
+      description: Timestamp of the most recent turn in the conversation
+      format: date-time
+      icon: Calendar
+      title: Last Activity At
+      type: string
+    pinned:
+      default: false
+      description: Whether the conversation is pinned by the user
+      icon: DefaultProperty
+      title: Pinned
+      type: boolean
+    source:
+      description: The source of the conversation (e.g. ai-assistant, ai-agent-widget, workflow)
+      icon: DefaultProperty
+      title: Source
+      type: string
+    status:
+      default: active
+      description: The conversation status
+      enum:
+      - active
+      - archived
+      enumColors:
+        active: green
+        archived: lightGray
+      icon: DefaultProperty
+      title: Status
+      type: string
+  required:
+  - status
+title: AI Conversation
+updatedAt: '2026-12-22T14:38:31.516Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

@@ -1,0 +1,54 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:22.874Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: This blueprint represents Port workflows
+icon: Workflows
+identifier: _workflow
+mirrorProperties: {}
+ownership:
+  title: Owning Teams
+  type: Direct
+relations: {}
+schema:
+  properties:
+    category:
+      description: Category used to group this workflow
+      icon: DefaultProperty
+      title: Category
+      type: string
+    connections:
+      description: Connections between the workflow nodes
+      icon: Workflows
+      items:
+        type: object
+      title: Connections
+      type: array
+    description:
+      description: Description of the workflow
+      icon: DefaultProperty
+      title: Description
+      type: string
+    nodes:
+      description: Nodes that make up the workflow
+      icon: Workflows
+      items:
+        type: object
+      title: Nodes
+      type: array
+    triggerTypes:
+      description: Types of triggers configured on this workflow
+      icon: Trigger
+      items:
+        type: string
+      title: Trigger Types
+      type: array
+    versionIdentifier:
+      description: Identifier of the latest workflow version
+      icon: DefaultProperty
+      title: Version
+      type: string
+  required: []
+title: Workflow
+updatedAt: '2026-12-22T14:38:22.874Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

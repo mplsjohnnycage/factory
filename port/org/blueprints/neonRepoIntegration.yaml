@@ -1,0 +1,58 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:52:29.130Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: neonRepoIntegration
+mirrorProperties: {}
+relations:
+  branch:
+    description: Integration -> production/default branch previews fork from.
+    many: false
+    required: false
+    target: neonBranch
+    title: Default branch
+  neonProject:
+    description: Integration -> Neon project receiving preview branches.
+    many: false
+    required: false
+    target: neonProject
+    title: Into Neon project
+  repository:
+    description: Integration -> GitHub repo whose PRs/previews drive branches.
+    many: false
+    required: false
+    target: githubRepository
+    title: For repository
+schema:
+  properties:
+    branchPerPr:
+      description: Preview PR creates child Neon branch, deleted on merge/close.
+      title: Branch per PR
+      type: boolean
+    lastSyncedAt:
+      description: Last check.
+      format: date-time
+      title: Last synced
+      type: string
+    provider:
+      description: github=Neon GitHub integration branch-per-PR; vercel=Vercel-Neon env integration; manual=factory saga injects
+        env names.
+      enum:
+      - github
+      - vercel
+      - manual
+      title: Provider
+      type: string
+    status:
+      description: configured=live in provider; declared=mapped in Port only; unknown=not probed.
+      enum:
+      - configured
+      - declared
+      - unknown
+      title: Status
+      type: string
+  required:
+  - provider
+title: Neon Repo Integration
+updatedAt: '2026-12-29T20:56:49.861Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

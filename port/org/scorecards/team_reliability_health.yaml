@@ -1,0 +1,69 @@
+blueprint: _team
+createdAt: '2026-12-22T14:40:50.877Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+filter:
+  combinator: and
+  conditions:
+  - operator: '='
+    property: type
+    value: team
+id: team_reliability_health
+identifier: team_reliability_health
+levels:
+- color: paleBlue
+  title: Basic
+- color: bronze
+  title: Bronze
+- color: silver
+  title: Silver
+- color: gold
+  title: Gold
+rules:
+- identifier: github_failure_rate_under_15
+  level: Silver
+  query:
+    combinator: and
+    conditions:
+    - operator: <
+      property: monthly_workflow_failure_rate
+      value: 15
+  title: Workflow failure rate < 15%
+- identifier: github_has_workflow_runs
+  level: Bronze
+  query:
+    combinator: and
+    conditions:
+    - operator: '>'
+      property: github_workflow_runs_30d
+      value: 0
+  title: Has workflow runs this month
+- identifier: github_failure_rate_not_degrading
+  level: Silver
+  query:
+    combinator: and
+    conditions:
+    - operator: '!='
+      property: failure_rate_trend
+      value: Degrading
+  title: Workflow failure rate not degrading
+- identifier: github_failure_rate_under_5
+  level: Gold
+  query:
+    combinator: and
+    conditions:
+    - operator: <
+      property: monthly_workflow_failure_rate
+      value: 5
+  title: Workflow failure rate < 5%
+- identifier: github_failure_rate_under_30
+  level: Bronze
+  query:
+    combinator: and
+    conditions:
+    - operator: <
+      property: monthly_workflow_failure_rate
+      value: 30
+  title: Workflow failure rate < 30%
+title: Reliability Health
+updatedAt: '2026-12-22T14:40:54.396Z'
+updatedBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD

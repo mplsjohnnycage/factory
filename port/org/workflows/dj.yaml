@@ -1,0 +1,85 @@
+count: 1
+provider: dj
+workflows:
+- allowAnyoneToViewRuns: false
+  category: Engineering
+  connections:
+  - description: null
+    sourceIdentifier: trigger
+    targetIdentifier: webhook_e7a76315786c46e0
+  createdAt: '2026-12-22T18:27:38.777Z'
+  createdBy: user_WoDXLqoJZfRpqTyj
+  description: Single governed task provisioning entry point for the DJ YS repository. Validate the claim and exact base,
+    return a scoped receipt. No automatic worker launch or production access.
+  icon: ''
+  identifier: dj_ys_task_provisioning
+  nodes:
+  - config:
+      contexts:
+      - 'on': SELF_SERVICE_HUB
+        visible: false
+      published: false
+      type: SELF_SERVE_TRIGGER
+      userInputs:
+        order:
+        - issue_number
+        - preview_sha
+        - task_branch
+        - claim_receipt_id
+        properties:
+          claim_receipt_id:
+            title: Claim Receipt ID
+            type: string
+          issue_number:
+            maximum: 103
+            minimum: 87
+            title: Issue Number
+            type: number
+          preview_sha:
+            title: Preview SHA
+            type: string
+          task_branch:
+            title: Task Branch
+            type: string
+        required:
+        - issue_number
+        - preview_sha
+        - task_branch
+        - claim_receipt_id
+    description: Validate an authorized existing task claim and provision bounded development context. Not a worker launcher.
+    icon: ''
+    identifier: trigger
+    links: []
+    testOutputs: null
+    title: Prepare DJ YS task
+    uid: wfn_PAj2LP9LozDejQmX
+    variables: {}
+    verbose: false
+  - config:
+      agent: false
+      body: {}
+      headers:
+        Content-Type: application/json
+        RUN_ID: '{{ .workflowNodeRun.identifier }}'
+      method: GET
+      onFailure: terminate
+      onTimeout: fail
+      synchronized: true
+      timeoutMinutes: 60
+      type: WEBHOOK
+      url: https://api.github.com/repos/Make-It-Happen-Ent-LLC/make-it-opps/git/ref/heads/preview
+    description: Read-only public GitHub ref. Does not grant access or create a claim.
+    icon: Webhook
+    identifier: webhook_e7a76315786c46e0
+    links: []
+    testOutputs: null
+    title: Read protected preview head
+    uid: wfn_Y72qjITVMTzgBEvj
+    variables: {}
+    verbose: false
+  orgId: org_gorbjlcdS2vByAui
+  title: DJ YS Task Provisioning
+  uid: wf_jQ700ewisP1xxT3p
+  updatedAt: '2026-12-22T18:27:38.777Z'
+  updatedBy: user_WoDXLqoJZfRpqTyj
+  workflowVersionIdentifier: wfv_fNWojKiSAzY2vxbv

@@ -1,0 +1,46 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:43:26.567Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+description: A Linear team membership linking a user to a team
+icon: Linear
+identifier: linearTeamMember
+mirrorProperties: {}
+relations:
+  team:
+    description: The Linear team this membership belongs to
+    many: false
+    required: false
+    target: linearTeam
+    title: Belongs to team
+  user:
+    description: The Linear user in this membership
+    many: false
+    required: false
+    target: linearUser
+    title: Member
+schema:
+  properties:
+    created:
+      description: When the membership was created
+      format: date-time
+      title: Created At
+      type: string
+    email:
+      description: The member's email address
+      format: email
+      title: Email
+      type: string
+    isOwner:
+      description: Whether the user is an owner of the team
+      title: Is Owner
+      type: boolean
+    updated:
+      description: When the membership was last updated
+      format: date-time
+      title: Updated At
+      type: string
+  required: []
+title: Linear Team Member
+updatedAt: '2026-12-29T19:23:58.053Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

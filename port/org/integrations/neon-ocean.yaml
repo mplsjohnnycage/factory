@@ -1,0 +1,140 @@
+_id: integration_0GWGDF772E31dses
+_orgId: org_gorbjlcdS2vByAui
+actionsProcessingEnabled: false
+arePortResourcesInitialized: true
+changelogDestination: {}
+clientId: ''
+config:
+  createMissingRelatedEntities: true
+  deleteDependentEntities: false
+  enableMergeEntity: true
+  entityDeletionThreshold: 0
+  resources:
+  - enableDelete: false
+    kind: /organizations
+    port:
+      entity:
+        mappings:
+          blueprint: '"neonOrganization"'
+          identifier: ("neon-org:" + .id)
+          properties:
+            handle: (.handle // "")
+            lastSyncedAt: (now | todate)
+            orgId: .id
+            plan: ((.plan // "unknown") as $p | if (["free","launch","scale"] | index($p)) != null then $p else "unknown"
+              end)
+          relations:
+            provider: '"neon"'
+          title: (.name // .id)
+    selector:
+      dataPath: .organizations
+      endpoint: /organizations
+      method: GET
+      query: (.id == "org-flat-violet-10182917")
+  - enableDelete: false
+    kind: /projects
+    port:
+      entity:
+        mappings:
+          blueprint: '"neonProject"'
+          identifier: ("neon:" + .id)
+          properties:
+            lastSyncedAt: (now | todate)
+            orgId: (.org_id // "")
+            pgVersion: .pg_version
+            projectId: .id
+            quotaResetAt: (.quota_reset_at // "")
+            region: (.region_id // "")
+          relations:
+            organization: ("neon-org:" + .org_id)
+            provider: '"neon"'
+          title: (.name // .id)
+    selector:
+      dataPath: .projects
+      endpoint: /projects
+      method: GET
+      query: (.org_id == "org-flat-violet-10182917")
+  - enableDelete: false
+    kind: /projects/{project_id}/branches
+    port:
+      entity:
+        mappings:
+          blueprint: '"neonBranch"'
+          identifier: ("neon-branch:" + .id)
+          properties:
+            branchId: .id
+            currentState: ((.current_state // "unknown") as $s | if (["ready","archived"] | index($s)) != null then $s else
+              "unknown" end)
+            isDefault: (.default // false)
+            lastSyncedAt: (now | todate)
+            parentBranchId: (.parent_id // "")
+            protected: (.protected // false)
+          relations:
+            project: ("neon:" + .__project_id)
+          title: (.name // .id)
+    selector:
+      dataPath: .branches
+      method: GET
+      pathParameters:
+        project_id:
+          endpoint: /projects
+          field: .id
+          filter: (.org_id == "org-flat-violet-10182917")
+          method: GET
+      query: 'true'
+createPortResourcesOrigin: Default
+createdAt: '2026-12-29T21:09:59.712Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: neon-ocean
+incrementalSyncEnabled: false
+ingestAttributes:
+  ingestUrl: https://ingest.getport.io
+installationAppType: custom
+installationId: neon-ocean
+installationType: Saas
+integrationType: custom
+lifecycleAttributes:
+  ingestUrl: https://ingest.getport.io/v1/lifecycle
+logAttributes:
+  ingestId: I04kQ6kl3URVxjT6
+  ingestUrl: https://ingest.getport.io/logs/integration/I04kQ6kl3URVxjT6
+metricAttributes:
+  ingestUrl: https://ingest.getport.io/metrics/integration/I04kQ6kl3URVxjT6
+processingMode: dsp
+resyncState:
+  status: failed
+  updatedAt: '2026-12-29T21:25:06.868Z'
+spec:
+  appSpec:
+    actionsProcessingEnabled: false
+    incrementalSyncEnabled: false
+    liveEventsEnabled: false
+    liveEventsIngestHostname: ingest.ocean.getport.io
+    liveEventsUuid: oOQKiooxPMWah3iB
+    scheduledResyncInterval: 4h
+    sendRawDataExamples: true
+  integrationSpec:
+    apiKeyHeader: <redacted:secret-ref-only>
+    apiToken: PORT_NEON_API_TOKEN
+    authType: bearer_token
+    baseUrl: https://console.neon.tech/api/v2
+    headerLinkRel: next
+    initialOffset: '0'
+    maxConcurrentRequests: '10'
+    nextLinkPath: '@odata.nextLink'
+    pageSize: '100'
+    paginationPlacement: query
+    paginationType: none
+    startPage: '1'
+    timeout: '30'
+    verifySsl: true
+  systemSpec:
+    size: L
+statusInfo:
+  integrationStatus:
+    lastSyncedAt: '2026-12-29T21:21:30.000Z'
+    message: integration neon-ocean ready
+    status: Running
+updatedAt: '2026-12-29T21:25:06.878Z'
+updatedBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+version: 0.6.214

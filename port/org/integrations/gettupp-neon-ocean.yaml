@@ -1,0 +1,109 @@
+_id: integration_ex7FbsJq3Hkm1Z01
+_orgId: org_gorbjlcdS2vByAui
+actionsProcessingEnabled: false
+arePortResourcesInitialized: true
+changelogDestination: {}
+clientId: ''
+config:
+  createMissingRelatedEntities: true
+  deleteDependentEntities: true
+  resources:
+  - enableDelete: false
+    kind: /api/ocean
+    port:
+      entity:
+        mappings:
+          blueprint: '"gettupp_neon_backend"'
+          identifier: .id
+          properties:
+            active_count: .active_count
+            branch_id: .branch_id
+            database: .database
+            observed_at: .observed_at
+            project_id: .project_id
+            provider: .provider
+            ready_count: .ready_count
+            request_count: .request_count
+            rule_count: .rule_count
+            state: .state
+            transition_count: .transition_count
+          title: .title
+    selector:
+      dataPath: .data
+      method: GET
+      query: 'true'
+  - enableDelete: false
+    kind: /api/ocean/resources
+    port:
+      entity:
+        mappings:
+          blueprint: '"gettupp_neon_resource"'
+          identifier: .id
+          properties:
+            branch_id: .branch_id // ""
+            details: .details
+            kind: .kind
+            observed_at: .observed_at
+            project_id: .project_id
+            state: .state
+          title: .title
+    selector:
+      dataPath: .data
+      method: GET
+      query: 'true'
+createPortResourcesOrigin: Default
+createdAt: '2026-12-24T11:05:05.588Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: gettupp-neon-ocean
+incrementalSyncEnabled: false
+ingestAttributes:
+  ingestUrl: https://ingest.getport.io
+installationAppType: custom
+installationId: gettupp-neon-ocean
+installationType: Saas
+integrationType: custom
+lifecycleAttributes:
+  ingestUrl: https://ingest.getport.io/v1/lifecycle
+logAttributes:
+  ingestId: l6pS0hYWJGu3HjiC
+  ingestUrl: https://ingest.getport.io/logs/integration/l6pS0hYWJGu3HjiC
+metricAttributes:
+  ingestUrl: https://ingest.getport.io/metrics/integration/l6pS0hYWJGu3HjiC
+processingMode: dsp
+resyncState:
+  status: completed
+  updatedAt: '2026-12-29T21:08:20.371Z'
+spec:
+  appSpec:
+    actionsProcessingEnabled: false
+    incrementalSyncEnabled: false
+    liveEventsEnabled: false
+    liveEventsIngestHostname: ingest.ocean.getport.io
+    liveEventsUuid: yrwwMyfpwa0Egxgl
+    scheduledResyncInterval: 4h
+    sendRawDataExamples: true
+  integrationSpec:
+    apiKeyHeader: <redacted:secret-ref-only>
+    apiToken: <redacted:secret-ref-only>
+    authType: bearer_token
+    baseUrl: https://br-still-snow-bnellaw2-factorymachine.compute.c-10.us-east-2.aws.neon.tech
+    headerLinkRel: next
+    initialOffset: '0'
+    maxConcurrentRequests: '10'
+    nextLinkPath: '@odata.nextLink'
+    pageSize: '100'
+    paginationPlacement: query
+    paginationType: none
+    startPage: '1'
+    timeout: '30'
+    verifySsl: true
+  systemSpec:
+    size: L
+statusInfo:
+  integrationStatus:
+    lastSyncedAt: '2026-12-24T11:05:06.000Z'
+    message: integration gettupp-neon-ocean ready
+    status: Running
+updatedAt: '2026-12-29T21:08:20.378Z'
+updatedBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+version: 0.6.214
