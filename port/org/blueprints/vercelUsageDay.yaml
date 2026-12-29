@@ -1,0 +1,70 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:53:33.458Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: DefaultProperty
+identifier: vercelUsageDay
+mirrorProperties: {}
+relations:
+  project:
+    description: Traverse usage day -> project charged when attributable.
+    many: false
+    required: false
+    target: vercelProject
+    title: Charged to project
+  team:
+    description: Traverse usage day -> team charged; budget guard reads this.
+    many: false
+    required: false
+    target: vercelTeam
+    title: Billed to team
+schema:
+  properties:
+    billedCost:
+      description: Billed cost for service/day in currency units.
+      title: Billed cost
+      type: number
+    chargeCount:
+      description: FOCUS rows aggregated into this day/service.
+      title: Charge rows
+      type: number
+    currency:
+      description: Billing currency (USD).
+      title: Currency
+      type: string
+    date:
+      description: Charge date (YYYY-MM-DD). Dated fact; corrections restate the entity.
+      title: Date
+      type: string
+    effectiveCost:
+      description: Effective (amortized) cost for service/day.
+      title: Effective cost
+      type: number
+    lastSyncedAt:
+      description: When this entity was last observed from the provider (UTC). Stale timestamp = do not trust status fields
+        without recheck.
+      format: date-time
+      title: Last synced at
+      type: string
+    service:
+      description: Billed Vercel service name from FOCUS charges (bandwidth, functions, builds...).
+      title: Service
+      type: string
+    syncStatus:
+      description: 'Catalog sync state. Values: live=seen in last successful sync; stale=not refreshed within window, recheck
+        before acting; missing=absent from a full successful sync (tombstone, never sync-deleted). Set by sync/workflow, not
+        free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      enumColors:
+        live: green
+        missing: red
+        stale: yellow
+      title: Sync status
+      type: string
+  required: []
+title: Vercel Usage Day
+updatedAt: '2026-12-29T20:53:33.458Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

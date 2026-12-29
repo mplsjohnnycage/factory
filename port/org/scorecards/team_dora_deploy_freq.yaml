@@ -1,0 +1,48 @@
+blueprint: _team
+createdAt: '2026-12-22T14:40:48.586Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+id: team_dora_deploy_freq
+identifier: team_dora_deploy_freq
+levels:
+- color: paleBlue
+  title: Basic
+- color: bronze
+  title: Bronze
+- color: silver
+  title: Silver
+- color: gold
+  title: Gold
+rules:
+- description: DORA Elite tier
+  identifier: github_team_df_elite
+  level: Gold
+  query:
+    combinator: and
+    conditions:
+    - operator: '>='
+      property: deployment_frequency_per_service
+      value: 7
+  title: Deploys at least daily per service (>= 7/week)
+- description: DORA Medium tier
+  identifier: github_team_df_medium
+  level: Bronze
+  query:
+    combinator: and
+    conditions:
+    - operator: '>='
+      property: deployment_frequency_per_service
+      value: 0.25
+  title: Deploys at least monthly per service (>= 0.25/week)
+- description: DORA High tier
+  identifier: github_team_df_high
+  level: Silver
+  query:
+    combinator: and
+    conditions:
+    - operator: '>='
+      property: deployment_frequency_per_service
+      value: 1
+  title: Deploys at least weekly per service (>= 1/week)
+title: Deployment Frequency
+updatedAt: '2026-12-22T14:40:54.395Z'
+updatedBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD

@@ -1,0 +1,82 @@
+identifier: catalog
+items:
+- icon: Apps
+  identifier: factory_console
+  protected: false
+  sidebar: catalog
+  sidebarType: page
+  title: Factory Console
+  type: dashboard
+  visibility: org
+- after: factory_console
+  icon: Apps
+  identifier: linear_console
+  protected: false
+  sidebar: catalog
+  sidebarType: page
+  title: Linear Console
+  type: dashboard
+  visibility: org
+- after: linear_console
+  icon: Apps
+  identifier: github_console
+  protected: false
+  sidebar: catalog
+  sidebarType: page
+  title: GitHub Console
+  type: dashboard
+  visibility: org
+- after: github_console
+  icon: Apps
+  identifier: freestyle_console
+  protected: false
+  sidebar: catalog
+  sidebarType: page
+  title: Freestyle Console
+  type: dashboard
+  visibility: org
+- after: freestyle_console
+  icon: Apps
+  identifier: serveros_console
+  protected: false
+  sidebar: catalog
+  sidebarType: page
+  title: ServerOS Console
+  type: dashboard
+  visibility: org
+- after: serveros_console
+  icon: Apps
+  identifier: neon_console
+  protected: false
+  sidebar: catalog
+  sidebarType: page
+  title: Neon Console
+  type: dashboard
+  visibility: org
+- after: neon_console
+  icon: Apps
+  identifier: vercel_console
+  protected: false
+  sidebar: catalog
+  sidebarType: page
+  title: Vercel Console
+  type: dashboard
+  visibility: org
+- after: vercel_console
+  icon: Apps
+  identifier: ontology
+  protected: false
+  sidebar: catalog
+  sidebarType: page
+  title: Ontology
+  type: dashboard
+  visibility: org
+- after: ontology
+  icon: AI
+  identifier: idea_to_production_dashboard
+  protected: false
+  sidebar: catalog
+  sidebarType: page
+  title: Idea to Production
+  type: dashboard
+  visibility: org

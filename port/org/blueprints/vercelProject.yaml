@@ -1,0 +1,234 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:36:30.684Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: DefaultProperty
+identifier: vercelProject
+mirrorProperties: {}
+relations:
+  budget:
+    description: 'Charged against budget: traverse from this Vercel Project to its budget to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: budget
+    title: Charged against budget
+  deploymentProvider:
+    description: 'Deployed as: traverse from this Vercel Project to its deploymentProvider to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: deploymentProvider
+    title: Deployed as
+  hostingProject:
+    description: 'Belongs to project: traverse from this Vercel Project to its hostingProject to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: hostingProject
+    title: Belongs to project
+  latestDeployment:
+    description: Traverse project -> most recent deployment entity.
+    many: false
+    required: false
+    target: vercelDeployment
+    title: Latest deployment
+  latestProductionDeployment:
+    description: Traverse project -> most recent production-target deployment; rollback/promote candidate source.
+    many: false
+    required: false
+    target: vercelDeployment
+    title: Latest production deployment
+  linearProject:
+    description: Traverse project -> Linear project tracking this work.
+    many: false
+    required: false
+    target: linearProject
+    title: Tracked in Linear
+  project:
+    description: 'Belongs to project: traverse from this Vercel Project to its deliveryProject to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: deliveryProject
+    title: Belongs to project
+  repository:
+    description: Traverse project -> source GitHub repo; PR-first, checks green before production deploy.
+    many: false
+    required: false
+    target: githubRepository
+    title: Code lives in
+  team:
+    description: Traverse project -> owning Vercel team for plan/budget/blast radius.
+    many: false
+    required: false
+    target: vercelTeam
+    title: Owned by team
+schema:
+  properties:
+    buildMachineType:
+      description: Build machine selection (elastic/standard/enhanced/turbo). Affects build cost/speed.
+      title: Build machine
+      type: string
+    createdAtMs:
+      description: Provider creation time, epoch milliseconds.
+      title: Created (ms)
+      type: number
+    dashboardUrl:
+      description: Vercel dashboard page for this project; open to verify live state.
+      format: url
+      title: Dashboard URL
+      type: string
+    domainCount:
+      description: Count of project domains attached at last sync.
+      title: Domain count
+      type: number
+    envVarCount:
+      description: Count of env var records (names only in catalog; values never sync).
+      title: Env var count
+      type: number
+    framework:
+      description: framework of this Vercel Project. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: framework
+      type: string
+    functionRegion:
+      description: Default function region (e.g. iad1). Provider-owned.
+      title: Function region
+      type: string
+    gitProvider:
+      description: 'Connected git provider. Values: github, gitlab, bitbucket, none=no git link (CLI/API deploys only), unknown=connector
+        did not report link. Git-linked projects auto-deploy on push, bypassing Port unless governed.'
+      enum:
+      - github
+      - gitlab
+      - bitbucket
+      - none
+      - unknown
+      title: Git provider
+      type: string
+    gitRepo:
+      description: owner/repo slug of connected repository, from deployment meta or project link. Empty=unknown, not none.
+      title: Git repo
+      type: string
+    lastSyncedAt:
+      description: lastSyncedAt of this Vercel Project. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: lastSyncedAt
+      type: string
+    latestDeploymentState:
+      description: 'State of most recent deployment. Values: ready=built and serving/aliasable; error=build/runtime failed;
+        building, queued, initializing=in flight; canceled=stopped; blocked=held by checks/protection; deleted=removed; unknown=none/not
+        reported.'
+      enum:
+      - ready
+      - error
+      - building
+      - queued
+      - initializing
+      - canceled
+      - blocked
+      - deleted
+      - unknown
+      enumColors:
+        blocked: yellow
+        building: blue
+        canceled: darkGray
+        error: red
+        queued: lightGray
+        ready: green
+      title: Latest deployment state
+      type: string
+    latestDeploymentUrl:
+      description: URL of most recent deployment (unique deployment URL, not production alias).
+      format: url
+      title: Latest deployment URL
+      type: string
+    name:
+      description: Vercel project name; also the *.vercel.app subdomain stem. Provider-owned.
+      title: Project name
+      type: string
+    nodeVersion:
+      description: Node.js runtime version range configured for builds/functions (e.g. 26.x). Provider-owned.
+      title: Node version
+      type: string
+    passwordProtectionEnabled:
+      description: True when Vercel password protection is enabled (flag only; password material never syncs).
+      title: Password protection
+      type: boolean
+    paused:
+      description: paused of this Vercel Project. Binary flag agents may use directly as a condition.
+      title: paused
+      type: boolean
+    productionBranch:
+      description: productionBranch of this Vercel Project. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      title: productionBranch
+      type: string
+    productionUrl:
+      description: Primary production domain URL if attached; empty when no production domain.
+      format: url
+      title: Production URL
+      type: string
+    providerProjectId:
+      description: 'Vercel prj_ id [owner: provider]'
+      title: providerProjectId
+      type: string
+    rootDirectory:
+      description: rootDirectory of this Vercel Project. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: rootDirectory
+      type: string
+    slug:
+      description: 'project name/slug [owner: provider]'
+      title: slug
+      type: string
+    ssoProtectionEnabled:
+      description: True when Vercel Authentication (SSO) protection is enabled for some deployment types.
+      title: SSO protection
+      type: boolean
+    ssoProtectionScope:
+      description: 'Which deployments SSO covers. Values: all, all_except_custom_domains=previews protected, custom production
+        domain public; prod_deployment_urls_and_all_previews; none; unknown.'
+      enum:
+      - all
+      - all_except_custom_domains
+      - prod_deployment_urls_and_all_previews
+      - none
+      - unknown
+      title: SSO scope
+      type: string
+    status:
+      description: 'status of this Vercel Project. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: active, paused, missing, unknown. current state; agents must
+        check it before acting and never assume a stale value is live; Set by provider sync or governed workflow, not free
+        text.'
+      enum:
+      - active
+      - paused
+      - missing
+      - unknown
+      title: status
+      type: string
+    syncStatus:
+      description: 'live|stale|missing; missing=tombstone, never sync-delete. Values: live, stale, missing. sync state; stale/failed
+        means catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      title: syncStatus
+      type: string
+    updatedAtMs:
+      description: Provider last-update time, epoch milliseconds.
+      title: Updated (ms)
+      type: number
+    webAnalyticsEnabled:
+      description: True when Vercel Web Analytics is enabled (can incur usage cost).
+      title: Web Analytics
+      type: boolean
+  required: []
+title: Vercel Project
+updatedAt: '2026-12-29T20:53:41.864Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

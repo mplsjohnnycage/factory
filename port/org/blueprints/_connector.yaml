@@ -1,0 +1,46 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:24.255Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: This blueprint mirrors installed integrations
+icon: Plug
+identifier: _connector
+mirrorProperties:
+  lastCatalogUpdate:
+    path: integrationMetric.endedAt
+    title: Last Catalog Update
+  syncStatus:
+    path: integrationMetric.status
+    title: Sync Status
+ownership:
+  title: Owning Teams
+  type: Direct
+relations:
+  integrationMetric:
+    many: false
+    required: false
+    target: _sync_metric
+    title: Integration Metric
+schema:
+  properties:
+    installationType:
+      description: How the integration was installed
+      icon: DefaultProperty
+      title: Installation Type
+      type: string
+    integrationType:
+      description: The type of the installed integration
+      icon: DefaultProperty
+      title: Integration Type
+      type: string
+    relatedBlueprints:
+      description: The blueprints the integration mappings write to
+      icon: DefaultProperty
+      items:
+        type: string
+      title: Related Blueprints
+      type: array
+  required: []
+title: Connector
+updatedAt: '2026-12-22T14:38:25.785Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

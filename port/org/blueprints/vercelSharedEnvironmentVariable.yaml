@@ -1,0 +1,86 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:38:42.859Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: DefaultProperty
+identifier: vercelSharedEnvironmentVariable
+mirrorProperties: {}
+relations:
+  environments:
+    description: 'Runs in environment: traverse from this Vercel Shared Environment Variable to its deploymentEnvironment
+      to resolve ownership, placement, dependency or blast radius before acting. Many allowed. Optional; absence means unknown,
+      not none.'
+    many: true
+    required: false
+    target: deploymentEnvironment
+    title: Runs in environment
+  hostingProjects:
+    description: 'Belongs to project: traverse from this Vercel Shared Environment Variable to its hostingProject to resolve
+      ownership, placement, dependency or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: hostingProject
+    title: Belongs to project
+  team:
+    description: Traverse shared env var -> owning team.
+    many: false
+    required: false
+    target: vercelTeam
+    title: Owned by team
+  vercelProjects:
+    description: Traverse shared env var -> projects it is linked into.
+    many: true
+    required: false
+    target: vercelProject
+    title: Shared with projects
+schema:
+  properties:
+    key:
+      description: Key name only of this Vercel Shared Environment Variable. Synced from the provider/integration or set by
+        a governed Port workflow; treat as observed state, recheck before acting.
+      title: Key name only
+      type: string
+    lastSyncedAt:
+      description: When this entity was last observed from the provider (UTC). Stale timestamp = do not trust status fields
+        without recheck.
+      format: date-time
+      title: Last synced at
+      type: string
+    providerEnvId:
+      description: Vercel shared env var id. Names only; value never syncs.
+      title: Provider env ID
+      type: string
+    syncStatus:
+      description: 'Catalog sync state. Values: live=seen in last successful sync; stale=not refreshed within window, recheck
+        before acting; missing=absent from a full successful sync (tombstone, never sync-deleted). Set by sync/workflow, not
+        free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      enumColors:
+        live: green
+        missing: red
+        stale: yellow
+      title: Sync status
+      type: string
+    target:
+      description: Target of this Vercel Shared Environment Variable. Synced from the provider/integration or set by a governed
+        Port workflow; treat as observed state, recheck before acting.
+      title: Target
+      type: string
+    varType:
+      description: 'Values: plain, encrypted, sensitive, system, secret, unknown. Value never in catalog.'
+      enum:
+      - plain
+      - encrypted
+      - sensitive
+      - system
+      - secret
+      - unknown
+      title: Var type
+      type: string
+  required: []
+title: Vercel Shared Environment Variable
+updatedAt: '2026-12-29T20:54:00.708Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

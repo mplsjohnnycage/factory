@@ -1,0 +1,61 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:50:58.534Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: neonOrganization
+mirrorProperties: {}
+relations:
+  provider:
+    description: 'Traverse org -> databaseProvider/neon: which provider account this org belongs to.'
+    many: false
+    required: false
+    target: databaseProvider
+    title: Provided by
+schema:
+  properties:
+    consoleUrl:
+      description: Neon console org page; open to verify live state.
+      format: url
+      title: Console URL
+      type: string
+    handle:
+      description: Neon org handle slug.
+      title: Handle
+      type: string
+    lastSyncedAt:
+      description: When inventory last read this org via Neon MCP/API.
+      format: date-time
+      title: Last synced
+      type: string
+    orgId:
+      description: Provider org id copied exactly (org-...); not a Port relation.
+      title: Neon org id
+      type: string
+    plan:
+      description: 'Enum meanings: free=100 projects/100 CU-hr per project/mo, no spending limit; launch=usage, 100 projects,
+        spending limit; scale=1000 projects, 2.1x compute rate.'
+      enum:
+      - free
+      - launch
+      - scale
+      - unknown
+      title: Plan
+      type: string
+    secretName:
+      description: Name of Port secret holding org API key; value never in catalog. Currently PORT_NEON_API_TOKEN (missing/invalid,
+        dispatch 401).
+      title: Port secret name (name only)
+      type: string
+    status:
+      description: active=org usable; blocked=secret missing so Port workflows 401; unknown=not probed.
+      enum:
+      - active
+      - blocked
+      - unknown
+      title: Status
+      type: string
+  required:
+  - orgId
+title: Neon Organization
+updatedAt: '2026-12-29T20:56:21.980Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

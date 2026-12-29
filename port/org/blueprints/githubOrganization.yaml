@@ -1,0 +1,60 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:39:58.411Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+description: This blueprint represents a GitHub organization with engineering metrics
+icon: Github
+identifier: githubOrganization
+mirrorProperties: {}
+relations:
+  organization:
+    description: 'Belongs to organization: traverse from this GitHub Organization to its organization to resolve ownership,
+      placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: organization
+    title: Belongs to organization
+schema:
+  properties:
+    avatarUrl:
+      description: Organization avatar image URL
+      title: Avatar URL
+      type: string
+    createdAt:
+      description: When the organization was created
+      format: date-time
+      title: Created At
+      type: string
+    description:
+      description: Organization description
+      title: Description
+      type: string
+    id:
+      description: GitHub organization ID
+      title: Organization ID
+      type: number
+    login:
+      description: The GitHub organization login name
+      title: Organization Login
+      type: string
+    nodeId:
+      description: GitHub GraphQL node ID
+      title: Node ID
+      type: string
+    publicRepos:
+      description: Number of public repositories
+      title: Public Repositories
+      type: number
+    updatedAt:
+      description: When the organization was last updated
+      format: date-time
+      title: Updated At
+      type: string
+    url:
+      description: GitHub organization page URL
+      title: URL
+      type: string
+  required: []
+title: GitHub Organization
+updatedAt: '2026-12-29T19:22:59.405Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

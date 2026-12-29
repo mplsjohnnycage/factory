@@ -1,0 +1,14 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:35.406Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+icon: Environment
+identifier: environment
+mirrorProperties: {}
+relations: {}
+schema:
+  properties: {}
+  required: []
+title: Environment
+updatedAt: '2026-12-29T19:22:06.047Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

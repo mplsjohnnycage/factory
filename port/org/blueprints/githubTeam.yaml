@@ -1,0 +1,41 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:40:03.901Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+icon: Github
+identifier: githubTeam
+mirrorProperties: {}
+relations:
+  organization:
+    description: 'Belongs to organization: traverse from this GitHub Team to its githubOrganization to resolve ownership,
+      placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: githubOrganization
+    title: Belongs to organization
+schema:
+  properties:
+    description:
+      description: Description of this GitHub Team. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Description
+      type: string
+    link:
+      description: Link of this GitHub Team. Navigable link to the external resource/dashboard; open it to verify live state.
+      format: url
+      title: Link
+      type: string
+    notification_setting:
+      description: Notification Setting of this GitHub Team. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      title: Notification Setting
+      type: string
+    slug:
+      description: Slug of this GitHub Team. Synced from the provider/integration or set by a governed Port workflow; treat
+        as observed state, recheck before acting.
+      title: Slug
+      type: string
+  required: []
+title: GitHub Team
+updatedAt: '2026-12-29T19:23:12.346Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

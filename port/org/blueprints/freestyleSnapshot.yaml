@@ -1,0 +1,80 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:35:44.103Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: freestyleSnapshot
+mirrorProperties: {}
+relations:
+  provider:
+    description: 'Provided by: traverse from this Freestyle Snapshot to its sandboxProvider to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Required relation. '
+    many: false
+    required: true
+    target: sandboxProvider
+    title: Provided by
+  sourceVm:
+    description: 'Hosted on: traverse from this Freestyle Snapshot to its freestyleVm to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: freestyleVm
+    title: Hosted on
+schema:
+  properties:
+    lastSyncedAt:
+      description: Last sync of this Freestyle Snapshot. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Last sync
+      type: string
+    providerSnapshotId:
+      description: Snapshot id (sh-<uuid>) of this Freestyle Snapshot. External provider identifier, copied exactly from the
+        provider; not a Port entity relation.
+      title: Snapshot id (sh-<uuid>)
+      type: string
+    public:
+      description: Public of this Freestyle Snapshot. Binary flag agents may use directly as a condition.
+      title: Public
+      type: boolean
+    rationClass:
+      description: 'Ration class of this Freestyle Snapshot. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting. Values: panel-reserve, node, ephemeral. Set by provider
+        sync or governed workflow, not free text.'
+      enum:
+      - panel-reserve
+      - node
+      - ephemeral
+      title: Ration class
+      type: string
+    slug:
+      description: Slug ('' if none) of this Freestyle Snapshot. Synced from the provider/integration or set by a governed
+        Port workflow; treat as observed state, recheck before acting.
+      title: Slug ('' if none)
+      type: string
+    sourceVmId:
+      description: Source VM id ('' if gone/public) of this Freestyle Snapshot. External provider identifier, copied exactly
+        from the provider; not a Port entity relation.
+      title: Source VM id ('' if gone/public)
+      type: string
+    syncStatus:
+      description: 'Sync status of this Freestyle Snapshot. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting. Values: live, stale, missing, held. sync state; stale/failed
+        means catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      - held
+      title: Sync status
+      type: string
+  required:
+  - providerSnapshotId
+  - slug
+  - sourceVmId
+  - public
+  - rationClass
+  - lastSyncedAt
+  - syncStatus
+title: Freestyle Snapshot
+updatedAt: '2026-12-29T19:22:30.439Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

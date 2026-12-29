@@ -1,0 +1,220 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:35:48.564Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: freestyleVm
+mirrorProperties: {}
+relations:
+  hostsExecutionNode:
+    description: 'Hosts execution node (daemon registered on this VM): traverse from this Freestyle VM to its executionNode
+      to resolve ownership, placement, dependency or blast radius before acting. Single target. Optional; absence means unknown,
+      not none.'
+    many: false
+    required: false
+    target: executionNode
+    title: Hosts execution node (daemon registered on this VM)
+  panelManages:
+    description: 'Panel manages nodes (panel-host only, via ServerOS): traverse from this Freestyle VM to its executionNode
+      to resolve ownership, placement, dependency or blast radius before acting. Many allowed. Optional; absence means unknown,
+      not none.'
+    many: true
+    required: false
+    target: executionNode
+    title: Panel manages nodes (panel-host only, via ServerOS)
+  product:
+    description: 'Project (deliveryProject root): traverse from this Freestyle VM to its deliveryProject to resolve ownership,
+      placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: deliveryProject
+    title: Project (deliveryProject root)
+  provider:
+    description: 'Provided by: traverse from this Freestyle VM to its sandboxProvider to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Required relation. '
+    many: false
+    required: true
+    target: sandboxProvider
+    title: Provided by
+  realizes:
+    description: 'Realizes sandbox environment: traverse from this Freestyle VM to its sandboxEnvironment to resolve ownership,
+      placement, dependency or blast radius before acting. Single target. Required relation. '
+    many: false
+    required: true
+    target: sandboxEnvironment
+    title: Realizes sandbox environment
+  sourceSnapshot:
+    description: 'Synced from: traverse from this Freestyle VM to its freestyleSnapshot to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: freestyleSnapshot
+    title: Synced from
+  vpc:
+    description: 'VPC: traverse from this Freestyle VM to its freestyleVpc to resolve ownership, placement, dependency or
+      blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: freestyleVpc
+    title: VPC
+schema:
+  properties:
+    autoDeleteSeconds:
+      description: Auto-delete seconds (-1 = none, 0 = ephemeral) of this Freestyle VM. Numeric measure agents may compare/threshold;
+        check units in the title and freshness before deciding.
+      title: Auto-delete seconds (-1 = none, 0 = ephemeral)
+      type: number
+    cpu:
+      description: vCPU of this Freestyle VM. Numeric measure agents may compare/threshold; check units in the title and freshness
+        before deciding.
+      title: vCPU
+      type: number
+    cpuTimeSeconds:
+      description: Lifetime CPU seconds (ration accounting) of this Freestyle VM. Numeric measure agents may compare/threshold;
+        check units in the title and freshness before deciding.
+      title: Lifetime CPU seconds (ration accounting)
+      type: number
+    egressIpv4:
+      description: Shared account egress IPv4 (not inbound) of this Freestyle VM. Synced from the provider/integration or
+        set by a governed Port workflow; treat as observed state, recheck before acting.
+      title: Shared account egress IPv4 (not inbound)
+      type: string
+    idleTimeoutSeconds:
+      description: Idle pause seconds (-1 = never) of this Freestyle VM. Numeric measure agents may compare/threshold; check
+        units in the title and freshness before deciding.
+      title: Idle pause seconds (-1 = never)
+      type: number
+    lastSyncedAt:
+      description: Last sync (ISO) of this Freestyle VM. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Last sync (ISO)
+      type: string
+    maxRunTotalSeconds:
+      description: Lifetime runtime budget seconds (-1 = none) of this Freestyle VM. Numeric measure agents may compare/threshold;
+        check units in the title and freshness before deciding.
+      title: Lifetime runtime budget seconds (-1 = none)
+      type: number
+    memoryMiB:
+      description: Memory MiB of this Freestyle VM. Numeric measure agents may compare/threshold; check units in the title
+        and freshness before deciding.
+      title: Memory MiB
+      type: number
+    metadata:
+      description: Provider metadata (no secrets) of this Freestyle VM. Synced from the provider/integration or set by a governed
+        Port workflow; treat as observed state, recheck before acting.
+      title: Provider metadata (no secrets)
+      type: object
+    providerVmId:
+      description: Freestyle VM id (vm-<uuid>) of this Freestyle VM. External provider identifier, copied exactly from the
+        provider; not a Port entity relation.
+      title: Freestyle VM id (vm-<uuid>)
+      type: string
+    publicIpv6:
+      description: Stable public IPv6 ('' if none; inbound raw ports IPv6-only) of this Freestyle VM. Synced from the provider/integration
+        or set by a governed Port workflow; treat as observed state, recheck before acting.
+      title: Stable public IPv6 ('' if none; inbound raw ports IPv6-only)
+      type: string
+    rationClass:
+      description: 'Ration class of this Freestyle VM. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: panel-reserve, node, ephemeral. Set by provider sync or governed
+        workflow, not free text.'
+      enum:
+      - panel-reserve
+      - node
+      - ephemeral
+      title: Ration class
+      type: string
+    role:
+      description: 'Role of this Freestyle VM. Synced from the provider/integration or set by a governed Port workflow; treat
+        as observed state, recheck before acting. Values: panel-host, serveros-node, agent-run, preview, drill, unassigned.
+        role in Johnny''s model; primary-execution may run jobs, host-management-only may only wake/pause/list ServerOS host
+        VMs; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - panel-host
+      - serveros-node
+      - agent-run
+      - preview
+      - drill
+      - unassigned
+      title: Role
+      type: string
+    slug:
+      description: Slug ('' if none) of this Freestyle VM. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      title: Slug ('' if none)
+      type: string
+    sourceSnapshotId:
+      description: Booted-from snapshot id ('' if none) of this Freestyle VM. External provider identifier, copied exactly
+        from the provider; not a Port entity relation.
+      title: Booted-from snapshot id ('' if none)
+      type: string
+    state:
+      description: 'State of this Freestyle VM. Synced from the provider/integration or set by a governed Port workflow; treat
+        as observed state, recheck before acting. Values: starting, running, pausing, paused, stopped, missing, unknown. lifecycle
+        state; only terminal success states count as done; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - starting
+      - running
+      - pausing
+      - paused
+      - stopped
+      - missing
+      - unknown
+      title: State
+      type: string
+    storageMiB:
+      description: Storage MiB of this Freestyle VM. Numeric measure agents may compare/threshold; check units in the title
+        and freshness before deciding.
+      title: Storage MiB
+      type: number
+    syncStatus:
+      description: 'Sync status of this Freestyle VM. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: live, stale, missing, held. sync state; stale/failed means
+        catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      - held
+      title: Sync status
+      type: string
+    totalRunSeconds:
+      description: Lifetime running seconds of this Freestyle VM. Numeric measure agents may compare/threshold; check units
+        in the title and freshness before deciding.
+      title: Lifetime running seconds
+      type: number
+    trustTier:
+      description: 'Trust tier of this Freestyle VM. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: guarded-host, production, staging, sacrificial. Set by provider
+        sync or governed workflow, not free text.'
+      enum:
+      - guarded-host
+      - production
+      - staging
+      - sacrificial
+      title: Trust tier
+      type: string
+    ttlSeconds:
+      description: TTL seconds (-1 = none) of this Freestyle VM. Numeric measure agents may compare/threshold; check units
+        in the title and freshness before deciding.
+      title: TTL seconds (-1 = none)
+      type: number
+  required:
+  - providerVmId
+  - slug
+  - state
+  - role
+  - trustTier
+  - cpu
+  - memoryMiB
+  - storageMiB
+  - sourceSnapshotId
+  - idleTimeoutSeconds
+  - publicIpv6
+  - totalRunSeconds
+  - rationClass
+  - lastSyncedAt
+  - syncStatus
+title: Freestyle VM
+updatedAt: '2026-12-29T19:22:39.879Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

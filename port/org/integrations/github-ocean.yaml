@@ -1,0 +1,316 @@
+_id: integration_2uYESW06i8HGMw3F
+_orgId: org_gorbjlcdS2vByAui
+actionsProcessingEnabled: true
+arePortResourcesInitialized: true
+changelogDestination: {}
+clientId: ''
+config:
+  resources:
+  - kind: organization
+    port:
+      entity:
+        mappings:
+          blueprint: '"githubOrganization"'
+          identifier: .login
+          properties:
+            avatarUrl: .avatar_url
+            createdAt: .created_at
+            description: if .description then .description else "" end
+            id: .id
+            login: .login
+            nodeId: .node_id
+            publicRepos: .public_repos
+            updatedAt: .updated_at
+            url: .url
+          relations:
+            organization: '"default-org"'
+          title: .login
+    selector:
+      query: 'true'
+  - kind: team
+    port:
+      entity:
+        mappings:
+          blueprint: '"githubTeam"'
+          identifier: .databaseId | tostring
+          properties:
+            description: .description
+            link: .url
+            notification_setting: .notificationSetting
+            slug: .slug
+          relations:
+            organization: .url | capture("orgs/(?<org>[^/]+)") | .org
+          title: .name
+    selector:
+      members: true
+      query: 'true'
+  - kind: user
+    port:
+      entity:
+        mappings:
+          blueprint: '"githubUser"'
+          identifier: .login
+          properties:
+            email: .email
+            login: .login
+          title: .login
+    selector:
+      query: 'true'
+  - kind: repository
+    port:
+      entity:
+        mappings:
+          blueprint: '"githubRepository"'
+          identifier: .name
+          properties:
+            codeowners: .__includedFiles["CODEOWNERS"]
+            defaultBranch: .default_branch
+            description: if .description then .description else "" end
+            gitignore: .__includedFiles[".gitignore"]
+            language: if .language then .language else "" end
+            last_push: .pushed_at
+            pr_template: .__includedFiles[".github/pull_request_template.md"]
+            readme: .__includedFiles["README.md"]
+            url: .html_url
+            visibility: if .private then "private" else "public" end
+          relations:
+            githubTeams: '[.__teams[].id | tostring]'
+          title: .name
+    selector:
+      include:
+      - teams
+      includedFiles:
+      - README.md
+      - CODEOWNERS
+      - .gitignore
+      - .github/pull_request_template.md
+      query: 'true'
+  - kind: team
+    port:
+      entity:
+        mappings:
+          blueprint: '"githubUser"'
+          identifier: .item.login
+          relations:
+            team: '[.parent.id | tostring]'
+          title: .item.login
+      itemsToParse: .members.nodes
+    selector:
+      members: true
+      query: 'true'
+  - kind: pull-request
+    port:
+      entity:
+        mappings:
+          blueprint: '"githubPullRequest"'
+          identifier: .head.repo.name + "-pr-" + (.number | tostring)
+          properties:
+            approvedAt: (.reviews.nodes | map(select(.state == "APPROVED" and .createdAt != null)) | sort_by(.createdAt) |
+              last.createdAt) // null
+            branch: .head.ref
+            closedAt: .closedAt
+            codingTimeHours: (.firstCommit.committedDate as $first | (if .isDraft == true then null else .createdAt end) as
+              $ready | if $first == null or $ready == null then null else ((($ready | strptime("%Y-%m-%dT%H:%M:%SZ") | mktime)
+              - ($first | strptime("%Y-%m-%dT%H:%M:%SZ") | mktime)) / 3600 * 100 | floor) / 100 end)
+            createdAt: .createdAt
+            cycle_time_hours: if .mergedAt != null and .createdAt != null then ((.mergedAt | fromdateiso8601) - (.createdAt
+              | fromdateiso8601)) / 3600 else null end
+            firstCommitAt: .firstCommit.committedDate
+            firstReviewAt: (.reviews.nodes | map(select(.createdAt != null)) | sort_by(.createdAt) | first.createdAt) // null
+            has_assignees: (.assignees | length) != 0
+            has_reviewers: (.requested_reviewers | length) != 0
+            isDraft: .isDraft
+            lead_time_hours: ((.firstCommit.committedDate // .createdAt) as $start | .mergedAt as $merged | if $start == null
+              or $merged == null then null else (($merged | fromdateiso8601) - ($start | fromdateiso8601)) / 3600 end)
+            link: .url
+            mergedAt: .mergedAt
+            prNumber: .number
+            readyForReviewAt: (if .isDraft == true then null else .createdAt end)
+            reviewDecision: .reviewDecision
+            status: if .mergedAt != null then "merged" elif .state == "closed" then "closed" else "open" end
+            timeFromApprovalToMerge: ((.reviews.nodes | map(select(.state == "APPROVED" and .createdAt != null)) | sort_by(.createdAt)
+              | last.createdAt) as $approved | .mergedAt as $merged | if $approved == null or $merged == null then null else
+              ((($merged | strptime("%Y-%m-%dT%H:%M:%SZ") | mktime) - ($approved | strptime("%Y-%m-%dT%H:%M:%SZ") | mktime))
+              / 3600 * 100 | floor) / 100 end)
+            timeToFirstReview: (.createdAt as $created | (.reviews.nodes | map(select(.createdAt != null)) | sort_by(.createdAt)
+              | first.createdAt) as $firstReview | if $created == null or $firstReview == null then null else ((($firstReview
+              | strptime("%Y-%m-%dT%H:%M:%SZ") | mktime) - ($created | strptime("%Y-%m-%dT%H:%M:%SZ") | mktime)) / 3600 *
+              100 | floor) / 100 end)
+          relations:
+            assignees:
+              combinator: '"and"'
+              rules:
+              - operator: '"in"'
+                property: '"git_hub_username"'
+                value: '[.assignees[]?.login // empty]'
+            creator:
+              combinator: '"and"'
+              rules:
+              - operator: '"="'
+                property: '"git_hub_username"'
+                value: .author.login
+            git_hub_assignees: '[.assignees[].login]'
+            git_hub_creator: .author.login
+            git_hub_reviewers: '[.requested_reviewers[].login]'
+            repository: .head.repo.name
+            reviewers:
+              combinator: '"and"'
+              rules:
+              - operator: '"in"'
+                property: '"git_hub_username"'
+                value: '[.requested_reviewers[]?.login // empty]'
+            service:
+              combinator: '"and"'
+              rules:
+              - operator: '"="'
+                property: '"github_repository_id"'
+                value: .head.repo.name
+          title: .title
+    selector:
+      api: graphql
+      enrichWithFirstCommit: true
+      excludeGraphqlFields:
+      - additions
+      - deletions
+      - changedFiles
+      maxResults: 300
+      query: 'true'
+      since: 90
+      states:
+      - open
+      - closed
+  - kind: workflow
+    port:
+      entity:
+        mappings:
+          blueprint: '"githubWorkflow"'
+          identifier: (.url | capture("repos/(?<repo>[^/]+/[^/]+)/") | .repo) + (.id|tostring)
+          properties:
+            createdAt: .created_at
+            link: .html_url
+            path: .path
+            status: .state
+            updatedAt: .updated_at
+          relations:
+            repository: .url | capture("repos/[^/]+/(?<repo>[^/]+)/") | .repo
+          title: .name
+    selector:
+      query: 'true'
+  - kind: workflow-run
+    port:
+      entity:
+        mappings:
+          blueprint: '"githubWorkflowRun"'
+          identifier: .repository.full_name + (.id|tostring)
+          properties:
+            conclusion: .conclusion
+            createdAt: .created_at
+            headBranch: .head_branch
+            link: .html_url
+            name: .name
+            runAttempt: .run_attempt
+            runNumber: .run_number
+            runStartedAt: .run_started_at
+            status: .status
+            triggeringActor: .triggering_actor.login
+            updatedAt: .updated_at
+          relations:
+            pullRequests: if ((.repository.id == 1445143963) and (.repository.full_name == "Make-It-Happen-Ent-LLC/make-it-opps")
+              and (.head_branch == "preview" or (.head_branch | startswith("task/")))) then null elif (.pull_requests | length)
+              > 0 then [.pull_requests[] | .head.repo.name + "-pr-" + (.number | tostring)] else null end
+            repository: .repository.name
+            service:
+              combinator: '"and"'
+              rules:
+              - operator: '"="'
+                property: '"github_repository_id"'
+                value: .repository.name
+            workflow: .repository.full_name + (.workflow_id|tostring)
+          title: .display_title
+    selector:
+      query: ((.head_branch | IN("main", "master", "production")) or ((.repository.id == 1445143963) and (.repository.full_name
+        == "Make-It-Happen-Ent-LLC/make-it-opps") and (.head_branch == "preview" or (.head_branch | startswith("task/")))))
+        and ((.created_at | fromdateiso8601) > (now - 2592000))
+  - kind: workflow-run
+    port:
+      entity:
+        mappings:
+          blueprint: '"githubWorkflow"'
+          identifier: .repository.full_name + (.workflow_id|tostring)
+          properties:
+            last_triggered_at: .run_started_at
+            result: .conclusion
+          title: .repository.full_name + (.workflow_id|tostring)
+    selector:
+      query: (.head_branch | IN("main", "master", "production")) and ((.created_at | fromdateiso8601) > (now - 2592000))
+  - kind: pull-request
+    port:
+      entity:
+        mappings:
+          blueprint: '"deployment"'
+          identifier: .head.repo.name + "-deploy-" + (.number | tostring)
+          properties:
+            createdAt: .merged_at
+            deploymentStatus: '"Success"'
+            environment: '"Production"'
+          relations:
+            github_pull_request: .head.repo.name + "-pr-" + (.number | tostring)
+            service:
+              combinator: '"and"'
+              rules:
+              - operator: '"="'
+                property: '"github_repository_id"'
+                value: .head.repo.name
+          title: '"Merge: " + .title'
+    selector:
+      maxResults: 300
+      query: .base.ref == "main" and .state == "closed" and .merged_at != null
+      since: 90
+      states:
+      - closed
+createPortResourcesOrigin: Port
+createdAt: '2026-12-22T14:39:58.009Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+githubExternalPropertiesNamespaceClaims:
+  Make-It-Happen-Ent-LLC: true
+identifier: github-ocean
+incrementalSyncEnabled: false
+ingestAttributes:
+  ingestUrl: https://ingest.getport.io
+installationAppType: github-ocean
+installationId: github-ocean
+installationType: SaasOAuth2
+integrationType: github-ocean
+lifecycleAttributes:
+  ingestUrl: https://ingest.getport.io/v1/lifecycle
+logAttributes:
+  ingestId: 7uUgBpQ0VUkho1Qk
+  ingestUrl: https://ingest.getport.io/logs/integration/7uUgBpQ0VUkho1Qk
+metricAttributes:
+  ingestUrl: https://ingest.getport.io/metrics/integration/7uUgBpQ0VUkho1Qk
+processingMode: dsp
+resyncState:
+  status: completed
+  updatedAt: '2026-12-29T21:02:13.297Z'
+spec:
+  appSpec:
+    actionsProcessingEnabled: true
+    incrementalSyncEnabled: false
+    liveEventsEnabled: true
+    liveEventsIngestHostname: ingest.ocean.getport.io
+    liveEventsUuid: vtMb1wzhQJyboxJ6
+  integrationSpec:
+    authenticationMode: Github App
+    githubAppId: '6346055'
+    githubAppPrivateKey: __GITHUB_OCEAN_GITHUB_OCEAN_GITHUB_APP_PRIVATE_KEY
+    githubHost: https://api.github.com
+  systemSpec:
+    size: M
+statusInfo:
+  integrationStatus:
+    lastSyncedAt: '2026-12-22T14:41:24.000Z'
+    message: integration github-ocean ready
+    status: Running
+updatedAt: '2026-12-29T21:02:13.304Z'
+updatedBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+version: 6.38.4

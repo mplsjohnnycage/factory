@@ -1,0 +1,105 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:38:34.130Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: DefaultProperty
+identifier: vercelDomain
+mirrorProperties: {}
+relations:
+  environments:
+    description: 'Runs in environment: traverse from this Vercel Domain to its deploymentEnvironment to resolve ownership,
+      placement, dependency or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: deploymentEnvironment
+    title: Runs in environment
+  hostingProjects:
+    description: 'Belongs to project: traverse from this Vercel Domain to its hostingProject to resolve ownership, placement,
+      dependency or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: hostingProject
+    title: Belongs to project
+  team:
+    description: Traverse domain -> owning Vercel team.
+    many: false
+    required: false
+    target: vercelTeam
+    title: Owned by team
+  vercelProjects:
+    description: Traverse domain -> Vercel projects serving it (via project-domain attachments).
+    many: true
+    required: false
+    target: vercelProject
+    title: Attached to projects
+schema:
+  properties:
+    cdnEnabled:
+      description: True when Vercel CDN/edge is enabled for the domain.
+      title: CDN enabled
+      type: boolean
+    domain:
+      description: Domain of this Vercel Domain. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Domain
+      type: string
+    expiresAtMs:
+      description: Domain registration expiry, epoch milliseconds; empty for external domains. Renewal is spend-gated.
+      title: Expires (ms)
+      type: number
+    lastSyncedAt:
+      description: When this entity was last observed from the provider (UTC). Stale timestamp = do not trust status fields
+        without recheck.
+      format: date-time
+      title: Last synced at
+      type: string
+    nameservers:
+      description: Authoritative nameservers observed for the domain.
+      title: Nameservers
+      type: array
+    providerDomainId:
+      description: Vercel domain id (Qm...). External provider identifier.
+      title: Provider domain ID
+      type: string
+    registrar:
+      description: Registrar of record (new=Vercel-registered, external/transfer states otherwise).
+      title: Registrar
+      type: string
+    renew:
+      description: True when auto-renew is on (future spend).
+      title: Auto-renew
+      type: boolean
+    serviceType:
+      description: 'DNS service. Values: zeit.world=Vercel DNS zone; external=DNS hosted elsewhere; unknown.'
+      enum:
+      - zeit.world
+      - external
+      - unknown
+      title: Service type
+      type: string
+    syncStatus:
+      description: 'Catalog sync state. Values: live=seen in last successful sync; stale=not refreshed within window, recheck
+        before acting; missing=absent from a full successful sync (tombstone, never sync-deleted). Set by sync/workflow, not
+        free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      enumColors:
+        live: green
+        missing: red
+        stale: yellow
+      title: Sync status
+      type: string
+    verified:
+      description: Verified of this Vercel Domain. Binary flag agents may use directly as a condition.
+      title: Verified
+      type: boolean
+    zone:
+      description: True when Vercel hosts the DNS zone.
+      title: Vercel DNS zone
+      type: boolean
+  required: []
+title: Vercel Domain
+updatedAt: '2026-12-29T20:53:49.583Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

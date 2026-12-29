@@ -1,0 +1,82 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:24.956Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: This blueprint mirrors the latest sync metrics of each installed integration
+icon: LineChart
+identifier: _sync_metric
+mirrorProperties: {}
+ownership:
+  path: connector
+  title: Owning Teams
+  type: Inherited
+relations:
+  connector:
+    many: false
+    required: true
+    target: _connector
+    title: Connector
+schema:
+  properties:
+    added:
+      description: The number of entities created in the catalog
+      icon: DefaultProperty
+      title: Added
+      type: number
+    changed:
+      description: The number of existing entities updated in the catalog
+      icon: DefaultProperty
+      title: Changed
+      type: number
+    correlationId:
+      description: The resync this record belongs to
+      icon: DefaultProperty
+      title: Correlation ID
+      type: string
+    deleted:
+      description: The number of entities deleted by the end-of-sync cleanup
+      icon: DefaultProperty
+      title: Deleted
+      type: number
+    endedAt:
+      description: When the sync of the integration ended
+      format: date-time
+      icon: Calendar
+      title: Ended At
+      type: string
+    startedAt:
+      description: When the sync of the integration started
+      format: date-time
+      icon: Calendar
+      title: Started At
+      type: string
+    status:
+      description: How the latest sync of the integration ended, or pending if it never synced
+      enum:
+      - pending
+      - synced
+      - synced_with_errors
+      - failed
+      - aborted
+      enumColors:
+        aborted: lightGray
+        failed: red
+        pending: blue
+        synced: green
+        synced_with_errors: orange
+      icon: DefaultProperty
+      title: Status
+      type: string
+    syncType:
+      description: What triggered the latest sync of the integration
+      enum:
+      - full
+      - apply_mapping
+      - incremental
+      icon: DefaultProperty
+      title: Sync Type
+      type: string
+  required: []
+title: Integration Metrics
+updatedAt: '2026-12-22T14:38:24.956Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

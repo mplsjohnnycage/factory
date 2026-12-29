@@ -1,0 +1,91 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:26.115Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: A Port MCP tool customized with fixed scope, fields, or filters, exposed through a virtual MCP server
+icon: VirtualMcpTool
+identifier: _virtual_mcp_tool
+mirrorProperties: {}
+ownership:
+  title: Owning Teams
+  type: Direct
+relations: {}
+schema:
+  properties:
+    arguments:
+      additionalProperties:
+        properties:
+          as:
+            type: string
+          description:
+            type: string
+          enum:
+            type: array
+          expose:
+            description: '`listed` shows only nested arguments that have an entry. An empty entry `{}` lists an argument unchanged'
+            enum:
+            - all
+            - listed
+            type: string
+          merge:
+            description: 'Combines `value` with the agent''s array (`append`: after, `prepend`: before) on every call. Use
+              it for items the agent must not remove, like filter rules or included fields'
+            enum:
+            - append
+            - prepend
+            type: string
+          value:
+            description: Fixed value, hidden from the agent and always sent. Fixing a key inside an optional object makes
+              that object always sent, so its other required keys become required
+        propertyNames:
+          enum:
+          - value
+          - merge
+          - expose
+          - as
+          - enum
+          - description
+        type: object
+      description: Per-argument settings, keyed by the argument's dotted path in the underlying tool input (`blueprintIdentifier`,
+        `query.rules`). `value` fixes the argument and hides it; with `merge` (`append`/`prepend`) it is combined with the
+        agent's array instead. `as` renames it, `description` replaces its description, `enum` limits its values, and `expose`
+        (`all`/`listed`) picks which nested arguments of an object are shown. `value` and `enum` items may use `{{ }}` jq
+        templates over `.params`, the query parameters of the MCP URL. A template that renders `null` is skipped, and an `enum`
+        item that renders an array is spread.
+      icon: DefaultProperty
+      title: Argument Overrides
+      type: object
+    description:
+      description: Tool description shown to the agent. Defaults to the underlying tool's description when empty
+      format: markdown
+      icon: DefaultProperty
+      title: Description
+      type: string
+    expose_arguments:
+      default: all
+      description: '`all`: the agent sees every argument that is not fixed. `listed`: the agent sees only arguments with an
+        entry in Argument Overrides'
+      enum:
+      - all
+      - listed
+      icon: DefaultProperty
+      title: Expose Arguments
+      type: string
+    name:
+      description: Tool name the agent sees and calls (letters, digits, `_`, `-`, up to 48 characters). Name it by what it
+        returns, for example `list_open_incidents`. Must be unique within a virtual MCP server
+      icon: DefaultProperty
+      title: Exposed Name
+      type: string
+    tool:
+      description: 'The MCP tool this virtual tool customizes: a Port MCP tool such as `list_entities`, or an external MCP
+        tool as `<mcpServerIdentifier>_<tool>`, such as `linear_list_cycles`'
+      icon: DefaultProperty
+      title: Underlying Tool
+      type: string
+  required:
+  - name
+  - tool
+title: Virtual Tool
+updatedAt: '2026-12-22T14:38:26.115Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

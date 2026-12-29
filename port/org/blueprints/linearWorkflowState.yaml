@@ -1,0 +1,47 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:43:15.752Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+description: A Linear workflow state
+icon: Linear
+identifier: linearWorkflowState
+mirrorProperties: {}
+relations:
+  team:
+    description: The Linear team this workflow state belongs to
+    many: false
+    required: false
+    target: linearTeam
+    title: Belongs to team
+schema:
+  properties:
+    color:
+      description: The color of the workflow state
+      title: Color
+      type: string
+    created:
+      description: When the workflow state was created
+      format: date-time
+      title: Created At
+      type: string
+    description:
+      description: The description of the workflow state
+      title: Description
+      type: string
+    position:
+      description: The position of the workflow state in the team workflow
+      title: Position
+      type: number
+    type:
+      description: The workflow state category
+      title: Type
+      type: string
+    updated:
+      description: When the workflow state was last updated
+      format: date-time
+      title: Updated At
+      type: string
+  required: []
+title: Linear Workflow State
+updatedAt: '2026-12-29T19:24:07.134Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

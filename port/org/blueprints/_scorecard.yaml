@@ -1,0 +1,96 @@
+aggregationProperties:
+  rules_passed:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Number of rule tests with the result "passed"
+    icon: Rocket
+    query:
+      combinator: and
+      rules:
+      - operator: '='
+        property: result
+        value: Passed
+    target: _rule_result
+    title: Rules passed
+    type: number
+  rules_tested:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Number of rule tests run
+    icon: Properties
+    target: _rule_result
+    title: Rules tested
+    type: number
+calculationProperties:
+  of_rules_passed:
+    calculation: (.properties.rules_passed/.properties.rules_tested)*10000|round/100
+    colorized: false
+    icon: LineChart
+    title: '% of rules passed'
+    type: number
+createdAt: '2026-12-22T14:38:17.979Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: This blueprint represents scorecards
+icon: Score
+identifier: _scorecard
+mirrorProperties: {}
+relations: {}
+schema:
+  properties:
+    blueprint:
+      description: The blueprint tested by this scorecard
+      format: blueprints
+      icon: General
+      title: Blueprint
+      type: string
+    filter:
+      description: Filters entities that should be tested with this scorecard
+      icon: Box
+      properties:
+        combinator:
+          enum:
+          - and
+          - or
+          type: string
+        conditions:
+          minItems: 1
+          type: array
+      required:
+      - combinator
+      - conditions
+      title: Filter
+      type: object
+    levels:
+      default:
+      - color: paleBlue
+        title: Basic
+      - color: bronze
+        title: Bronze
+      - color: silver
+        title: Silver
+      - color: gold
+        title: Gold
+      description: Defines the levels ladder for this scorecard
+      icon: Columns
+      items:
+        properties:
+          color:
+            title: Color
+            type: string
+          title:
+            title: Title
+            type: string
+        required:
+        - title
+        - color
+        type: object
+      title: Levels
+      type: array
+  required:
+  - blueprint
+  - levels
+title: Scorecard
+updatedAt: '2026-12-22T14:38:20.702Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

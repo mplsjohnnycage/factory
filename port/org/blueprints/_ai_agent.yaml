@@ -1,0 +1,104 @@
+aggregationProperties:
+  total_invocations:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: The number of invocations for this agent
+    target: _ai_invocations
+    title: Total Invocations
+    type: number
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:28.268Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: Details
+identifier: _ai_agent
+mirrorProperties: {}
+ownership:
+  title: Owning Teams
+  type: Direct
+relations:
+  mcp_servers:
+    description: MCP servers connected to this agent
+    many: true
+    required: false
+    target: _mcp_server
+    title: MCP Servers
+schema:
+  properties:
+    allowed_workflow_triggers:
+      description: Workflow self-service triggers the agent may run, as <workflowIdentifier>/<triggerNodeIdentifier>. When
+        unset, all triggers are allowed. An empty list allows none.
+      icon: DefaultProperty
+      items:
+        pattern: ^[^/]+/[^/]+$
+        type: string
+      title: Allowed Workflow Triggers
+      type: array
+    conversation_starters:
+      description: Predefined conversation starter messages to help users interact with this agent
+      icon: Chat
+      items:
+        type: string
+      title: Conversation Starters
+      type: array
+    description:
+      description: Brief explanation of what this agent does
+      icon: DefaultProperty
+      title: Description
+      type: string
+    execution_mode:
+      default: Approval Required
+      description: The execution mode for actions - Automatic or requiring approval
+      enum:
+      - Automatic
+      - Approval Required
+      title: Execution Mode
+      type: string
+    labels:
+      description: Free labels to identify specific attributes on the agent
+      title: Labels
+      type: object
+    model:
+      description: The model of the agent
+      title: Model
+      type: string
+    prompt:
+      description: The system prompt for the agent. Where the agent is manually invoked, a user prompt will be provided in
+        the invocation
+      format: markdown
+      icon: DefaultProperty
+      maxLength: 5000
+      title: Prompt
+      type: string
+    provider:
+      description: The provider of the agent
+      title: Provider
+      type: string
+    status:
+      default: active
+      description: Is the agent active (available to be run manually, or allowed to operate autonomously)
+      enum:
+      - active
+      - inactive
+      enumColors:
+        active: green
+        inactive: red
+      icon: DefaultProperty
+      title: Status
+      type: string
+    tools:
+      default:
+      - ^(list|get|search|track|describe)_.*
+      description: 'An array of tools that the agent is allowed to execute. Docs: https://docs.port.io/ai-interfaces/port-ai/api-interaction#tool-selection'
+      icon: DefaultProperty
+      items:
+        type: string
+      title: Tools
+      type: array
+  required:
+  - tools
+  - status
+  - prompt
+title: AI Agent
+updatedAt: '2026-12-22T14:38:30.630Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

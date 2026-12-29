@@ -1,0 +1,61 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:43:20.828Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+description: A Linear workspace user
+icon: Linear
+identifier: linearUser
+mirrorProperties: {}
+relations:
+  teams:
+    description: Teams this user belongs to
+    many: true
+    required: false
+    target: linearTeam
+    title: Belongs to team
+schema:
+  properties:
+    active:
+      description: Whether the user account is active
+      title: Active
+      type: boolean
+    admin:
+      description: Whether the user is a workspace administrator
+      title: Admin
+      type: boolean
+    created:
+      description: When the user was created
+      format: date-time
+      title: Created At
+      type: string
+    email:
+      description: The user's email address
+      format: email
+      title: Email
+      type: string
+    guest:
+      description: Whether the user is a guest with limited team access
+      title: Guest
+      type: boolean
+    name:
+      description: The user's full name
+      title: Name
+      type: string
+    title:
+      description: The user's job title
+      title: Job Title
+      type: string
+    updated:
+      description: When the user was last updated
+      format: date-time
+      title: Updated At
+      type: string
+    url:
+      description: URL to the user's profile in Linear
+      format: url
+      title: Profile URL
+      type: string
+  required: []
+title: Linear User
+updatedAt: '2026-12-29T19:24:03.148Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

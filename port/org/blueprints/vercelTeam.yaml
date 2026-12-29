@@ -1,0 +1,98 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:38:56.963Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: DefaultProperty
+identifier: vercelTeam
+mirrorProperties: {}
+relations:
+  budget:
+    description: Traverse team -> budget/ration entity; check headroom before any spend/deploy workflow.
+    many: false
+    required: false
+    target: budget
+    title: Charged against budget
+  deploymentProvider:
+    description: Traverse team -> deploymentProvider/vercel governance record (budget, guards).
+    many: false
+    required: false
+    target: deploymentProvider
+    title: Provider record
+schema:
+  properties:
+    dashboardUrl:
+      description: Vercel dashboard for this team; open to verify live state.
+      format: url
+      title: Dashboard URL
+      type: string
+    lastSyncedAt:
+      description: When this entity was last observed from the provider (UTC). Stale timestamp = do not trust status fields
+        without recheck.
+      format: date-time
+      title: Last synced at
+      type: string
+    name:
+      description: Vercel team display name (Make It Happen Ent LLC). Provider-owned.
+      title: Team name
+      type: string
+    plan:
+      description: 'Vercel billing plan. Values: hobby=free personal-grade; pro=paid team plan (current); enterprise=contract
+        plan; unknown=not reported. Plan gates limits/retention; check budget entity before spend.'
+      enum:
+      - hobby
+      - pro
+      - enterprise
+      - unknown
+      title: Plan
+      type: string
+    projectCount:
+      description: Count of Vercel projects in team at last sync. Derived; recount on sync.
+      title: Project count
+      type: number
+    servingProjectCount:
+      description: Projects not paused at last sync (dj-ys + skys serving Dec 29 2026). Derived from project status.
+      title: Serving project count
+      type: number
+    slug:
+      description: Slug of this Vercel Team. Synced from the provider/integration or set by a governed Port workflow; treat
+        as observed state, recheck before acting.
+      title: Slug
+      type: string
+    status:
+      description: 'Team operating state. Values: active=serving normally; paused=projects paused for budget; blocked=provider/account
+        block; unknown=not observed. Check before dispatching deploys.'
+      enum:
+      - active
+      - paused
+      - blocked
+      - unknown
+      enumColors:
+        active: green
+        blocked: red
+        paused: yellow
+        unknown: lightGray
+      title: Status
+      type: string
+    syncStatus:
+      description: 'Catalog sync state. Values: live=seen in last successful sync; stale=not refreshed within window, recheck
+        before acting; missing=absent from a full successful sync (tombstone, never sync-deleted). Set by sync/workflow, not
+        free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      enumColors:
+        live: green
+        missing: red
+        stale: yellow
+      title: Sync status
+      type: string
+    teamId:
+      description: Team ID of this Vercel Team. External provider identifier, copied exactly from the provider; not a Port
+        entity relation.
+      title: Team ID
+      type: string
+  required: []
+title: Vercel Team
+updatedAt: '2026-12-29T20:53:37.684Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

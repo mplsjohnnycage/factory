@@ -1,0 +1,140 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:29.643Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: For each agent request a match feedback entity will be created
+icon: Star
+identifier: _ai_invocations
+mirrorProperties:
+  agent_title:
+    path: agent.$title
+    title: agent title
+ownership:
+  path: agent
+  title: Owning Teams
+  type: Inherited
+relations:
+  agent:
+    description: The agent that was invoked
+    many: false
+    required: false
+    target: _ai_agent
+    title: Agent
+  asked_by:
+    description: Who invoked the agent
+    many: false
+    required: false
+    target: _user
+    title: Asked By
+  conversation:
+    description: The conversation this invocation belongs to
+    many: false
+    required: true
+    target: _ai_conversation
+    title: Conversation
+  parent:
+    description: The previous invocation in the conversation chain
+    many: false
+    required: false
+    target: _ai_invocations
+    title: Previous Invocation
+schema:
+  properties:
+    asked_at:
+      description: When the agent was invoked
+      format: date-time
+      icon: Calendar
+      title: Asked At
+      type: string
+    context_usage_percent:
+      description: Percentage of LLM context window used (0-100)
+      icon: DefaultProperty
+      title: Context Usage
+      type: number
+    error:
+      description: Detailed description of an error in case of failed execution
+      title: Error
+      type: string
+    execution_logs:
+      description: The reasoning and tools execution logs
+      format: markdown
+      title: Execution Logs
+      type: string
+    feedback_comment:
+      description: Optional free-text comment on the AI invocation
+      icon: DefaultProperty
+      title: Feedback comment
+      type: string
+    feedback_rating:
+      description: User thumbs up/down on the AI invocation
+      enum:
+      - positive
+      - negative
+      enumColors:
+        negative: red
+        positive: green
+      icon: DefaultProperty
+      title: Feedback rating
+      type: string
+    labels:
+      description: Free labels to identify specific attributes on the invocation
+      title: Labels
+      type: object
+    model:
+      description: The LLM model used for the invocation
+      title: Model
+      type: string
+    prompt:
+      description: The prompt sent to the agent, including both the user and the agent prompt
+      format: markdown
+      title: Prompt
+      type: string
+    provider:
+      description: The LLM provider used for the invocation
+      title: Provider
+      type: string
+    quota:
+      description: The quota usage
+      title: Quota
+      type: object
+    replied_at:
+      description: When the agent replied
+      format: date-time
+      icon: Calendar
+      title: Replied At
+      type: string
+    response:
+      description: The final agent response
+      format: markdown
+      title: Response
+      type: string
+    source:
+      description: The source of the AI invocation
+      icon: DefaultProperty
+      title: Source
+      type: string
+    status:
+      description: The agent invocation status
+      enum:
+      - In Progress
+      - Completed
+      - Failed
+      enumColors:
+        Completed: green
+        Failed: red
+        In Progress: blue
+      icon: DefaultProperty
+      title: Status
+      type: string
+    summary:
+      description: Condensed summary of the previous invocation messages, used as context when the context window is full
+      format: markdown
+      icon: DefaultProperty
+      title: Summary
+      type: string
+  required:
+  - asked_at
+  - status
+title: AI Invocation
+updatedAt: '2026-12-22T14:38:31.116Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

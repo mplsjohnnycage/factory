@@ -1,0 +1,69 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:22:18.423Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: databaseProvider
+mirrorProperties: {}
+relations:
+  neonOrganization:
+    description: Provider -> Neon org (plan/billing/API-key scope).
+    many: false
+    required: false
+    target: neonOrganization
+    title: Account organization
+schema:
+  properties:
+    apiBase:
+      title: API base
+      type: string
+    consoleUrl:
+      description: Provider console; open to verify live.
+      format: url
+      title: Console URL
+      type: string
+    kind:
+      description: neon=serverless Postgres per factory project, branch per draft/preview.
+      enum:
+      - neon
+      - other
+      title: Kind
+      type: string
+    lastSyncedAt:
+      description: Last inventory read.
+      format: date-time
+      title: Last synced
+      type: string
+    orgId:
+      title: Provider org id
+      type: string
+    plan:
+      title: Plan
+      type: string
+    role:
+      enum:
+      - primary-database
+      - other
+      title: Role
+      type: string
+    scopeNote:
+      title: Scope note
+      type: string
+    secretName:
+      title: Port secret name (name only)
+      type: string
+    status:
+      description: blocked=secret value not yet in Port; workflows dispatch will 401 until PORT_NEON_API_TOKEN entered.
+      enum:
+      - active
+      - blocked
+      - held
+      - unknown
+      title: Status
+      type: string
+  required:
+  - kind
+  - role
+  - status
+title: Database Provider
+updatedAt: '2026-12-29T20:56:58.024Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

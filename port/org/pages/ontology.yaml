@@ -1,0 +1,484 @@
+after: vercel_console
+description: 'What every blueprint means in Johnny''s org: ServerOS primary execution, Freestyle host-management only, Port
+  sole control plane. Blueprint-level descriptions are not writable via MCP (tested Dec 29 2026, dropped on readback), so
+  meaning lives here plus property/relation descriptions on each blueprint.'
+icon: Apps
+identifier: ontology
+layout:
+- columns:
+  - id: 3abdab3e-0ac1-4478-a4e9-d2a6e5111318
+    size: 12
+  height: 900
+protected: false
+sidebar: catalog
+tabs: []
+title: Ontology
+type: dashboard
+visibility: org
+widgets:
+- id: 3abdab3e-0ac1-4478-a4e9-d2a6e5111318
+  markdown: '# Ontology — what each blueprint means in makeithappenentllc
+
+
+    ServerOS is primary execution. Freestyle only manages ServerOS host VMs (wake/pause/list panel+node), never general execution.
+    Port is sole control plane: reads open, writes approval-gated, PR first, budget checked before spend.
+
+
+    ## AI Agent (`_ai_agent`)
+
+
+    A Port AI agent Johnny can invoke from the catalog; its tools, model and prompt define what work it may do in makeithappenentllc,
+    never a substitute for governed Port workflows.
+
+
+    ## AI Conversation (`_ai_conversation`)
+
+
+    A logical Port AI conversation grouping invocation segments; traverse to see what was asked, by whom, and what the agent
+    did.
+
+
+    ## AI Invocation (`_ai_invocations`)
+
+
+    One Port AI invocation segment with model, cost and outcome; used to audit agent spend and behaviour in Johnny''s org.
+
+
+    ## AI Plan (`_ai_plan`)
+
+
+    A plan produced by a Port AI agent before acting; the intended steps an agent proposed, not proof they executed.
+
+
+    ## AI Skill (`_ai_skill`)
+
+
+    A reusable Port AI skill/instruction set agents load; defines capability and guardrails for a class of work.
+
+
+    ## Connector (`_connector`)
+
+
+    A Port connector/integration source feeding catalog data (GitHub, Linear, Neon Ocean etc); traverse to judge data freshness
+    and ownership.
+
+
+    ## MCP Server (`_mcp_server`)
+
+
+    An MCP server Port agents can call; its tools are external capabilities that must stay inside Johnny''s approval gates
+    for writes.
+
+
+    ## Scorecard Rule (`_rule`)
+
+
+    A scorecard rule defining a standard entities are measured against in Johnny''s catalog.
+
+
+    ## Scorecard Rule Result (`_rule_result`)
+
+
+    Result of evaluating one scorecard rule against one entity; evidence of pass/fail, not a fix.
+
+
+    ## Scorecard (`_scorecard`)
+
+
+    A Port scorecard grouping rules/levels that grade catalog health for Johnny''s projects and infrastructure.
+
+
+    ## Integration Metrics (`_sync_metric`)
+
+
+    Integration sync metric showing whether an Ocean/connector sync is healthy, stale or failing.
+
+
+    ## Team (`_team`)
+
+
+    A Port team in makeithappenentllc; ownership and permission resolution target for catalog entities.
+
+
+    ## User (`_user`)
+
+
+    A Port user in makeithappenentllc; identity for ownership, approvals and audit, identified by email.
+
+
+    ## Virtual MCP Server (`_virtual_mcp_server`)
+
+
+    A virtual MCP server Port exposes, bundling selected tools for agents under org governance.
+
+
+    ## Virtual Tool (`_virtual_mcp_tool`)
+
+
+    One tool exposed through a virtual MCP server; a callable capability agents may use within its gates.
+
+
+    ## Workflow (`_workflow`)
+
+
+    A Port workflow (evokable automation) in Johnny''s control plane; reads open, writes approval-gated. The only sanctioned
+    route for mapped API operations.
+
+
+    ## Budget / Ration (`budget`)
+
+
+    A spend/ration budget Johnny set for a provider or project (e.g. Vercel $40 cycle, Freestyle awake-hours). Agents check
+    it before paid/always-on work; exhausted means pause, not spend.
+
+
+    ## Delivery Project (`deliveryProject`)
+
+
+    Root delivery project in Johnny''s Lovable-clone factory: a long-lived production product/client build, factory is not
+    the product. Repos, packages, deployments and execution attach here.
+
+
+    ## Deployment (`deployment`)
+
+
+    A deployment of a service/project to an environment; evidence of what version is live where.
+
+
+    ## Deployment Environment (`deploymentEnvironment`)
+
+
+    A deployment environment (production/preview/staging) for Johnny''s projects, with its URL and protection state.
+
+
+    ## Deployment Provider (`deploymentProvider`)
+
+
+    A deployment provider account Johnny uses (Vercel primary, team Make It Happen Ent LLC); deploy target, not execution
+    fleet.
+
+
+    ## Environment (`environment`)
+
+
+    A generic environment grouping deployments/resources for a project.
+
+
+    ## Environment Variable (names only) (`environmentVariable`)
+
+
+    An environment variable NAME only, never a secret value; tells agents what config a project expects and where it is set.
+
+
+    ## Execution Fleet (`executionFleet`)
+
+
+    Johnny''s execution fleet singleton: ServerOS is primary execution, Freestyle only manages ServerOS host VMs. Traverse
+    to nodes/provider before dispatching any job.
+
+
+    ## Execution Node (`executionNode`)
+
+
+    A machine enrolled in ServerOS that can run jobs (e.g. serveros-node-1). Root daemon, sacrificial trust tier; check health/last-seen
+    before dispatch.
+
+
+    ## Execution Provider (`executionProvider`)
+
+
+    Who executes work for Johnny. ServerOS=primary-execution. Freestyle=host-management-only (wake/pause/list ServerOS panel+node
+    VMs), never general execution or job dispatch.
+
+
+    ## Factory Job (`factoryJob`)
+
+
+    One job run by Johnny''s Lovable-clone factory (scaffold/build/preview/deploy step) with status and outcome evidence.
+
+
+    ## Freestyle Identity (`freestyleIdentity`)
+
+
+    A Freestyle identity/credential reference (name/metadata only, never secret value) used for host management of ServerOS
+    VMs.
+
+
+    ## Freestyle Snapshot (`freestyleSnapshot`)
+
+
+    A Freestyle VM snapshot, e.g. serveros-panel-installed; restore point for the ServerOS panel host, retention matters before
+    Jan 27 2027 auto-delete.
+
+
+    ## Freestyle TLS Rule (`freestyleTlsRule`)
+
+
+    A Freestyle TLS/routing rule exposing a VM service; host-management surface for ServerOS panel access only.
+
+
+    ## Freestyle VM (`freestyleVm`)
+
+
+    A Freestyle VM. In Johnny''s model these exist only to host/manage ServerOS (panel + node), paused by default to save
+    allowance; not general-purpose execution.
+
+
+    ## Freestyle VPC (`freestyleVpc`)
+
+
+    A Freestyle VPC/network grouping host VMs; networking context for ServerOS panel/node reachability.
+
+
+    ## GettUpp Neon Backend (`gettupp_neon_backend`)
+
+
+    GettUpp client''s Neon backend (existing Site client); database/auth/functions backend for that delivery project.
+
+
+    ## GettUpp Neon Resource (`gettupp_neon_resource`)
+
+
+    A Neon resource (branch/database/role) belonging to the GettUpp backend.
+
+
+    ## GettUpp Runtime Provider (`gettupp_runtime_provider`)
+
+
+    Runtime provider serving the GettUpp Site client; where that client''s app actually runs.
+
+
+    ## GitHub Organization (`githubOrganization`)
+
+
+    A GitHub organization Johnny controls (makeithappenentllc default, mplsjohnnycage personal); source of repos, PRs and
+    CI truth.
+
+
+    ## GitHub Pull Request (`githubPullRequest`)
+
+
+    A GitHub pull request; Johnny''s rule is PR first, checks pass, then merge, never direct push to main. State/checks here
+    gate merging.
+
+
+    ## GitHub Repository (`githubRepository`)
+
+
+    A GitHub repository in Johnny''s orgs; code home for a delivery project, package or factory component.
+
+
+    ## GitHub Team (`githubTeam`)
+
+
+    A GitHub team; code ownership/review routing in Johnny''s orgs, distinct from a Port team.
+
+
+    ## GitHub User (`githubUser`)
+
+
+    A GitHub user identity seen in Johnny''s repos/PRs; actor attribution for commits and reviews.
+
+
+    ## GitHub Workflow (`githubWorkflow`)
+
+
+    A GitHub Actions workflow definition in a repo; CI/build automation whose runs gate merges.
+
+
+    ## GitHub Workflow Run (`githubWorkflowRun`)
+
+
+    One GitHub Actions run; pass/fail evidence for a commit/PR, required green before merge.
+
+
+    ## Hosting Project (`hostingProject`)
+
+
+    A hosting project (e.g. Vercel project) serving a delivery project; where the built product is hosted.
+
+
+    ## Infrastructure Account (`infrastructureAccount`)
+
+
+    An infrastructure provider account Johnny owns (Vercel/Freestyle/Neon etc); billing and quota boundary, check budget before
+    use.
+
+
+    ## Linear Cycle (`linearCycle`)
+
+
+    A Linear cycle (sprint) in Johnny''s workspace; timebox grouping issues.
+
+
+    ## Linear Document (`linearDocument`)
+
+
+    A Linear document; written context/spec attached to Johnny''s Linear work.
+
+
+    ## Linear Initiative (`linearInitiative`)
+
+
+    A Linear initiative grouping projects toward an outcome in Johnny''s workspace.
+
+
+    ## Linear Issue (`linearIssue`)
+
+
+    A Linear issue: a unit of work/bug in Johnny''s workspace, with state, assignee and project.
+
+
+    ## Linear Label (`linearLabel`)
+
+
+    A Linear label classifying issues/projects in Johnny''s workspace.
+
+
+    ## Linear Project (`linearProject`)
+
+
+    A Linear project grouping issues toward a deliverable in Johnny''s workspace.
+
+
+    ## Linear Team (`linearTeam`)
+
+
+    A Linear team owning issues/projects in Johnny''s workspace, distinct from Port/GitHub teams.
+
+
+    ## Linear Team Member (`linearTeamMember`)
+
+
+    Membership of a user in a Linear team; who can be assigned that team''s work.
+
+
+    ## Linear User (`linearUser`)
+
+
+    A Linear user identity; assignee/actor for Linear work.
+
+
+    ## Linear Workflow State (`linearWorkflowState`)
+
+
+    A Linear workflow state (e.g. Todo/In Progress/Done) defining issue lifecycle in a team.
+
+
+    ## Node Backup (`nodeBackup`)
+
+
+    A backup of an execution node/panel; restore evidence, check last restore test before trusting it.
+
+
+    ## Node Monitor (`nodeMonitor`)
+
+
+    A monitor watching an execution node/service; alert source for node health.
+
+
+    ## Node Service (`nodeService`)
+
+
+    A service running on an execution node (systemd/app service discovered by ServerOS); what the node actually serves.
+
+
+    ## Organization (`organization`)
+
+
+    Johnny''s Port organization makeithappenentllc (EU); the tenant boundary for this whole catalog.
+
+
+    ## Project Deployment (`projectDeployment`)
+
+
+    A deployment belonging to a delivery/hosting project; which build is live for that project.
+
+
+    ## Project Resource Binding (`projectResourceBinding`)
+
+
+    Binding between a delivery project and a resource it consumes (database, storage, secret name, provider); traverse to
+    see project dependencies.
+
+
+    ## Sandbox Environment (`sandboxEnvironment`)
+
+
+    An ephemeral sandbox environment for factory preview/build work; disposable, capped, shut down after use.
+
+
+    ## Sandbox Provider (`sandboxProvider`)
+
+
+    A sandbox provider. ServerOS=primary-execution; Freestyle=host-management-only for ServerOS VMs; Docker sandbox only if
+    shut down after use.
+
+
+    ## Service (`service`)
+
+
+    A deployable service in Johnny''s catalog (microservice/backend/frontend) owned by a team, with criticality for incident
+    priority.
+
+
+    ## Vercel Certificate (`vercelCertificate`)
+
+
+    A Vercel TLS certificate for a domain; expiry here can break a live site.
+
+
+    ## Vercel Deployment (`vercelDeployment`)
+
+
+    A Vercel deployment in team Make It Happen Ent LLC; build/live evidence, budget-aware (ERROR loops and sandbox burn cost
+    real money).
+
+
+    ## Vercel Deployment Signal (`vercelDeploymentSignal`)
+
+
+    A signal/event about a Vercel deployment (error, promotion, rollback) used to detect deploy problems.
+
+
+    ## Vercel Domain (`vercelDomain`)
+
+
+    A domain attached to a Vercel project; public entry point, DNS/cert state matters before changes.
+
+
+    ## Vercel Environment Variable (names only) (`vercelEnvVar`)
+
+
+    A Vercel environment variable NAME only, never value; config a project expects per environment.
+
+
+    ## Vercel Project (`vercelProject`)
+
+
+    A Vercel project in team Make It Happen Ent LLC (opps account, never mplsjohnnycage/ItsHim); hosting unit with budget/pause
+    state.
+
+
+    ## Vercel Shared Environment Variable (`vercelSharedEnvironmentVariable`)
+
+
+    A shared Vercel env var NAME only, reused across projects in the team; changing it affects every consumer.
+
+
+    ## Vercel Team (`vercelTeam`)
+
+
+    The Vercel team Make It Happen Ent LLC; billing/quota/permission boundary for all Vercel work.
+
+
+    ## Workload (`workload`)
+
+
+    A workload running somewhere in Johnny''s fleet; unit of compute demand placed on execution nodes.
+
+
+    '
+  source: custom
+  title: Ontology
+  type: markdown

@@ -1,0 +1,75 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:22:22.932Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: neonProject
+mirrorProperties: {}
+relations:
+  defaultBranch:
+    description: Project -> default/production branch.
+    many: false
+    required: false
+    target: neonBranch
+    title: Default branch
+  organization:
+    description: Project -> Neon org; cap/spending/API key scope.
+    many: false
+    required: false
+    target: neonOrganization
+    title: Owned by org
+  provider:
+    many: false
+    required: false
+    target: databaseProvider
+    title: Database provider
+  repository:
+    description: Project -> repo that deploys against it (repo integration edge).
+    many: false
+    required: false
+    target: githubRepository
+    title: Source repository
+schema:
+  properties:
+    backendRegion:
+      description: True if region supports Storage/Functions/AI Gateway/Realtime (us-east-1/2, eu-central-1, ap-southeast-1).
+        Irreversible at creation.
+      title: Backend region
+      type: boolean
+    consoleUrl:
+      description: Neon console project page.
+      format: url
+      title: Console URL
+      type: string
+    lastSyncedAt:
+      title: Last synced
+      type: string
+    orgId:
+      description: Owning Neon org id.
+      title: Neon org id
+      type: string
+    pgVersion:
+      title: Postgres version
+      type: number
+    projectId:
+      title: Neon project id
+      type: string
+    quotaResetAt:
+      description: Free-plan CU quota reset time.
+      format: date-time
+      title: Quota reset
+      type: string
+    region:
+      title: Region
+      type: string
+    status:
+      enum:
+      - active
+      - paused
+      - unknown
+      title: Status
+      type: string
+  required:
+  - projectId
+title: Neon Project
+updatedAt: '2026-12-29T20:57:06.619Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

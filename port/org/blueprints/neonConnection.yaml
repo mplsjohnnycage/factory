@@ -1,0 +1,72 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:52:16.580Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: neonConnection
+mirrorProperties: {}
+relations:
+  branch:
+    description: Connection name -> branch it connects to; preview branches get their own names/values.
+    many: false
+    required: false
+    target: neonBranch
+    title: For branch
+  database:
+    description: Connection -> target database.
+    many: false
+    required: false
+    target: neonDatabase
+    title: To database
+  endpoint:
+    description: Connection -> compute endpoint host it uses.
+    many: false
+    required: false
+    target: neonEndpoint
+    title: Via endpoint
+  role:
+    description: Connection -> Postgres role it authenticates as; least-privilege check.
+    many: false
+    required: false
+    target: neonRole
+    title: As role
+schema:
+  properties:
+    envVarName:
+      description: Name only, e.g. DATABASE_URL. Value never stored here.
+      title: Env var / secret name
+      type: string
+    kind:
+      description: pooled=PgBouncer app string; direct=non-pooled migrations string; scoped-credential=branch credential (ai_gateway/storage
+        scopes); api-token=Port PORT_NEON_API_TOKEN name.
+      enum:
+      - pooled
+      - direct
+      - scoped-credential
+      - api-token
+      title: Kind
+      type: string
+    lastSyncedAt:
+      description: Last inventory read.
+      format: date-time
+      title: Last synced
+      type: string
+    scopes:
+      description: Comma scopes for scoped credentials, e.g. ai_gateway:invoke or storage:read,storage:write.
+      title: Scopes
+      type: string
+    status:
+      description: name-declared=name mapped, value custody elsewhere/unverified; present=credential exists in Neon (name
+        seen); blocked=Port secret missing/invalid (401); unknown=not probed.
+      enum:
+      - name-declared
+      - present
+      - blocked
+      - unknown
+      title: Status
+      type: string
+  required:
+  - envVarName
+  - kind
+title: Neon Connection (names only)
+updatedAt: '2026-12-29T20:56:38.780Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

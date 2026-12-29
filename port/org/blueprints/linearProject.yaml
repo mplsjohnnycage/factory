@@ -1,0 +1,98 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:43:22.099Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+description: A Linear project
+icon: Linear
+identifier: linearProject
+mirrorProperties: {}
+relations:
+  deliveryProjects:
+    description: Traverse Linear project -> delivery projects implementing it.
+    many: true
+    required: false
+    target: deliveryProject
+    title: Delivered as
+  leadUser:
+    description: The user who leads this project
+    many: false
+    required: false
+    target: linearUser
+    title: Member
+  teams:
+    description: The Linear teams associated with this project
+    many: true
+    required: false
+    target: linearTeam
+    title: Belongs to team
+  vercelProjects:
+    description: Traverse Linear project -> Vercel projects shipping it.
+    many: true
+    required: false
+    target: vercelProject
+    title: Deployed as Vercel projects
+schema:
+  properties:
+    created:
+      description: When the project was created
+      format: date-time
+      title: Created At
+      type: string
+    description:
+      description: The project description
+      title: Description
+      type: string
+    health:
+      description: 'The overall health of the project. Values: onTrack, atRisk, offTrack. observed health; offline/stale means
+        do not dispatch until rechecked; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - onTrack
+      - atRisk
+      - offTrack
+      enumColors:
+        atRisk: yellow
+        offTrack: red
+        onTrack: green
+      title: Health
+      type: string
+    lead:
+      description: The email of the project lead
+      format: user
+      title: Lead
+      type: string
+    priority:
+      description: The priority label of the project
+      title: Priority
+      type: string
+    progress:
+      description: The overall progress of the project (0-1)
+      title: Progress
+      type: number
+    startDate:
+      description: The estimated start date of the project
+      format: date-time
+      title: Start Date
+      type: string
+    status:
+      description: The current project status
+      title: Status
+      type: string
+    targetDate:
+      description: The estimated completion date of the project
+      format: date-time
+      title: Target Date
+      type: string
+    updated:
+      description: When the project was last updated
+      format: date-time
+      title: Updated At
+      type: string
+    url:
+      description: URL to the project in Linear
+      format: url
+      title: Project URL
+      type: string
+  required: []
+title: Linear Project
+updatedAt: '2026-12-29T20:54:15.838Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

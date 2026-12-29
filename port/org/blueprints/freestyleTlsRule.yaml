@@ -1,0 +1,86 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:35:53.401Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: freestyleTlsRule
+mirrorProperties: {}
+relations:
+  destinationVm:
+    description: 'Hosted on: traverse from this Freestyle TLS Rule to its freestyleVm to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: freestyleVm
+    title: Hosted on
+  provider:
+    description: 'Provided by: traverse from this Freestyle TLS Rule to its sandboxProvider to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Required relation. '
+    many: false
+    required: true
+    target: sandboxProvider
+    title: Provided by
+schema:
+  properties:
+    destinationPort:
+      description: Destination guest port (-1 if n/a) of this Freestyle TLS Rule. Numeric measure agents may compare/threshold;
+        check units in the title and freshness before deciding.
+      title: Destination guest port (-1 if n/a)
+      type: number
+    domain:
+      description: Domain of this Freestyle TLS Rule. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Domain
+      type: string
+    lastSyncedAt:
+      description: Last sync of this Freestyle TLS Rule. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Last sync
+      type: string
+    protocol:
+      description: 'Protocol of this Freestyle TLS Rule. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: http, tcp, postgres, imap, imaps, minecraft, socks5, unknown.
+        Set by provider sync or governed workflow, not free text.'
+      enum:
+      - http
+      - tcp
+      - postgres
+      - imap
+      - imaps
+      - minecraft
+      - socks5
+      - unknown
+      title: Protocol
+      type: string
+    providerRuleId:
+      description: TLS rule id of this Freestyle TLS Rule. External provider identifier, copied exactly from the provider;
+        not a Port entity relation.
+      title: TLS rule id
+      type: string
+    sourcePublic:
+      description: Public source (anyone can wake target) of this Freestyle TLS Rule. Binary flag agents may use directly
+        as a condition.
+      title: Public source (anyone can wake target)
+      type: boolean
+    syncStatus:
+      description: 'Sync status of this Freestyle TLS Rule. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting. Values: live, stale, missing, held. sync state; stale/failed
+        means catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      - held
+      title: Sync status
+      type: string
+  required:
+  - providerRuleId
+  - domain
+  - protocol
+  - destinationPort
+  - sourcePublic
+  - lastSyncedAt
+  - syncStatus
+title: Freestyle TLS Rule
+updatedAt: '2026-12-29T19:22:33.986Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

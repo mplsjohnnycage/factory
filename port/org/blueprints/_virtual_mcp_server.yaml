@@ -1,0 +1,52 @@
+aggregationProperties: {}
+calculationProperties:
+  url:
+    calculation: '"https://mcp.port.io/v1/virtual-server/" + .identifier'
+    description: Public MCP endpoint for this virtual server
+    icon: DefaultProperty
+    title: URL
+    type: string
+createdAt: '2026-12-22T14:38:26.860Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: 'An MCP server at `/v1/virtual-server/<identifier>` that exposes only the tools you choose: customized virtual
+  tools and passthrough tools'
+icon: VirtualMcpServer
+identifier: _virtual_mcp_server
+mirrorProperties: {}
+ownership:
+  title: Owning Teams
+  type: Direct
+relations:
+  virtual_mcp_tools:
+    description: Customized tools this server exposes, in addition to passthrough tools
+    many: true
+    required: false
+    target: _virtual_mcp_tool
+    title: Virtual Tools
+schema:
+  properties:
+    description:
+      description: Description of the virtual MCP server
+      icon: DefaultProperty
+      title: Description
+      type: string
+    instructions:
+      description: Instructions sent to the agent when it connects. Defaults to the Port MCP instructions when empty
+      format: markdown
+      icon: DefaultProperty
+      title: Instructions
+      type: string
+    passthrough_tools:
+      default: []
+      description: Regex patterns of tools to expose unchanged, matched like AI agent tools. `list_entities` or `.*` match
+        Port tools; `<mcpServerIdentifier>_.*` matches an external MCP server's tools. A virtual tool with the same name takes
+        precedence
+      icon: DefaultProperty
+      items:
+        type: string
+      title: Passthrough Tools
+      type: array
+  required: []
+title: Virtual MCP Server
+updatedAt: '2026-12-22T14:38:26.860Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

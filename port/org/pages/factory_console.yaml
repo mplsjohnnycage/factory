@@ -1,0 +1,82 @@
+description: 'Lovable-clone factory: delivery projects wired to repos, Linear, databases, Vercel, dev environments, execution.'
+icon: Apps
+identifier: factory_console
+layout:
+- columns:
+  - id: cd97a37d-d53a-49ac-af76-6337e060d3b2
+    size: 12
+  height: 500
+- columns:
+  - id: 00794b09-1082-4a7a-895f-9e60c470d43e
+    size: 12
+  height: 500
+- columns:
+  - id: 92fc1bb5-8840-4da3-b7b4-c22b01a28fb4
+    size: 12
+  height: 500
+- columns:
+  - id: 2d08d4d4-7a82-464f-be79-ced34dd52d6d
+    size: 12
+  height: 500
+- columns:
+  - id: 47acac55-a573-49d2-80e3-b4095c9ed123
+    size: 12
+  height: 500
+protected: false
+sidebar: catalog
+tabs: []
+title: Factory Console
+type: dashboard
+visibility: org
+widgets:
+- id: cd97a37d-d53a-49ac-af76-6337e060d3b2
+  markdown: '## Factory
+
+    Delivery project → repo / Linear / Neon / Vercel / dev environment / execution node. Factory is not the product.'
+  source: custom
+  title: Factory
+  type: markdown
+- blueprint: deliveryProject
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: deliveryProject
+  displayMode: widget
+  id: 00794b09-1082-4a7a-895f-9e60c470d43e
+  title: Delivery projects
+  type: table-entities-explorer
+- blueprint: deploymentEnvironment
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: deploymentEnvironment
+  displayMode: widget
+  id: 92fc1bb5-8840-4da3-b7b4-c22b01a28fb4
+  title: Dev environments
+  type: table-entities-explorer
+- blueprint: factoryJob
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: factoryJob
+  displayMode: widget
+  id: 2d08d4d4-7a82-464f-be79-ced34dd52d6d
+  title: Factory jobs
+  type: table-entities-explorer
+- blueprint: budget
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: budget
+  displayMode: widget
+  id: 47acac55-a573-49d2-80e3-b4095c9ed123
+  title: Budgets
+  type: table-entities-explorer

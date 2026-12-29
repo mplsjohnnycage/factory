@@ -1,0 +1,89 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:43:19.427Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+description: A Linear document such as a spec or PRD
+icon: Linear
+identifier: linearDocument
+mirrorProperties: {}
+relations:
+  issue:
+    description: The Linear issue this document belongs to
+    many: false
+    required: false
+    target: linearIssue
+    title: Issue
+  team:
+    description: The Linear team this document belongs to
+    many: false
+    required: false
+    target: linearTeam
+    title: Belongs to team
+schema:
+  properties:
+    content:
+      description: The document body in markdown
+      format: markdown
+      title: Content
+      type: string
+    created:
+      description: The created datetime of the document
+      format: date-time
+      title: Created At
+      type: string
+    creator:
+      description: The user that created the document
+      format: user
+      title: Creator
+      type: string
+    cycle:
+      description: The Linear cycle number this document belongs to
+      title: Cycle
+      type: number
+    initiative:
+      description: The Linear initiative this document belongs to
+      title: Initiative
+      type: string
+    owner:
+      description: The user that owns the document
+      format: user
+      title: Owner
+      type: string
+    parentType:
+      description: 'The Linear entity type this document is attached to. Values: project, issue, team, initiative, cycle,
+        release. Set by provider sync or governed workflow, not free text.'
+      enum:
+      - project
+      - issue
+      - team
+      - initiative
+      - cycle
+      - release
+      title: Parent Type
+      type: string
+    project:
+      description: The Linear project this document belongs to
+      title: Project
+      type: string
+    slugId:
+      description: The unique URL slug of the document
+      title: Slug ID
+      type: string
+    summary:
+      description: A short summary of the document
+      title: Summary
+      type: string
+    updated:
+      description: The updated datetime of the document
+      format: date-time
+      title: Updated At
+      type: string
+    url:
+      description: URL to the document in Linear
+      format: url
+      title: Document URL
+      type: string
+  required: []
+title: Linear Document
+updatedAt: '2026-12-29T19:23:37.277Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

@@ -1,0 +1,125 @@
+count: 2
+provider: linear
+workflows:
+- allowAnyoneToViewRuns: true
+  category: linear
+  connections: []
+  createdAt: '2026-12-29T20:34:23.712Z'
+  createdBy: user_WoDXLqoJZfRpqTyj
+  description: tier=read attachedTo=linearTeam source=Ocean-synced catalog via Port self-auth
+  identifier: linear_list_issues
+  nodes:
+  - config:
+      agent: false
+      headers:
+        Content-Type: application/json
+      method: GET
+      onFailure: terminate
+      onTimeout: fail
+      synchronized: true
+      type: WEBHOOK
+      url: https://api.port.io/v1/blueprints/linearIssue/entities
+    description: null
+    icon: null
+    identifier: dispatch
+    links: []
+    testOutputs: null
+    title: Dispatch
+    uid: wfn_H9d1Q3jB5vcRHiex
+    variables: {}
+    verbose: false
+  - config:
+      contexts:
+      - 'on': ENTITY
+        userInput: entity
+      permissions: {}
+      published: true
+      type: SELF_SERVE_TRIGGER
+      userInputs:
+        order:
+        - entity
+        properties:
+          entity:
+            blueprint: linearTeam
+            format: entity
+            title: linearTeam entity
+            type: string
+        required:
+        - entity
+      variant: DEFAULT
+    description: null
+    icon: null
+    identifier: trigger
+    links: []
+    testOutputs: null
+    title: Linear List Issues
+    uid: wfn_oKYCYXDEM14pHnYk
+    variables: {}
+    verbose: false
+  orgId: org_gorbjlcdS2vByAui
+  title: Linear List Issues
+  uid: wf_aRorEFc3UnGTUp2y
+  updatedAt: '2026-12-29T20:34:23.712Z'
+  updatedBy: user_WoDXLqoJZfRpqTyj
+  workflowVersionIdentifier: wfv_bMtBx0UASj0LYU9n
+- allowAnyoneToViewRuns: true
+  category: linear
+  connections: []
+  createdAt: '2026-12-29T20:34:26.798Z'
+  createdBy: user_WoDXLqoJZfRpqTyj
+  description: tier=read attachedTo=linearTeam source=Ocean-synced catalog via Port self-auth
+  identifier: linear_list_projects
+  nodes:
+  - config:
+      agent: false
+      headers:
+        Content-Type: application/json
+      method: GET
+      onFailure: terminate
+      onTimeout: fail
+      synchronized: true
+      type: WEBHOOK
+      url: https://api.port.io/v1/blueprints/linearProject/entities
+    description: null
+    icon: null
+    identifier: dispatch
+    links: []
+    testOutputs: null
+    title: Dispatch
+    uid: wfn_yK19JRpyixJK5Q73
+    variables: {}
+    verbose: false
+  - config:
+      contexts:
+      - 'on': ENTITY
+        userInput: entity
+      permissions: {}
+      published: true
+      type: SELF_SERVE_TRIGGER
+      userInputs:
+        order:
+        - entity
+        properties:
+          entity:
+            blueprint: linearTeam
+            format: entity
+            title: linearTeam entity
+            type: string
+        required:
+        - entity
+      variant: DEFAULT
+    description: null
+    icon: null
+    identifier: trigger
+    links: []
+    testOutputs: null
+    title: Linear List Projects
+    uid: wfn_kRi0BMo5MIp11y1g
+    variables: {}
+    verbose: false
+  orgId: org_gorbjlcdS2vByAui
+  title: Linear List Projects
+  uid: wf_ibvXOBXI3sq0W4RW
+  updatedAt: '2026-12-29T20:34:26.798Z'
+  updatedBy: user_WoDXLqoJZfRpqTyj
+  workflowVersionIdentifier: wfv_mQhTLxcbevpjiWdu

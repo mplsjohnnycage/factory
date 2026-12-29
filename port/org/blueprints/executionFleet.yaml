@@ -1,0 +1,89 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:35:34.187Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: executionFleet
+mirrorProperties: {}
+relations:
+  budget:
+    description: 'Charged against budget: traverse from this Execution Fleet to its budget to resolve ownership, placement,
+      dependency or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: budget
+    title: Charged against budget
+  contains:
+    description: 'Contains nodes: traverse from this Execution Fleet to its executionNode to resolve ownership, placement,
+      dependency or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: executionNode
+    title: Contains nodes
+  panelHost:
+    description: 'Panel host VM: traverse from this Execution Fleet to its freestyleVm to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: freestyleVm
+    title: Panel host VM
+  primaryProvider:
+    description: 'Primary execution provider: traverse from this Execution Fleet to its executionProvider to resolve ownership,
+      placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: executionProvider
+    title: Primary execution provider
+schema:
+  properties:
+    lastSyncedAt:
+      description: Last sync of this Execution Fleet. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Last sync
+      type: string
+    nodeCount:
+      description: Node count of this Execution Fleet. Numeric measure agents may compare/threshold; check units in the title
+        and freshness before deciding.
+      title: Node count
+      type: number
+    onlineCount:
+      description: Online nodes of this Execution Fleet. Numeric measure agents may compare/threshold; check units in the
+        title and freshness before deciding.
+      title: Online nodes
+      type: number
+    panelSlug:
+      description: serveros-panel
+      title: Panel VM slug
+      type: string
+    provider:
+      description: 'Provider of this Execution Fleet. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: serveros. which external provider owns this; determines API,
+        billing and budget; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - serveros
+      title: Provider
+      type: string
+    rationPolicy:
+      description: panel-reserve-first
+      title: Ration policy
+      type: string
+    syncStatus:
+      description: 'Sync status of this Execution Fleet. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: live, stale, missing, held. sync state; stale/failed means
+        catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      - held
+      title: Sync status
+      type: string
+  required:
+  - provider
+  - nodeCount
+  - onlineCount
+  - lastSyncedAt
+  - syncStatus
+title: Execution Fleet
+updatedAt: '2026-12-29T19:22:12.964Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

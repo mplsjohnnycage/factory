@@ -1,0 +1,708 @@
+count: 7
+provider: terminal
+workflows:
+- allowAnyoneToViewRuns: true
+  category: serveros
+  connections:
+  - description: null
+    sourceIdentifier: trigger
+    targetIdentifier: approval_input
+  - description: null
+    sourceIdentifier: approval_input
+    sourceOutletIdentifier: approve
+    targetIdentifier: dispatch
+  createdAt: '2026-12-29T20:32:20.629Z'
+  createdBy: user_WoDXLqoJZfRpqTyj
+  description: tier=write phase=1 attachedTo=executionEnvironment/terminal-exec guards=['approval-gated write', 'adopt terminal-exec
+    container as ServerOS managed service'] idempotency=check_before_create redaction=Authorization header; token fields ->
+    ***; truncate output 64KiB source=terminal-exec-2026-12-29
+  identifier: terminal_adopt
+  nodes:
+  - config:
+      contexts:
+      - 'on': ENTITY
+        userInput: entity
+      permissions: {}
+      published: true
+      type: SELF_SERVE_TRIGGER
+      userInputs:
+        order:
+        - entity
+        properties:
+          entity:
+            blueprint: executionEnvironment
+            description: Must be executionEnvironment/terminal-exec
+            format: entity
+            title: executionEnvironment entity
+            type: string
+        required:
+        - entity
+      variant: DEFAULT
+    description: null
+    icon: null
+    identifier: trigger
+    links: []
+    testOutputs: null
+    title: Terminal Adopt Service (ServerOS managed)
+    uid: wfn_CtTtcGAZb2xTSmhv
+    variables: {}
+    verbose: false
+  - config:
+      description: tier=write approver=owner-or-delegated-reviewer expiresHours=24 decline/expire = rejected, no dispatch.
+      outlets:
+      - evaluationMethod: button
+        identifier: approve
+        numOfResponders: 1
+        title: Approve
+      - evaluationMethod: button
+        identifier: decline
+        numOfResponders: 1
+        statusLabel:
+          text: Declined
+          variant: alert
+        title: Decline
+        workflowStatusLabel:
+          text: Declined
+          variant: alert
+      responders:
+        roles:
+        - Admin
+      timeoutMinutes: 1440
+      type: INPUT
+      userInputs:
+        buttons:
+        - identifier: approve
+          label: Approve
+          variant: PRIMARY
+        - identifier: decline
+          label: Decline
+          variant: DANGER
+        properties:
+          reason:
+            description: Why approve/decline. Decline = no dispatch.
+            title: Reason
+            type: string
+        required:
+        - reason
+    description: null
+    icon: null
+    identifier: approval_input
+    links: []
+    testOutputs: null
+    title: Approve terminal_adopt
+    uid: wfn_byFpEiJRKFMOpwDv
+    variables: {}
+    verbose: false
+  - config:
+      agent: false
+      headers:
+        Authorization: Bearer {{ .secrets["PORT_SERVEROS_API_TOKEN"] }}
+        Content-Type: application/json
+      method: POST
+      onFailure: terminate
+      onTimeout: fail
+      synchronized: true
+      type: WEBHOOK
+      url: https://serveros-panel-jc.style.dev/api/v1/machines/1/services/terminal-exec/adopt
+    description: null
+    icon: null
+    identifier: dispatch
+    links: []
+    testOutputs: null
+    title: Dispatch
+    uid: wfn_HcQNdtpCnKSow1n2
+    variables: {}
+    verbose: false
+  orgId: org_gorbjlcdS2vByAui
+  title: Terminal Adopt Service (ServerOS managed)
+  uid: wf_2DPKFea1cv2YhHng
+  updatedAt: '2026-12-29T20:32:20.629Z'
+  updatedBy: user_WoDXLqoJZfRpqTyj
+  workflowVersionIdentifier: wfv_ArP754whFXZnCWyY
+- allowAnyoneToViewRuns: true
+  category: cloudflare
+  connections:
+  - description: null
+    sourceIdentifier: trigger
+    targetIdentifier: approval_input
+  - description: null
+    sourceIdentifier: approval_input
+    sourceOutletIdentifier: approve
+    targetIdentifier: dispatch
+  createdAt: '2026-12-29T20:46:39.987Z'
+  createdBy: user_WoDXLqoJZfRpqTyj
+  description: tier=write phase=1 attachedTo=executionEnvironment/terminal-exec guards=['approval-gated write', 'no ServerOS
+    run_command / no owner 2FA on this path', 'agent dials out wss; offline node = queued in DO, flushed on hello', 'node
+    allowlist ALLOW_PREFIXES enforced agent-side'] idempotency=check_before_create redaction=Authorization header; token fields
+    -> ***; truncate output 64KiB source=swarmB-terminal-cloudflare-2026-12-29
+  identifier: terminal_exec
+  nodes:
+  - config:
+      contexts:
+      - 'on': ENTITY
+        userInput: entity
+      permissions: {}
+      published: true
+      type: SELF_SERVE_TRIGGER
+      userInputs:
+        order:
+        - entity
+        - command
+        - cwd
+        properties:
+          command:
+            description: Shell command in terminal-exec container via relay agent (allowlist on node, 120s cap)
+            title: command
+            type: string
+          cwd:
+            description: Working dir in container
+            title: cwd
+            type: string
+          entity:
+            blueprint: executionEnvironment
+            description: Must be executionEnvironment/terminal-exec
+            format: entity
+            title: executionEnvironment entity
+            type: string
+        required:
+        - entity
+        - command
+      variant: DEFAULT
+    description: null
+    icon: null
+    identifier: trigger
+    links: []
+    testOutputs: null
+    title: Terminal Exec (Port -> Cloudflare relay -> node agent)
+    uid: wfn_p062DaOElupzfyZx
+    variables: {}
+    verbose: false
+  - config:
+      description: tier=write approver=owner-or-delegated-reviewer expiresHours=24 decline/expire = rejected, no dispatch.
+      outlets:
+      - evaluationMethod: button
+        identifier: approve
+        numOfResponders: 1
+        title: Approve
+      - evaluationMethod: button
+        identifier: decline
+        numOfResponders: 1
+        statusLabel:
+          text: Declined
+          variant: alert
+        title: Decline
+        workflowStatusLabel:
+          text: Declined
+          variant: alert
+      responders:
+        roles:
+        - Admin
+      timeoutMinutes: 1440
+      type: INPUT
+      userInputs:
+        buttons:
+        - identifier: approve
+          label: Approve
+          variant: PRIMARY
+        - identifier: decline
+          label: Decline
+          variant: DANGER
+        properties:
+          reason:
+            description: Why approve/decline. Decline = no dispatch.
+            title: Reason
+            type: string
+        required:
+        - reason
+    description: null
+    icon: null
+    identifier: approval_input
+    links: []
+    testOutputs: null
+    title: Approve terminal_exec
+    uid: wfn_M1ElxEaUbezflFWW
+    variables: {}
+    verbose: false
+  - config:
+      agent: false
+      body:
+        command: '{{ .outputs.trigger.command }}'
+        cwd: '{{ .outputs.trigger.cwd }}'
+      headers:
+        Authorization: Bearer {{ .secrets["PORT_TERMINAL_RELAY_TOKEN"] }}
+        Content-Type: application/json
+      method: POST
+      onFailure: terminate
+      onTimeout: fail
+      synchronized: true
+      type: WEBHOOK
+      url: https://port-serveros-terminal-relay.johnnyc.workers.dev/rpc?node=serveros-node-1
+    description: null
+    icon: null
+    identifier: dispatch
+    links: []
+    testOutputs: null
+    title: Dispatch
+    uid: wfn_dWVOePgXfxwBDIL0
+    variables: {}
+    verbose: false
+  orgId: org_gorbjlcdS2vByAui
+  title: Terminal Exec (Port -> Cloudflare relay -> node agent)
+  uid: wf_Ur6zwxffLTiEGuwq
+  updatedAt: '2026-12-29T20:46:39.987Z'
+  updatedBy: user_WoDXLqoJZfRpqTyj
+  workflowVersionIdentifier: wfv_HVv65libwLhsbERY
+- allowAnyoneToViewRuns: true
+  category: serveros
+  connections:
+  - description: null
+    sourceIdentifier: trigger
+    targetIdentifier: dispatch
+  createdAt: '2026-12-29T20:32:23.709Z'
+  createdBy: user_WoDXLqoJZfRpqTyj
+  description: tier=read phase=1 attachedTo=executionEnvironment/terminal-exec guards=['read open', 'verify terminal-exec
+    service discovered/managed'] idempotency=check_before_create redaction=Authorization header; token fields -> ***; truncate
+    output 64KiB source=terminal-exec-2026-12-29
+  identifier: terminal_list_services
+  nodes:
+  - config:
+      contexts:
+      - 'on': ENTITY
+        userInput: entity
+      permissions: {}
+      published: true
+      type: SELF_SERVE_TRIGGER
+      userInputs:
+        order:
+        - entity
+        properties:
+          entity:
+            blueprint: executionEnvironment
+            description: Must be executionEnvironment/terminal-exec
+            format: entity
+            title: executionEnvironment entity
+            type: string
+        required:
+        - entity
+      variant: DEFAULT
+    description: null
+    icon: null
+    identifier: trigger
+    links: []
+    testOutputs: null
+    title: Terminal List Services (ServerOS)
+    uid: wfn_POunwMLU2J7goFBE
+    variables: {}
+    verbose: false
+  - config:
+      agent: false
+      headers:
+        Authorization: Bearer {{ .secrets["PORT_SERVEROS_API_TOKEN"] }}
+        Content-Type: application/json
+      method: GET
+      onFailure: terminate
+      onTimeout: fail
+      synchronized: true
+      type: WEBHOOK
+      url: https://serveros-panel-jc.style.dev/api/v1/machines/1/services
+    description: null
+    icon: null
+    identifier: dispatch
+    links: []
+    testOutputs: null
+    title: Dispatch
+    uid: wfn_M3sHko05IDlkzuPP
+    variables: {}
+    verbose: false
+  orgId: org_gorbjlcdS2vByAui
+  title: Terminal List Services (ServerOS)
+  uid: wf_Z28ImPATTlcgcSbI
+  updatedAt: '2026-12-29T20:32:23.709Z'
+  updatedBy: user_WoDXLqoJZfRpqTyj
+  workflowVersionIdentifier: wfv_xJskh8ivHsxOwhyQ
+- allowAnyoneToViewRuns: true
+  category: serveros
+  connections:
+  - description: null
+    sourceIdentifier: trigger
+    targetIdentifier: approval_input
+  - description: null
+    sourceIdentifier: approval_input
+    sourceOutletIdentifier: approve
+    targetIdentifier: dispatch
+  createdAt: '2026-12-29T20:32:27.140Z'
+  createdBy: user_WoDXLqoJZfRpqTyj
+  description: tier=write phase=1 attachedTo=executionEnvironment/terminal-exec guards=['approval-gated write', 'daemon inventory
+    job discovers terminal-exec container'] idempotency=check_before_create redaction=Authorization header; token fields ->
+    ***; truncate output 64KiB source=terminal-exec-2026-12-29
+  identifier: terminal_rescan
+  nodes:
+  - config:
+      contexts:
+      - 'on': ENTITY
+        userInput: entity
+      permissions: {}
+      published: true
+      type: SELF_SERVE_TRIGGER
+      userInputs:
+        order:
+        - entity
+        properties:
+          entity:
+            blueprint: executionEnvironment
+            description: Must be executionEnvironment/terminal-exec
+            format: entity
+            title: executionEnvironment entity
+            type: string
+        required:
+        - entity
+      variant: DEFAULT
+    description: null
+    icon: null
+    identifier: trigger
+    links: []
+    testOutputs: null
+    title: Terminal Rescan Node (ServerOS)
+    uid: wfn_ltWZj4OXE41r4M19
+    variables: {}
+    verbose: false
+  - config:
+      description: tier=write approver=owner-or-delegated-reviewer expiresHours=24 decline/expire = rejected, no dispatch.
+      outlets:
+      - evaluationMethod: button
+        identifier: approve
+        numOfResponders: 1
+        title: Approve
+      - evaluationMethod: button
+        identifier: decline
+        numOfResponders: 1
+        statusLabel:
+          text: Declined
+          variant: alert
+        title: Decline
+        workflowStatusLabel:
+          text: Declined
+          variant: alert
+      responders:
+        roles:
+        - Admin
+      timeoutMinutes: 1440
+      type: INPUT
+      userInputs:
+        buttons:
+        - identifier: approve
+          label: Approve
+          variant: PRIMARY
+        - identifier: decline
+          label: Decline
+          variant: DANGER
+        properties:
+          reason:
+            description: Why approve/decline. Decline = no dispatch.
+            title: Reason
+            type: string
+        required:
+        - reason
+    description: null
+    icon: null
+    identifier: approval_input
+    links: []
+    testOutputs: null
+    title: Approve terminal_rescan
+    uid: wfn_laJm9A7uRdNz1Nyh
+    variables: {}
+    verbose: false
+  - config:
+      agent: false
+      headers:
+        Authorization: Bearer {{ .secrets["PORT_SERVEROS_API_TOKEN"] }}
+        Content-Type: application/json
+      method: POST
+      onFailure: terminate
+      onTimeout: fail
+      synchronized: true
+      type: WEBHOOK
+      url: https://serveros-panel-jc.style.dev/api/v1/machines/1/rescan
+    description: null
+    icon: null
+    identifier: dispatch
+    links: []
+    testOutputs: null
+    title: Dispatch
+    uid: wfn_mu9pA9bnCCqCkKEA
+    variables: {}
+    verbose: false
+  orgId: org_gorbjlcdS2vByAui
+  title: Terminal Rescan Node (ServerOS)
+  uid: wf_MYYTDNAeOrxqxBtm
+  updatedAt: '2026-12-29T20:32:27.140Z'
+  updatedBy: user_WoDXLqoJZfRpqTyj
+  workflowVersionIdentifier: wfv_dtoSjiyoYCHE7xsk
+- allowAnyoneToViewRuns: true
+  category: cloudflare
+  connections:
+  - description: null
+    sourceIdentifier: trigger
+    targetIdentifier: dispatch
+  createdAt: '2026-12-29T20:46:46.765Z'
+  createdBy: user_WoDXLqoJZfRpqTyj
+  description: tier=read phase=1 attachedTo=executionEnvironment/terminal-exec guards=['read open', 'poll queued/long jobs']
+    idempotency=check_before_create redaction=Authorization header; token fields -> ***; truncate output 64KiB source=swarmB-terminal-cloudflare-2026-12-29
+  identifier: terminal_result
+  nodes:
+  - config:
+      contexts:
+      - 'on': ENTITY
+        userInput: entity
+      permissions: {}
+      published: true
+      type: SELF_SERVE_TRIGGER
+      userInputs:
+        order:
+        - entity
+        - jobId
+        properties:
+          entity:
+            blueprint: executionEnvironment
+            description: Must be executionEnvironment/terminal-exec
+            format: entity
+            title: executionEnvironment entity
+            type: string
+          jobId:
+            description: Job id from terminal_exec result
+            title: jobId
+            type: string
+        required:
+        - entity
+        - jobId
+      variant: DEFAULT
+    description: null
+    icon: null
+    identifier: trigger
+    links: []
+    testOutputs: null
+    title: Terminal Job Result (Cloudflare relay)
+    uid: wfn_YZ7A6HgR5kqsFUc5
+    variables: {}
+    verbose: false
+  - config:
+      agent: false
+      headers:
+        Authorization: Bearer {{ .secrets["PORT_TERMINAL_RELAY_TOKEN"] }}
+        Content-Type: application/json
+      method: GET
+      onFailure: terminate
+      onTimeout: fail
+      synchronized: true
+      type: WEBHOOK
+      url: https://port-serveros-terminal-relay.johnnyc.workers.dev/result?node=serveros-node-1&id={{ .outputs.trigger.jobId
+        }}
+    description: null
+    icon: null
+    identifier: dispatch
+    links: []
+    testOutputs: null
+    title: Dispatch
+    uid: wfn_riz9vde0pWOQnbRd
+    variables: {}
+    verbose: false
+  orgId: org_gorbjlcdS2vByAui
+  title: Terminal Job Result (Cloudflare relay)
+  uid: wf_Rn8eKREzEWnb2S2i
+  updatedAt: '2026-12-29T20:46:46.765Z'
+  updatedBy: user_WoDXLqoJZfRpqTyj
+  workflowVersionIdentifier: wfv_MxCSJ6ync4nm3NnV
+- allowAnyoneToViewRuns: true
+  category: serveros
+  connections:
+  - description: null
+    sourceIdentifier: trigger
+    targetIdentifier: approval_input
+  - description: null
+    sourceIdentifier: approval_input
+    sourceOutletIdentifier: approve
+    targetIdentifier: dispatch
+  createdAt: '2026-12-29T20:32:17.413Z'
+  createdBy: user_WoDXLqoJZfRpqTyj
+  description: tier=write phase=1 attachedTo=executionEnvironment/terminal-exec guards=['approval-gated write', 'chain Port
+    workflow -> ServerOS panel/daemon -> terminal-exec container', 'ServerOS requires commands scope + 2FA on owner account
+    for run_command'] idempotency=check_before_create redaction=Authorization header; token fields -> ***; truncate output
+    64KiB source=terminal-exec-2026-12-29
+  identifier: terminal_run_command
+  nodes:
+  - config:
+      contexts:
+      - 'on': ENTITY
+        userInput: entity
+      permissions: {}
+      published: true
+      type: SELF_SERVE_TRIGGER
+      userInputs:
+        order:
+        - entity
+        - command
+        properties:
+          command:
+            description: Shell command in terminal-exec container via ServerOS run_command (60s, recorded)
+            title: command
+            type: string
+          entity:
+            blueprint: executionEnvironment
+            description: Must be executionEnvironment/terminal-exec
+            format: entity
+            title: executionEnvironment entity
+            type: string
+        required:
+        - entity
+        - command
+      variant: DEFAULT
+    description: null
+    icon: null
+    identifier: trigger
+    links: []
+    testOutputs: null
+    title: Terminal Run Command (Port -> ServerOS -> terminal)
+    uid: wfn_gP0UAdy2ZnjQMVwd
+    variables: {}
+    verbose: false
+  - config:
+      description: tier=write approver=owner-or-delegated-reviewer expiresHours=24 decline/expire = rejected, no dispatch.
+      outlets:
+      - evaluationMethod: button
+        identifier: approve
+        numOfResponders: 1
+        title: Approve
+      - evaluationMethod: button
+        identifier: decline
+        numOfResponders: 1
+        statusLabel:
+          text: Declined
+          variant: alert
+        title: Decline
+        workflowStatusLabel:
+          text: Declined
+          variant: alert
+      responders:
+        roles:
+        - Admin
+      timeoutMinutes: 1440
+      type: INPUT
+      userInputs:
+        buttons:
+        - identifier: approve
+          label: Approve
+          variant: PRIMARY
+        - identifier: decline
+          label: Decline
+          variant: DANGER
+        properties:
+          reason:
+            description: Why approve/decline. Decline = no dispatch.
+            title: Reason
+            type: string
+        required:
+        - reason
+    description: null
+    icon: null
+    identifier: approval_input
+    links: []
+    testOutputs: null
+    title: Approve terminal_run_command
+    uid: wfn_pUaK2LasGEORBlJr
+    variables: {}
+    verbose: false
+  - config:
+      agent: false
+      body:
+        command: '{{ .outputs.trigger.command }}'
+      headers:
+        Authorization: Bearer {{ .secrets["PORT_SERVEROS_API_TOKEN"] }}
+        Content-Type: application/json
+      method: POST
+      onFailure: terminate
+      onTimeout: fail
+      synchronized: true
+      type: WEBHOOK
+      url: https://serveros-panel-jc.style.dev/api/v1/machines/1/services/terminal-exec/commands
+    description: null
+    icon: null
+    identifier: dispatch
+    links: []
+    testOutputs: null
+    title: Dispatch
+    uid: wfn_dqZjUPY4Dijf5tH7
+    variables: {}
+    verbose: false
+  orgId: org_gorbjlcdS2vByAui
+  title: Terminal Run Command (Port -> ServerOS -> terminal)
+  uid: wf_4hOiFWiNwJsAa4sw
+  updatedAt: '2026-12-29T20:32:17.413Z'
+  updatedBy: user_WoDXLqoJZfRpqTyj
+  workflowVersionIdentifier: wfv_ZqzT2YvLXyCAOUba
+- allowAnyoneToViewRuns: true
+  category: cloudflare
+  connections:
+  - description: null
+    sourceIdentifier: trigger
+    targetIdentifier: dispatch
+  createdAt: '2026-12-29T20:46:43.163Z'
+  createdBy: user_WoDXLqoJZfRpqTyj
+  description: tier=read phase=1 attachedTo=executionEnvironment/terminal-exec guards=['read open', 'sockets>0 = agent connected']
+    idempotency=check_before_create redaction=Authorization header; token fields -> ***; truncate output 64KiB source=swarmB-terminal-cloudflare-2026-12-29
+  identifier: terminal_status
+  nodes:
+  - config:
+      contexts:
+      - 'on': ENTITY
+        userInput: entity
+      permissions: {}
+      published: true
+      type: SELF_SERVE_TRIGGER
+      userInputs:
+        order:
+        - entity
+        properties:
+          entity:
+            blueprint: executionEnvironment
+            description: Must be executionEnvironment/terminal-exec
+            format: entity
+            title: executionEnvironment entity
+            type: string
+        required:
+        - entity
+      variant: DEFAULT
+    description: null
+    icon: null
+    identifier: trigger
+    links: []
+    testOutputs: null
+    title: Terminal Relay Status (Cloudflare)
+    uid: wfn_9i2mfU9fFSI1VIYP
+    variables: {}
+    verbose: false
+  - config:
+      agent: false
+      headers:
+        Authorization: Bearer {{ .secrets["PORT_TERMINAL_RELAY_TOKEN"] }}
+        Content-Type: application/json
+      method: GET
+      onFailure: terminate
+      onTimeout: fail
+      synchronized: true
+      type: WEBHOOK
+      url: https://port-serveros-terminal-relay.johnnyc.workers.dev/health?node=serveros-node-1
+    description: null
+    icon: null
+    identifier: dispatch
+    links: []
+    testOutputs: null
+    title: Dispatch
+    uid: wfn_GQ5ug424toz76AEj
+    variables: {}
+    verbose: false
+  orgId: org_gorbjlcdS2vByAui
+  title: Terminal Relay Status (Cloudflare)
+  uid: wf_qj48X5JTdgOSpGeY
+  updatedAt: '2026-12-29T20:46:43.163Z'
+  updatedBy: user_WoDXLqoJZfRpqTyj
+  workflowVersionIdentifier: wfv_cG0krZBEprWP6LJF

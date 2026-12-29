@@ -1,0 +1,110 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:43:18.673Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+icon: Linear
+identifier: linearIssue
+mirrorProperties:
+  pull_request_link:
+    path: pull_request.link
+    title: Pull Request Link
+  pull_request_status:
+    path: pull_request.status
+    title: Pull Request Status
+relations:
+  labels:
+    description: 'Labelled with: traverse from this Linear Issue to its linearLabel to resolve ownership, placement, dependency
+      or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: linearLabel
+    title: Labelled with
+  parentIssue:
+    description: 'Part of: traverse from this Linear Issue to its linearIssue to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: linearIssue
+    title: Part of
+  pull_request:
+    description: The pull request opened to resolve this ticket
+    many: false
+    required: false
+    target: githubPullRequest
+    title: Pull Request
+  repository:
+    description: The GitHub repository the coding agent works in
+    many: false
+    required: false
+    target: githubRepository
+    title: Code lives in
+  team:
+    description: The Linear team that contains this issue
+    many: false
+    required: false
+    target: linearTeam
+    title: Belongs to team
+  workflowState:
+    description: The workflow state of this issue
+    many: false
+    required: false
+    target: linearWorkflowState
+    title: Automated by workflow
+schema:
+  properties:
+    assignee:
+      description: The user assigned to the issue
+      format: user
+      title: Assignee
+      type: string
+    created:
+      description: The created datetime of the issue
+      format: date-time
+      title: Created At
+      type: string
+    creator:
+      description: The user that created to the issue
+      format: user
+      title: Creator
+      type: string
+    priority:
+      description: The priority of the issue
+      title: Priority
+      type: string
+    resolution_status:
+      description: 'Where the ticket is in the Idea to Production flow. Values: Queued, Sent to coding agent, PR open, Resolved,
+        Needs attention. current state; agents must check it before acting and never assume a stale value is live; Set by
+        provider sync or governed workflow, not free text.'
+      enum:
+      - Queued
+      - Sent to coding agent
+      - PR open
+      - Resolved
+      - Needs attention
+      enumColors:
+        Needs attention: red
+        PR open: purple
+        Queued: lightGray
+        Resolved: green
+        Sent to coding agent: blue
+      icon: AI
+      title: Auto-Resolution Status
+      type: string
+    status:
+      description: The status of the issue
+      title: Status
+      type: string
+    updated:
+      description: The updated datetime of the issue
+      format: date-time
+      title: Updated At
+      type: string
+    url:
+      description: URL to the issue in Linear
+      format: url
+      title: Issue URL
+      type: string
+  required: []
+title: Linear Issue
+updatedAt: '2026-12-29T19:23:44.505Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

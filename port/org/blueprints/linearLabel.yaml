@@ -1,0 +1,33 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:43:15.184Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+description: A Linear label
+icon: Linear
+identifier: linearLabel
+mirrorProperties: {}
+relations:
+  childLabels:
+    description: 'Labelled with: traverse from this Linear Label to its linearLabel to resolve ownership, placement, dependency
+      or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: linearLabel
+    title: Labelled with
+  parentLabel:
+    description: 'Part of: traverse from this Linear Label to its linearLabel to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: linearLabel
+    title: Part of
+schema:
+  properties:
+    isGroup:
+      description: Whether this label is considered to be a group
+      title: Is group
+      type: boolean
+  required: []
+title: Linear Label
+updatedAt: '2026-12-29T19:23:47.797Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

@@ -1,0 +1,92 @@
+aggregationProperties:
+  entities_passed:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    icon: Rocket
+    query:
+      combinator: and
+      rules:
+      - operator: '='
+        property: result
+        value: Passed
+    target: _rule_result
+    title: Entities passed
+    type: number
+  entities_tested:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    icon: Properties
+    target: _rule_result
+    title: Entities tested
+    type: number
+calculationProperties:
+  of_entities_passed:
+    calculation: (.properties.entities_passed/.properties.entities_tested)*100
+    colorized: false
+    icon: LineChart
+    title: '% of entities passed'
+    type: number
+createdAt: '2026-12-22T14:38:18.618Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: This blueprint represents a specific scorecard rule
+icon: Star
+identifier: _rule
+mirrorProperties: {}
+relations:
+  scorecard:
+    many: false
+    required: true
+    target: _scorecard
+    title: Scorecard
+schema:
+  properties:
+    level:
+      description: The level that this rule is required to pass
+      enum:
+      - Basic
+      - Bronze
+      - Silver
+      - Gold
+      enumColors:
+        Basic: paleBlue
+        Bronze: bronze
+        Gold: gold
+        Silver: silver
+      icon: Columns
+      title: Level
+      type: string
+    query:
+      default:
+        combinator: and
+        conditions:
+        - operator: isNotEmpty
+          property: $team
+      description: Query definition of the rule. Entities matched will be marked as "passed"
+      icon: Search
+      properties:
+        combinator:
+          enum:
+          - and
+          - or
+          type: string
+        conditions:
+          minItems: 1
+          type: array
+      required:
+      - combinator
+      - conditions
+      title: Query
+      type: object
+    rule_description:
+      description: Short description of the rule's logic
+      icon: DefaultBlueprint
+      title: Rule description
+      type: string
+  required:
+  - level
+  - query
+title: Scorecard Rule
+updatedAt: '2026-12-22T14:40:50.678Z'
+updatedBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD

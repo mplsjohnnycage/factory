@@ -1,0 +1,228 @@
+aggregationProperties: {}
+calculationProperties:
+  days_old:
+    calculation: (now / 86400) - (.properties.createdAt | capture("(?<date>\\d{4}-\\d{2}-\\d{2})") | .date | strptime("%Y-%m-%d")
+      | mktime / 86400) | floor
+    description: Derived days old for this GitHub Pull Request; computed by Port from related entities, not manually set.
+      Use as signal, verify source entities before acting.
+    icon: DefaultProperty
+    title: Days Old
+    type: number
+  is_stale:
+    calculation: if (.properties.status == "open" and (((now / 86400) - (.properties.createdAt | capture("(?<date>\\d{4}-\\d{2}-\\d{2})")
+      | .date | strptime("%Y-%m-%d") | mktime / 86400) | floor) > 7)) then true else false end
+    colorized: true
+    colors:
+      'true': orange
+    description: True when this PR is open and older than 7 days
+    icon: Clock
+    title: Is Stale (7d+)
+    type: boolean
+  pr_age_label:
+    calculation: ((if .properties.mergedAt == null then (now / 86400) else (.properties.mergedAt | capture("(?<date>\\d{4}-\\d{2}-\\d{2})")
+      | .date | strptime("%Y-%m-%d") | mktime / 86400) end) as $toDate | $toDate - (.properties.createdAt | capture("(?<date>\\d{4}-\\d{2}-\\d{2})")
+      | .date | strptime("%Y-%m-%d") | mktime / 86400) | floor) as $daysOld | if $daysOld <= 3 then "0-3 days" elif $daysOld
+      <= 7 then "3-7 days" elif $daysOld <= 30 then "7-30 days" else ">30 days" end
+    colorized: true
+    colors:
+      0-3 days: green
+      3-7 days: yellow
+      7-30 days: orange
+      '>30 days': red
+    description: Classifies a PR into 0-3 days | 3-7 days | 7-30 days | >30 days
+    icon: Clock
+    title: PR Age
+    type: string
+createdAt: '2026-12-22T14:39:59.598Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+icon: Github
+identifier: githubPullRequest
+mirrorProperties:
+  reviewer_teams:
+    path: reviewers.$team
+    title: Reviewer Teams
+ownership:
+  path: service
+  title: Owning Teams
+  type: Inherited
+relations:
+  assignees:
+    description: 'Assigned to: traverse from this GitHub Pull Request to its _user to resolve ownership, placement, dependency
+      or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: _user
+    title: Assigned to
+  creator:
+    description: 'Creator: traverse from this GitHub Pull Request to its _user to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: _user
+    title: Creator
+  git_hub_assignees:
+    description: 'Assigned to: traverse from this GitHub Pull Request to its githubUser to resolve ownership, placement, dependency
+      or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: githubUser
+    title: Assigned to
+  git_hub_creator:
+    description: 'Creator: traverse from this GitHub Pull Request to its githubUser to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: githubUser
+    title: Creator
+  git_hub_reviewers:
+    description: 'Reviewers: traverse from this GitHub Pull Request to its githubUser to resolve ownership, placement, dependency
+      or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: githubUser
+    title: Reviewers
+  repository:
+    description: 'Code lives in: traverse from this GitHub Pull Request to its githubRepository to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: githubRepository
+    title: Code lives in
+  reviewers:
+    description: 'Reviewers: traverse from this GitHub Pull Request to its _user to resolve ownership, placement, dependency
+      or blast radius before acting. Many allowed. Optional; absence means unknown, not none.'
+    many: true
+    required: false
+    target: _user
+    title: Reviewers
+  service:
+    description: 'Depends on service: traverse from this GitHub Pull Request to its service to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: service
+    title: Depends on service
+schema:
+  properties:
+    approvedAt:
+      description: Timestamp of the most recent standing APPROVED review (excludes dismissed approvals)
+      format: date-time
+      title: Approved At
+      type: string
+    branch:
+      description: Branch of this GitHub Pull Request. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Branch
+      type: string
+    closedAt:
+      description: Closed At of this GitHub Pull Request. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Closed At
+      type: string
+    codingTimeHours:
+      description: Hours from first commit to the PR being ready for review
+      title: Coding Time (Hours)
+      type: number
+    createdAt:
+      description: Created At of this GitHub Pull Request. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      format: date-time
+      title: Created At
+      type: string
+    cycle_time_hours:
+      description: Time from PR creation to merge in hours.
+      title: PR Cycle Time (Hours)
+      type: number
+    firstCommitAt:
+      description: First Commit At of this GitHub Pull Request. Synced from the provider/integration or set by a governed
+        Port workflow; treat as observed state, recheck before acting.
+      format: date-time
+      title: First Commit At
+      type: string
+    firstReviewAt:
+      description: Timestamp of the earliest review activity (any state) on the PR
+      format: date-time
+      title: First Review At
+      type: string
+    has_assignees:
+      description: Has assignees of this GitHub Pull Request. Binary flag agents may use directly as a condition.
+      title: Has assignees
+      type: boolean
+    has_reviewers:
+      description: Has reviewers of this GitHub Pull Request. Binary flag agents may use directly as a condition.
+      title: Has reviewers
+      type: boolean
+    isDraft:
+      description: Whether the PR is currently in draft state
+      title: Is Draft
+      type: boolean
+    lead_time_hours:
+      description: DORA Lead Time for Changes — time from first commit to merge in hours. Falls back to PR creation if commit
+        data unavailable.
+      title: Lead Time for Changes (Hours)
+      type: number
+    link:
+      description: Link of this GitHub Pull Request. Navigable link to the external resource/dashboard; open it to verify
+        live state.
+      format: url
+      title: Link
+      type: string
+    mergedAt:
+      description: Merged At of this GitHub Pull Request. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Merged At
+      type: string
+    prNumber:
+      description: PR Number of this GitHub Pull Request. Numeric measure agents may compare/threshold; check units in the
+        title and freshness before deciding.
+      title: PR Number
+      type: number
+    readyForReviewAt:
+      description: When the PR left draft state. Falls back to createdAt for PRs never drafted. Approximate for PRs converted
+        from draft after creation — see notes.
+      format: date-time
+      title: Ready For Review At
+      type: string
+    reviewDecision:
+      description: 'The review decision state of the pull request. Values: APPROVED, CHANGES_REQUESTED, REVIEW_REQUIRED. Set
+        by provider sync or governed workflow, not free text.'
+      enum:
+      - APPROVED
+      - CHANGES_REQUESTED
+      - REVIEW_REQUIRED
+      enumColors:
+        APPROVED: green
+        CHANGES_REQUESTED: orange
+        REVIEW_REQUIRED: yellow
+      title: Review Decision
+      type: string
+    status:
+      description: 'Status of this GitHub Pull Request. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: open, closed, merged. current state; agents must check it
+        before acting and never assume a stale value is live; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - open
+      - closed
+      - merged
+      enumColors:
+        closed: red
+        merged: green
+        open: blue
+      title: Status
+      type: string
+    timeFromApprovalToMerge:
+      description: Hours from the most recent standing approval to merge
+      icon: DefaultProperty
+      title: Time from Approval to Merge
+      type: number
+    timeToFirstReview:
+      description: Hours from PR creation to first review activity
+      icon: DefaultProperty
+      title: Time to First Review (Hours)
+      type: number
+  required: []
+title: GitHub Pull Request
+updatedAt: '2026-12-29T19:23:03.810Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

@@ -1,0 +1,78 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:27.669Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+description: External MCP (Model Context Protocol) servers that can be connected to Port
+icon: Mcp
+identifier: _mcp_server
+mirrorProperties: {}
+ownership:
+  title: Owning Teams
+  type: Direct
+relations: {}
+schema:
+  properties:
+    allowed_tools:
+      default: []
+      description: Array of regex patterns for tool names that are allowed from this MCP server
+      icon: DefaultProperty
+      items:
+        type: string
+      title: Allowed Tools
+      type: array
+    description:
+      description: Description of the MCP server
+      icon: DefaultProperty
+      title: Description
+      type: string
+    exposed:
+      default: false
+      description: If `true`, this MCP server will be available as a connector in the Port UI, Port AI, and Port MCP.
+      icon: DefaultProperty
+      title: Expose As Port Connector
+      type: boolean
+    headers:
+      additionalProperties:
+        type: string
+      description: Custom headers to inject when connecting to the MCP server. Use {{ .secrets["SECRET_NAME"] }} to reference
+        org secrets
+      icon: DefaultProperty
+      title: Headers
+      type: object
+    oauth_config:
+      description: OAuth configuration for servers without DCR support
+      icon: Lock
+      properties:
+        client_id:
+          description: OAuth client ID. Use {{ .secrets["SECRET_NAME"] }} to reference org secrets
+          title: Client ID
+          type: string
+        client_secret:
+          description: OAuth client secret. Use {{ .secrets["SECRET_NAME"] }} to reference org secrets
+          title: Client Secret
+          type: string
+        grant_type:
+          default: authorization_code
+          description: OAuth grant type used when connecting to the MCP server
+          enum:
+          - authorization_code
+          - client_credentials
+          title: Grant Type
+          type: string
+        scope:
+          description: OAuth scope to request during authorization
+          title: Scope
+          type: string
+      title: OAuth Config
+      type: object
+    url:
+      description: The URL of the MCP server
+      format: url
+      icon: Link
+      title: URL
+      type: string
+  required:
+  - url
+title: MCP Server
+updatedAt: '2026-12-22T14:38:27.669Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

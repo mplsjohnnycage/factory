@@ -1,0 +1,70 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:43:17.959Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+description: A Linear cycle (sprint)
+icon: Linear
+identifier: linearCycle
+mirrorProperties: {}
+relations:
+  team:
+    description: The Linear team this cycle belongs to
+    many: false
+    required: false
+    target: linearTeam
+    title: Belongs to team
+schema:
+  properties:
+    completedAt:
+      description: When the cycle was completed
+      format: date-time
+      title: Completed At
+      type: string
+    created:
+      description: When the cycle was created
+      format: date-time
+      title: Created At
+      type: string
+    description:
+      description: The description of the cycle
+      title: Description
+      type: string
+    endsAt:
+      description: When the cycle ends
+      format: date-time
+      title: Ends At
+      type: string
+    isActive:
+      description: Whether the cycle is currently active
+      title: Is Active
+      type: boolean
+    isFuture:
+      description: Whether the cycle has not yet started
+      title: Is Future
+      type: boolean
+    isPast:
+      description: Whether the cycle's end date has passed
+      title: Is Past
+      type: boolean
+    number:
+      description: The auto-incrementing cycle number within the team
+      title: Number
+      type: number
+    progress:
+      description: The overall progress of the cycle (0-1)
+      title: Progress
+      type: number
+    startsAt:
+      description: When the cycle starts
+      format: date-time
+      title: Starts At
+      type: string
+    updated:
+      description: When the cycle was last updated
+      format: date-time
+      title: Updated At
+      type: string
+  required: []
+title: Linear Cycle
+updatedAt: '2026-12-29T19:23:33.796Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

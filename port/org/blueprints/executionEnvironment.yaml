@@ -1,0 +1,61 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:32:07.389Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: executionEnvironment
+mirrorProperties: {}
+relations:
+  node:
+    many: false
+    required: false
+    target: executionNode
+    title: Execution node
+  provider:
+    many: false
+    required: false
+    target: executionProvider
+    title: Execution provider (ServerOS primary)
+schema:
+  properties:
+    apiBase:
+      title: API base
+      type: string
+    container:
+      title: Container
+      type: string
+    kind:
+      description: terminal = tmux session + libtmux-mcp + Docker container, API execution via ServerOS run_command.
+      enum:
+      - terminal
+      - sandbox
+      - agent
+      - other
+      title: Kind
+      type: string
+    machineName:
+      title: ServerOS machine
+      type: string
+    scopeNote:
+      title: Scope note
+      type: string
+    secretName:
+      title: Port secret name (name only)
+      type: string
+    status:
+      enum:
+      - active
+      - blocked
+      - held
+      - unknown
+      title: Status
+      type: string
+    terminal:
+      description: Terminal stack installed, e.g. tmux 3.4 + libtmux-mcp (uvx) + alpine container.
+      title: Terminal
+      type: string
+  required:
+  - kind
+  - status
+title: Execution Environment
+updatedAt: '2026-12-29T20:32:11.519Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

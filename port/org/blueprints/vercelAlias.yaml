@@ -1,0 +1,66 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:53:28.996Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: DefaultProperty
+identifier: vercelAlias
+mirrorProperties: {}
+relations:
+  deployment:
+    description: Traverse alias -> deployment currently serving it; promote/rollback moves this.
+    many: false
+    required: false
+    target: vercelDeployment
+    title: Points at deployment
+  project:
+    description: Traverse alias -> Vercel project.
+    many: false
+    required: false
+    target: vercelProject
+    title: Belongs to project
+schema:
+  properties:
+    alias:
+      description: Hostname alias (production, branch, or deployment alias).
+      title: Alias
+      type: string
+    createdAtMs:
+      description: Alias creation time, epoch milliseconds.
+      title: Created (ms)
+      type: number
+    deploymentId:
+      description: Provider deployment id this alias currently points at (dpl_...).
+      title: Deployment ID
+      type: string
+    lastSyncedAt:
+      description: When this entity was last observed from the provider (UTC). Stale timestamp = do not trust status fields
+        without recheck.
+      format: date-time
+      title: Last synced at
+      type: string
+    redirect:
+      description: Redirect target if this alias redirects.
+      title: Redirects to
+      type: string
+    syncStatus:
+      description: 'Catalog sync state. Values: live=seen in last successful sync; stale=not refreshed within window, recheck
+        before acting; missing=absent from a full successful sync (tombstone, never sync-deleted). Set by sync/workflow, not
+        free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      enumColors:
+        live: green
+        missing: red
+        stale: yellow
+      title: Sync status
+      type: string
+    updatedAtMs:
+      description: Alias last-update time, epoch milliseconds.
+      title: Updated (ms)
+      type: number
+  required: []
+title: Vercel Alias
+updatedAt: '2026-12-29T20:53:28.996Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

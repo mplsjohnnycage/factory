@@ -1,0 +1,326 @@
+after: freestyle_console
+description: 'Mirror ServerOS panel: machines, jobs, services. Primary execution.'
+icon: Apps
+identifier: serveros_console
+layout:
+- columns:
+  - id: 8aa75fdb-2c09-4910-94e3-48be8b30c4f2
+    size: 12
+  height: 400
+- columns:
+  - id: f6451f80-504a-4bf3-93cb-54976e32ab01
+    size: 3
+  - id: dda1010f-014d-42f1-9bc6-041b06a92db6
+    size: 3
+  - id: b96edffd-49b8-4dc7-a5ce-b5be58960ea7
+    size: 3
+  - id: 254af7fc-6b98-471c-819f-3a72ac03985f
+    size: 3
+  height: 400
+- columns:
+  - id: a9864da1-f458-4216-ace7-8b2708362647
+    size: 6
+  - id: 81f9c928-d487-4f0a-a2f1-73b13e758b34
+    size: 6
+  height: 500
+- columns:
+  - id: 89e8d6f9-008f-4719-9fd4-35726cacdf30
+    size: 12
+  height: 600
+- columns:
+  - id: 7e5acc32-6138-4839-aaeb-d2becebeeeec
+    size: 6
+  - id: 8205c796-2e6f-4172-a37f-c0f239206dc6
+    size: 6
+  height: 500
+- columns:
+  - id: a0f98ff3-d6f8-4232-baf3-2caf889149bf
+    size: 6
+  - id: cf1b3346-3891-4cfc-b3e2-4f1527072057
+    size: 6
+  height: 500
+- columns:
+  - id: 7bb8152a-5b90-4685-9f68-37cde06a8188
+    size: 6
+  - id: 9a73536e-9a98-4efa-9f7f-c6cd24761942
+    size: 6
+  height: 500
+protected: false
+sidebar: catalog
+tabs: []
+title: ServerOS Console
+type: dashboard
+visibility: org
+widgets:
+- id: 8aa75fdb-2c09-4910-94e3-48be8b30c4f2
+  markdown: '## ServerOS — primary execution
+
+    **Machines (nodes) · Services · Fleet · Jobs**
+
+
+    Mirror of the ServerOS panel (Make It Happen workspace). Sacrificial nodes only; run-job is approval-gated. Panel + node-1
+    are hosted on Freestyle VMs and paused by default to ration allowance — resume via Freestyle Console, shut down after.
+
+
+    Relations: `executionNode → hostedOnVm (Freestyle) · managedByPanel · fleet` · `nodeService → node · servesProject` ·
+    `executionFleet → contains nodes · budget · panelHost`'
+  source: custom
+  title: ServerOS
+  type: markdown
+- blueprint: executionNode
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: executionNode
+  func: count
+  id: f6451f80-504a-4bf3-93cb-54976e32ab01
+  segmentTableViewConfig:
+    executionNode:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Execution nodes
+  type: entities-number-chart
+  unit: none
+- blueprint: nodeService
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: nodeService
+  func: count
+  id: dda1010f-014d-42f1-9bc6-041b06a92db6
+  segmentTableViewConfig:
+    nodeService:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Node services
+  type: entities-number-chart
+  unit: none
+- blueprint: executionFleet
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: executionFleet
+  func: count
+  id: b96edffd-49b8-4dc7-a5ce-b5be58960ea7
+  segmentTableViewConfig:
+    executionFleet:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Fleets
+  type: entities-number-chart
+  unit: none
+- blueprint: deliveryProject
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: deliveryProject
+  func: count
+  id: 254af7fc-6b98-471c-819f-3a72ac03985f
+  segmentTableViewConfig:
+    deliveryProject:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Delivery projects
+  type: entities-number-chart
+  unit: none
+- blueprint: executionNode
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: executionNode
+  id: a9864da1-f458-4216-ace7-8b2708362647
+  property: property#health
+  segmentTableViewConfig:
+    executionNode:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Nodes by health
+  type: entities-pie-chart
+- blueprint: nodeService
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: nodeService
+  id: 81f9c928-d487-4f0a-a2f1-73b13e758b34
+  property: property#state
+  segmentTableViewConfig:
+    nodeService:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Services by state
+  type: entities-pie-chart
+- blueprint: executionNode
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: executionNode
+  description: Hostname, substrate, trust tier, health, last seen
+  displayMode: widget
+  id: 89e8d6f9-008f-4719-9fd4-35726cacdf30
+  title: Machines / execution nodes
+  type: table-entities-explorer
+- blueprint: nodeService
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: nodeService
+  description: Unit, state, load state, enabled
+  displayMode: widget
+  id: 7e5acc32-6138-4839-aaeb-d2becebeeeec
+  title: Node services
+  type: table-entities-explorer
+- blueprint: executionFleet
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: executionFleet
+  description: Panel slug, ration policy, online / node count
+  displayMode: widget
+  id: 8205c796-2e6f-4172-a37f-c0f239206dc6
+  title: Fleet
+  type: table-entities-explorer
+- description: Reads open
+  id: a0f98ff3-d6f8-4232-baf3-2caf889149bf
+  items:
+  - workflowIdentifier: serveros_list_machines
+  - workflowIdentifier: serveros_rescan
+  title: Read — list / rescan
+  type: workflow-card-widget
+- description: Sacrificial nodes only
+  id: cf1b3346-3891-4cfc-b3e2-4f1527072057
+  items:
+  - workflowIdentifier: serveros_run_job
+  title: Write — approval-gated
+  type: workflow-card-widget
+- id: 7bb8152a-5b90-4685-9f68-37cde06a8188
+  links:
+  - description: Port console
+    title: Vercel
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/vercel_console
+  - description: Port console
+    title: Neon
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/neon_console
+  - description: Port console
+    title: Freestyle
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/freestyle_console
+  - description: Port console
+    title: GitHub
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/github_console
+  - description: Port console
+    title: Linear
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/linear_console
+  - description: Port console
+    title: Factory
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/factory_console
+  title: Consoles
+  type: links-widget
+- blueprint: deliveryProject
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: deliveryProject
+  description: executionNodes → executionNode · executionFleet · budget
+  displayMode: widget
+  id: 9a73536e-9a98-4efa-9f7f-c6cd24761942
+  title: Delivery projects (relations)
+  type: table-entities-explorer

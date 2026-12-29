@@ -1,0 +1,277 @@
+aggregationProperties:
+  github_failed_workflow_runs_30d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Workflow runs that ended in failure in the last 30 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: createdAt
+        value:
+          preset: lastMonth
+      - operator: '='
+        property: conclusion
+        value: failure
+    target: githubWorkflowRun
+    title: Monthly Failed Workflow Runs
+    type: number
+  github_failed_workflow_runs_7d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Workflow runs that ended in failure in the last 7 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: createdAt
+        value:
+          preset: lastWeek
+      - operator: '='
+        property: conclusion
+        value: failure
+    target: githubWorkflowRun
+    title: Weekly Failed Workflow Runs
+    type: number
+  github_merged_prs_last_month:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Pull requests merged in the last 30 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: mergedAt
+        value:
+          preset: lastMonth
+    target: githubPullRequest
+    title: Monthly PR Throughput
+    type: number
+  github_merged_prs_last_week:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Pull requests merged in the last 7 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: mergedAt
+        value:
+          preset: lastWeek
+    target: githubPullRequest
+    title: Weekly PR Throughput
+    type: number
+  github_open_prs:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Open pull requests
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: '='
+        property: status
+        value: open
+    target: githubPullRequest
+    title: Open PRs
+    type: number
+  github_pr_cycle_time:
+    calculationSpec:
+      averageOf: total
+      calculationBy: property
+      func: average
+      measureTimeBy: $createdAt
+      property: cycle_time_hours
+    description: Average time from PR creation to merge (last month)
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: mergedAt
+        value:
+          preset: lastMonth
+    target: githubPullRequest
+    title: Monthly PR Cycle Time
+    type: number
+  github_pr_cycle_time_weekly:
+    calculationSpec:
+      averageOf: total
+      calculationBy: property
+      func: average
+      measureTimeBy: $createdAt
+      property: cycle_time_hours
+    description: Average time from PR creation to merge (last week)
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: mergedAt
+        value:
+          preset: lastWeek
+    target: githubPullRequest
+    title: Weekly PR Cycle Time
+    type: number
+  github_stale_prs_7d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Open PRs older than 7 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: '='
+        property: status
+        value: open
+      - operator: notBetween
+        property: createdAt
+        value:
+          preset: lastWeek
+    target: githubPullRequest
+    title: Stale PRs (7d+)
+    type: number
+  github_workflow_runs_30d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Total workflow runs in the last 30 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: createdAt
+        value:
+          preset: lastMonth
+    target: githubWorkflowRun
+    title: Monthly Workflow Runs
+    type: number
+  github_workflow_runs_7d:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Total workflow runs in the last 7 days
+    icon: DefaultProperty
+    query:
+      combinator: and
+      rules:
+      - operator: between
+        property: createdAt
+        value:
+          preset: lastWeek
+    target: githubWorkflowRun
+    title: Weekly Workflow Runs
+    type: number
+  services_count:
+    calculationSpec:
+      calculationBy: entities
+      func: count
+    description: Total number of services in the organization
+    icon: DefaultProperty
+    target: service
+    title: Number of Services
+    type: number
+calculationProperties:
+  failure_rate_trend:
+    calculation: ((if (.properties.github_workflow_runs_30d != null and .properties.github_workflow_runs_30d != 0) then ((.properties.github_failed_workflow_runs_30d
+      // 0) / .properties.github_workflow_runs_30d) * 100 | floor else 0 end) - (if (.properties.github_workflow_runs_7d !=
+      null and .properties.github_workflow_runs_7d != 0) then ((.properties.github_failed_workflow_runs_7d // 0) / .properties.github_workflow_runs_7d)
+      * 100 | floor else 0 end)) as $diff | if $diff > 0 then "Improving" elif $diff < 0 then "Degrading" else "Stable" end
+    colorized: true
+    colors:
+      Degrading: red
+      Improving: green
+      Stable: blue
+    description: Weekly failure rate vs monthly average — Improving, Stable, or Degrading
+    icon: DefaultProperty
+    title: Workflow Failure Rate Trend
+    type: string
+  github_cycle_time_trend:
+    calculation: ((.properties.github_pr_cycle_time // 0) - (.properties.github_pr_cycle_time_weekly // 0)) as $diff | if
+      $diff > 0 then "Improving" elif $diff < 0 then "Degrading" else "Stable" end
+    colorized: true
+    colors:
+      Degrading: red
+      Improving: green
+      Stable: blue
+    description: Weekly vs monthly PR cycle time — Improving, Stable, or Degrading
+    icon: DefaultProperty
+    title: PR Cycle Time Trend
+    type: string
+  github_merged_prs_per_service_last_month:
+    calculation: if (.properties.services_count != null and .properties.services_count != 0) then (.properties.github_merged_prs_last_month
+      / .properties.services_count) else 0 end
+    description: PRs merged in the last 30 days divided by number of services in the organization
+    icon: DefaultProperty
+    title: Monthly PR Throughput per Service
+    type: number
+  github_stale_pr_share_percent:
+    calculation: if (.properties.github_open_prs != null and .properties.github_open_prs != 0) then (.properties.github_stale_prs_7d
+      / .properties.github_open_prs) * 100 else 0 end
+    description: Percentage of open PRs that are older than 7 days
+    icon: DefaultProperty
+    title: Stale PR Share (%)
+    type: number
+  github_throughput_trend:
+    calculation: ((.properties.github_merged_prs_last_week // 0) * 30 - (.properties.github_merged_prs_last_month // 0) *
+      7) as $diff | if $diff > 0 then "Improving" elif $diff < 0 then "Degrading" else "Stable" end
+    colorized: true
+    colors:
+      Degrading: red
+      Improving: green
+      Stable: blue
+    description: Weekly vs monthly PR throughput rate — Improving, Stable, or Degrading
+    icon: DefaultProperty
+    title: PR Throughput Trend
+    type: string
+  monthly_workflow_failure_rate:
+    calculation: if (.properties.github_workflow_runs_30d != null and .properties.github_workflow_runs_30d != 0) then ((.properties.github_failed_workflow_runs_30d
+      // 0) / .properties.github_workflow_runs_30d) * 100 | floor else 0 end
+    description: Percentage of workflow runs that failed in the last 30 days
+    icon: DefaultProperty
+    title: Monthly Workflow Failure Rate (%)
+    type: number
+  weekly_workflow_failure_rate:
+    calculation: if (.properties.github_workflow_runs_7d != null and .properties.github_workflow_runs_7d != 0) then ((.properties.github_failed_workflow_runs_7d
+      // 0) / .properties.github_workflow_runs_7d) * 100 | floor else 0 end
+    description: Percentage of workflow runs that failed in the last 7 days
+    icon: DefaultProperty
+    title: Weekly Workflow Failure Rate (%)
+    type: number
+createdAt: '2026-12-22T14:38:36.465Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+description: A logical organization grouping teams and services
+icon: Organization
+identifier: organization
+mirrorProperties: {}
+relations: {}
+schema:
+  properties: {}
+  required: []
+scorecards:
+- identifier: org_delivery_performance
+  levels:
+  - Basic
+  - Bronze
+  - Silver
+  - Gold
+- identifier: org_reliability_health
+  levels:
+  - Basic
+  - Bronze
+  - Silver
+  - Gold
+title: Organization
+updatedAt: '2026-12-29T19:24:20.386Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

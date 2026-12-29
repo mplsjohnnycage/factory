@@ -1,0 +1,65 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:35:29.297Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: environmentVariable
+mirrorProperties: {}
+relations:
+  environments:
+    description: 'Runs in environment: traverse from this Environment Variable (names only) to its deploymentEnvironment to
+      resolve ownership, placement, dependency or blast radius before acting. Many allowed. Optional; absence means unknown,
+      not none.'
+    many: true
+    required: false
+    target: deploymentEnvironment
+    title: Runs in environment
+  hostingProject:
+    description: 'Belongs to project: traverse from this Environment Variable (names only) to its hostingProject to resolve
+      ownership, placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not
+      none.'
+    many: false
+    required: false
+    target: hostingProject
+    title: Belongs to project
+schema:
+  properties:
+    key:
+      description: 'NAME ONLY - values never on entities, in mappings, or in workflow outputs [owner: provider]'
+      title: key
+      type: string
+    provider:
+      description: 'provider of this Environment Variable (names only). Synced from the provider/integration or set by a governed
+        Port workflow; treat as observed state, recheck before acting. Values: vercel, cloudflare, fly, other. which external
+        provider owns this; determines API, billing and budget; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - vercel
+      - cloudflare
+      - fly
+      - other
+      title: provider
+      type: string
+    sourceId:
+      description: sourceId of this Environment Variable (names only). External provider identifier, copied exactly from the
+        provider; not a Port entity relation.
+      title: sourceId
+      type: string
+    syncStatus:
+      description: 'syncStatus of this Environment Variable (names only). Synced from the provider/integration or set by a
+        governed Port workflow; treat as observed state, recheck before acting. Values: live, stale, missing. sync state;
+        stale/failed means catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      title: syncStatus
+      type: string
+    varType:
+      description: 'encrypted|plain|sensitive|system as provider reports [owner: provider]'
+      title: varType
+      type: string
+  required:
+  - key
+  - provider
+title: Environment Variable (names only)
+updatedAt: '2026-12-29T19:22:09.408Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

@@ -1,0 +1,91 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:40:05.080Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+icon: Github
+identifier: githubWorkflow
+mirrorProperties: {}
+relations:
+  repository:
+    description: 'Code lives in: traverse from this GitHub Workflow to its githubRepository to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: githubRepository
+    title: Code lives in
+schema:
+  properties:
+    createdAt:
+      description: Created At of this GitHub Workflow. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Created At
+      type: string
+    last_triggered_at:
+      description: Last Triggered At of this GitHub Workflow. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      format: date-time
+      title: Last Triggered At
+      type: string
+    link:
+      description: Link of this GitHub Workflow. Navigable link to the external resource/dashboard; open it to verify live
+        state.
+      format: url
+      title: Link
+      type: string
+    path:
+      description: Path of this GitHub Workflow. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Path
+      type: string
+    result:
+      description: 'Latest run conclusion (merged from workflow-run data). Values: success, failure, cancelled, skipped, timed_out,
+        action_required, neutral, stale, startup_failure. Set by provider sync or governed workflow, not free text.'
+      enum:
+      - success
+      - failure
+      - cancelled
+      - skipped
+      - timed_out
+      - action_required
+      - neutral
+      - stale
+      - startup_failure
+      enumColors:
+        action_required: yellow
+        cancelled: lightGray
+        failure: red
+        neutral: lightGray
+        skipped: lightGray
+        stale: darkGray
+        startup_failure: red
+        success: green
+        timed_out: orange
+      title: Result
+      type: string
+    status:
+      description: 'Status of this GitHub Workflow. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: active, deleted, disabled_fork, disabled_inactivity, disabled_manually.
+        current state; agents must check it before acting and never assume a stale value is live; Set by provider sync or
+        governed workflow, not free text.'
+      enum:
+      - active
+      - deleted
+      - disabled_fork
+      - disabled_inactivity
+      - disabled_manually
+      enumColors:
+        active: green
+        deleted: red
+      title: Status
+      type: string
+    updatedAt:
+      description: Updated At of this GitHub Workflow. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Updated At
+      type: string
+  required: []
+title: GitHub Workflow
+updatedAt: '2026-12-29T19:23:19.337Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

@@ -1,0 +1,31 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:38:29.639Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: projectResourceBinding
+mirrorProperties: {}
+relations:
+  deploymentEnvironment:
+    description: 'Runs in environment: traverse from this Project Resource Binding to its deploymentEnvironment to resolve
+      ownership, placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not
+      none.'
+    many: false
+    required: false
+    target: deploymentEnvironment
+    title: Runs in environment
+schema:
+  properties:
+    resourceType:
+      description: Resource type of this Project Resource Binding. Synced from the provider/integration or set by a governed
+        Port workflow; treat as observed state, recheck before acting.
+      title: Resource type
+      type: string
+    status:
+      description: Status of this Project Resource Binding. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      title: Status
+      type: string
+  required: []
+title: Project Resource Binding
+updatedAt: '2026-12-29T19:24:27.284Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

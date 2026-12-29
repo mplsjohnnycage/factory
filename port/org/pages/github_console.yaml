@@ -1,0 +1,334 @@
+after: linear_console
+description: 'Mirror GitHub: repos, PRs, Actions runs. PR first, checks green, merge.'
+icon: Apps
+identifier: github_console
+layout:
+- columns:
+  - id: bb97dacc-5a03-4d03-b952-e24e94bbfee6
+    size: 12
+  height: 400
+- columns:
+  - id: c66cb958-3056-4574-b4d2-497da7775f38
+    size: 3
+  - id: e28e4c83-c951-4412-bf63-89ffbb007602
+    size: 3
+  - id: 4c2ef730-2b53-4f0e-b18b-a0298e1506cd
+    size: 3
+  - id: c39db4f5-3182-448b-a2ec-d76b96543ca6
+    size: 3
+  height: 400
+- columns:
+  - id: ceacf9f2-0215-47a0-beff-4f0f91e6bfef
+    size: 6
+  - id: 24c84086-e9fa-4280-b63f-78ac87f620c7
+    size: 6
+  height: 500
+- columns:
+  - id: 7199cacc-eb66-4870-ac8d-e144d4116313
+    size: 12
+  height: 600
+- columns:
+  - id: 53e1487a-b22e-4f0b-838d-7befc2aea618
+    size: 12
+  height: 600
+- columns:
+  - id: 56d879fe-72d6-4243-8629-afe559bcb7bb
+    size: 6
+  - id: 2275adab-b7d3-47c5-a31e-51a47c699edf
+    size: 6
+  height: 500
+- columns:
+  - id: 53b6cf28-52fd-4fc5-8d3a-6a5ee86dc2de
+    size: 6
+  - id: bc0e15d1-377f-4e1d-93c7-9a8aca45c4b9
+    size: 6
+  height: 500
+- columns:
+  - id: 8a1b0670-1886-44e4-bd76-4c96de13eb43
+    size: 12
+  height: 500
+protected: false
+sidebar: catalog
+tabs: []
+title: GitHub Console
+type: dashboard
+visibility: org
+widgets:
+- id: bb97dacc-5a03-4d03-b952-e24e94bbfee6
+  markdown: '## GitHub — makeithappenentllc
+
+    **Repositories · Pull requests · Actions workflows · Actions runs**
+
+
+    Mirror of GitHub org view, Ocean-synced. Rule: branch → PR → CI/Vercel checks green → agent reviewer approval → merge.
+    No direct pushes to main.
+
+
+    Relations: `githubPullRequest → repository · creator/reviewers` · `githubWorkflowRun → workflow · repository · pullRequests`
+    · `vercelProject → repository` · `deliveryProject → repositories`'
+  source: custom
+  title: GitHub
+  type: markdown
+- blueprint: githubRepository
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: githubRepository
+  func: count
+  id: c66cb958-3056-4574-b4d2-497da7775f38
+  segmentTableViewConfig:
+    githubRepository:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Repositories
+  type: entities-number-chart
+  unit: none
+- blueprint: githubPullRequest
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: githubPullRequest
+  func: count
+  id: e28e4c83-c951-4412-bf63-89ffbb007602
+  segmentTableViewConfig:
+    githubPullRequest:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Pull requests
+  type: entities-number-chart
+  unit: none
+- blueprint: githubWorkflow
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: githubWorkflow
+  func: count
+  id: 4c2ef730-2b53-4f0e-b18b-a0298e1506cd
+  segmentTableViewConfig:
+    githubWorkflow:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Actions workflows
+  type: entities-number-chart
+  unit: none
+- blueprint: githubWorkflowRun
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: githubWorkflowRun
+  func: count
+  id: c39db4f5-3182-448b-a2ec-d76b96543ca6
+  segmentTableViewConfig:
+    githubWorkflowRun:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Actions runs
+  type: entities-number-chart
+  unit: none
+- blueprint: githubPullRequest
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: githubPullRequest
+  id: ceacf9f2-0215-47a0-beff-4f0f91e6bfef
+  property: property#status
+  segmentTableViewConfig:
+    githubPullRequest:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: PRs by status
+  type: entities-pie-chart
+- blueprint: githubWorkflowRun
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: githubWorkflowRun
+  id: 24c84086-e9fa-4280-b63f-78ac87f620c7
+  property: property#conclusion
+  segmentTableViewConfig:
+    githubWorkflowRun:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Runs by conclusion
+  type: entities-pie-chart
+- blueprint: githubRepository
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: githubRepository
+  description: Default branch, visibility, language, last push
+  displayMode: widget
+  id: 7199cacc-eb66-4870-ac8d-e144d4116313
+  title: Repositories
+  type: table-entities-explorer
+- blueprint: githubPullRequest
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: githubPullRequest
+  description: Status, draft, review decision, cycle/lead time
+  displayMode: widget
+  id: 53e1487a-b22e-4f0b-838d-7befc2aea618
+  title: Pull requests
+  type: table-entities-explorer
+- blueprint: githubWorkflow
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: githubWorkflow
+  description: Path, status, last triggered
+  displayMode: widget
+  id: 56d879fe-72d6-4243-8629-afe559bcb7bb
+  title: Actions workflows
+  type: table-entities-explorer
+- blueprint: githubWorkflowRun
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: githubWorkflowRun
+  description: Conclusion, branch, run number, actor
+  displayMode: widget
+  id: 2275adab-b7d3-47c5-a31e-51a47c699edf
+  title: Actions runs
+  type: table-entities-explorer
+- description: Reads open; writes go through PR flow, not Port
+  id: 53b6cf28-52fd-4fc5-8d3a-6a5ee86dc2de
+  items:
+  - workflowIdentifier: github_list_repositories
+  - workflowIdentifier: github_list_pull_requests
+  title: Read — list (Ocean catalog)
+  type: workflow-card-widget
+- id: bc0e15d1-377f-4e1d-93c7-9a8aca45c4b9
+  links:
+  - description: Port console
+    title: Vercel
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/vercel_console
+  - description: Port console
+    title: Neon
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/neon_console
+  - description: Port console
+    title: ServerOS
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/serveros_console
+  - description: Port console
+    title: Freestyle
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/freestyle_console
+  - description: Port console
+    title: Linear
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/linear_console
+  - description: Port console
+    title: Factory
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/factory_console
+  title: Consoles
+  type: links-widget
+- blueprint: deliveryProject
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: deliveryProject
+  description: repositories → githubRepository · hostingProjects · linearProjects
+  displayMode: widget
+  id: 8a1b0670-1886-44e4-bd76-4c96de13eb43
+  title: Delivery projects (relations)
+  type: table-entities-explorer

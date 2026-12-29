@@ -1,0 +1,116 @@
+blueprint: service
+createdAt: '2026-12-22T14:40:49.697Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+id: production_readiness
+identifier: production_readiness
+levels:
+- color: paleBlue
+  title: Basic
+- color: bronze
+  title: Bronze
+- color: silver
+  title: Silver
+- color: gold
+  title: Gold
+rules:
+- identifier: github_has_criticality
+  level: Silver
+  query:
+    combinator: and
+    conditions:
+    - operator: isNotEmpty
+      property: criticality
+  title: Has criticality defined
+- identifier: github_active_repo_30d
+  level: Silver
+  query:
+    combinator: and
+    conditions:
+    - operator: <
+      property: github_days_since_last_push
+      value: 30
+  title: Active repo (pushed in last 30 days)
+- identifier: github_active_repo_7d
+  level: Gold
+  query:
+    combinator: and
+    conditions:
+    - operator: <
+      property: github_days_since_last_push
+      value: 7
+  title: Active repo (pushed in last 7 days)
+- identifier: github_private_visibility
+  level: Silver
+  query:
+    combinator: and
+    conditions:
+    - operator: '='
+      property: github_visibility
+      value: private
+  title: Private repository visibility
+- description: Service must have a dedicated owning team — default team does not count
+  identifier: github_has_team
+  level: Bronze
+  query:
+    combinator: and
+    conditions:
+    - operator: isNotEmpty
+      property: $team
+    - operator: doesNotContains
+      property: $team
+      value: default-team
+    - operator: doesNotContains
+      property: $team
+      value: default_team
+  title: Has team assigned
+- identifier: github_has_codeowners
+  level: Gold
+  query:
+    combinator: and
+    conditions:
+    - operator: isNotEmpty
+      property: github_codeowners
+  title: Has CODEOWNERS
+- identifier: github_has_readme
+  level: Bronze
+  query:
+    combinator: and
+    conditions:
+    - operator: isNotEmpty
+      property: github_readme
+  title: Has README
+- identifier: github_has_url
+  level: Bronze
+  query:
+    combinator: and
+    conditions:
+    - operator: isNotEmpty
+      property: github_url
+  title: Has repository URL
+- identifier: github_has_language
+  level: Bronze
+  query:
+    combinator: and
+    conditions:
+    - operator: isNotEmpty
+      property: github_language
+  title: Has language defined
+- identifier: github_has_gitignore
+  level: Bronze
+  query:
+    combinator: and
+    conditions:
+    - operator: isNotEmpty
+      property: github_gitignore
+  title: Has .gitignore
+- identifier: github_has_pr_template
+  level: Silver
+  query:
+    combinator: and
+    conditions:
+    - operator: isNotEmpty
+      property: github_pr_template
+  title: Has PR template
+title: Production Readiness
+updatedAt: '2026-12-29T21:23:07.513Z'
+updatedBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD

@@ -1,0 +1,122 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:36:39.428Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+icon: DefaultProperty
+identifier: vercelEnvVar
+mirrorProperties: {}
+relations:
+  deploymentEnvironment:
+    description: 'Runs in environment: traverse from this Vercel Environment Variable (names only) to its deploymentEnvironment
+      to resolve ownership, placement, dependency or blast radius before acting. Single target. Optional; absence means unknown,
+      not none.'
+    many: false
+    required: false
+    target: deploymentEnvironment
+    title: Runs in environment
+  integrationConfiguration:
+    description: Traverse env var -> marketplace integration that owns/injected it; rotating means touching that integration.
+    many: false
+    required: false
+    target: vercelIntegrationConfiguration
+    title: Injected by integration
+  vercelProject:
+    description: 'Belongs to project: traverse from this Vercel Environment Variable (names only) to its vercelProject to
+      resolve ownership, placement, dependency or blast radius before acting. Single target. Optional; absence means unknown,
+      not none.'
+    many: false
+    required: false
+    target: vercelProject
+    title: Belongs to project
+schema:
+  properties:
+    configurationId:
+      description: Marketplace integration configuration that injected this var, if any (icfg_...).
+      title: Integration configuration ID
+      type: string
+    createdAtMs:
+      description: Env var creation time, epoch milliseconds.
+      title: Created (ms)
+      type: number
+    customEnvironmentIds:
+      description: Custom environment ids this var is scoped to, if any.
+      title: Custom environment IDs
+      type: array
+    gitBranch:
+      description: gitBranch of this Vercel Environment Variable (names only). Synced from the provider/integration or set
+        by a governed Port workflow; treat as observed state, recheck before acting.
+      title: gitBranch
+      type: string
+    key:
+      description: 'variable name only, never value [owner: provider]'
+      title: key
+      type: string
+    lastSyncedAt:
+      description: lastSyncedAt of this Vercel Environment Variable (names only). Synced from the provider/integration or
+        set by a governed Port workflow; treat as observed state, recheck before acting.
+      format: date-time
+      title: lastSyncedAt
+      type: string
+    providerEnvId:
+      description: 'Vercel env id [owner: provider]'
+      title: providerEnvId
+      type: string
+    syncStatus:
+      description: 'live|stale|missing; missing=tombstone, never sync-delete. Values: live, stale, missing. sync state; stale/failed
+        means catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      title: syncStatus
+      type: string
+    system:
+      description: True for Vercel system-provided variables.
+      title: System var
+      type: boolean
+    target:
+      description: 'target of this Vercel Environment Variable (names only). Synced from the provider/integration or set by
+        a governed Port workflow; treat as observed state, recheck before acting. Values: production, preview, development,
+        all, unknown. Set by provider sync or governed workflow, not free text.'
+      enum:
+      - production
+      - preview
+      - development
+      - all
+      - unknown
+      title: target
+      type: string
+    targets:
+      description: Environments this var applies to (production/preview/development/custom ids). Names/targets only; value
+        never syncs.
+      title: Targets
+      type: array
+    updatedAtMs:
+      description: Env var last-update time, epoch milliseconds.
+      title: Updated (ms)
+      type: number
+    varType:
+      description: 'varType of this Vercel Environment Variable (names only). Synced from the provider/integration or set
+        by a governed Port workflow; treat as observed state, recheck before acting. Values: plain, encrypted, system, sensitive,
+        unknown. Set by provider sync or governed workflow, not free text. Added values: secret.'
+      enum:
+      - plain
+      - encrypted
+      - system
+      - sensitive
+      - unknown
+      - secret
+      title: varType
+      type: string
+    visibility:
+      description: 'Values: config=non-secret configuration; secret=secret value (name only here); unknown=not reported.'
+      enum:
+      - config
+      - secret
+      - unknown
+      title: Visibility
+      type: string
+  required: []
+title: Vercel Environment Variable (names only)
+updatedAt: '2026-12-29T20:53:53.312Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

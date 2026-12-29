@@ -1,0 +1,65 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T20:52:20.872Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: neonBackendService
+mirrorProperties: {}
+relations:
+  branch:
+    description: Backend service -> branch; preview branch gets isolated copy.
+    many: false
+    required: false
+    target: neonBranch
+    title: On branch
+  project:
+    description: Backend service -> Neon project (region/quota/credits).
+    many: false
+    required: false
+    target: neonProject
+    title: In project
+schema:
+  properties:
+    baseUrl:
+      description: Non-secret service base/invocation URL.
+      format: url
+      title: Base URL
+      type: string
+    detail:
+      description: Counts/names only (buckets, functions, provider). No secrets.
+      title: Detail
+      type: string
+    kind:
+      description: auth=Managed Better Auth users/sessions in neon_auth schema; realtime=websocket pub/sub, secret server-side;
+        functions=Node24 serverless + cron/storage triggers; object-storage=S3-compatible branch buckets; ai-gateway=multi-provider
+        models, prepaid credits; data-api=PostgREST REST, RLS mandatory.
+      enum:
+      - auth
+      - realtime
+      - functions
+      - object-storage
+      - ai-gateway
+      - data-api
+      title: Kind
+      type: string
+    lastSyncedAt:
+      description: Last inventory read.
+      format: date-time
+      title: Last synced
+      type: string
+    status:
+      description: enabled=on for branch; available=region supports, none deployed/enabled yet; disabled=off, can enable;
+        unavailable=region does not support (needs new project in backend region); unknown=not probed.
+      enum:
+      - enabled
+      - available
+      - disabled
+      - unavailable
+      - unknown
+      title: Status
+      type: string
+  required:
+  - kind
+  - status
+title: Neon Backend Service
+updatedAt: '2026-12-29T20:56:42.184Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

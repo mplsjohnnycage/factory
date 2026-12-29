@@ -1,0 +1,332 @@
+after: factory_console
+description: 'Mirror Linear: issues, projects, cycles, teams.'
+icon: Apps
+identifier: linear_console
+layout:
+- columns:
+  - id: 36913a78-2895-410a-9210-8827ef36e140
+    size: 12
+  height: 400
+- columns:
+  - id: 5c1186fe-8e7d-4f7c-8449-5dbf87e93f99
+    size: 3
+  - id: cc511c9f-d437-48ec-902e-37eb3e6fa988
+    size: 3
+  - id: b7195329-fe70-45e2-bb9d-13e26fb9d812
+    size: 3
+  - id: e8599315-fc7d-4c32-b7e1-70264cbfa07a
+    size: 3
+  height: 400
+- columns:
+  - id: 28a2eaa4-43a4-4188-a046-a6e22619ccc2
+    size: 6
+  - id: fc5e3e1b-6def-4513-a3b9-03ef568a8a85
+    size: 6
+  height: 500
+- columns:
+  - id: 1e2e4991-0235-4848-ac64-c8730402ed3d
+    size: 12
+  height: 600
+- columns:
+  - id: 209da42a-4f7a-43ef-8219-6469f506ae5c
+    size: 6
+  - id: 17d66c73-4103-402d-82f9-269e8463abc9
+    size: 6
+  height: 500
+- columns:
+  - id: a80539dc-bf11-4e7e-b5ae-ebe8695b7a47
+    size: 6
+  - id: f8a863f7-8e57-4ba1-899f-5e87da15f93c
+    size: 6
+  height: 500
+- columns:
+  - id: fe122f97-c0ff-4bd2-a76a-679aa69ed72d
+    size: 6
+  - id: 01e360ff-bf6e-4afd-b7c1-1efe81283ec4
+    size: 6
+  height: 500
+protected: false
+sidebar: catalog
+tabs: []
+title: Linear Console
+type: dashboard
+visibility: org
+widgets:
+- id: 36913a78-2895-410a-9210-8827ef36e140
+  markdown: '## Linear — issues, projects, cycles
+
+    **Issues · Projects · Cycles · Teams**
+
+
+    Mirror of the Linear workspace, Ocean-synced (resync completed). Delivery work is tracked here and linked to repos/deploys
+    in Port.
+
+
+    Relations: `linearIssue → team · workflowState · repository · pull_request` · `linearProject → teams · leadUser` · `deliveryProject
+    → linearProjects` · `vercelProject → linearProject`'
+  source: custom
+  title: Linear
+  type: markdown
+- blueprint: linearIssue
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: linearIssue
+  func: count
+  id: 5c1186fe-8e7d-4f7c-8449-5dbf87e93f99
+  segmentTableViewConfig:
+    linearIssue:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Issues
+  type: entities-number-chart
+  unit: none
+- blueprint: linearProject
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: linearProject
+  func: count
+  id: cc511c9f-d437-48ec-902e-37eb3e6fa988
+  segmentTableViewConfig:
+    linearProject:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Projects
+  type: entities-number-chart
+  unit: none
+- blueprint: linearCycle
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: linearCycle
+  func: count
+  id: b7195329-fe70-45e2-bb9d-13e26fb9d812
+  segmentTableViewConfig:
+    linearCycle:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Cycles
+  type: entities-number-chart
+  unit: none
+- blueprint: linearTeam
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: linearTeam
+  func: count
+  id: e8599315-fc7d-4c32-b7e1-70264cbfa07a
+  segmentTableViewConfig:
+    linearTeam:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Teams
+  type: entities-number-chart
+  unit: none
+- blueprint: linearIssue
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: linearIssue
+  id: 28a2eaa4-43a4-4188-a046-a6e22619ccc2
+  property: property#status
+  segmentTableViewConfig:
+    linearIssue:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Issues by status
+  type: entities-pie-chart
+- blueprint: linearProject
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: linearProject
+  id: fc5e3e1b-6def-4513-a3b9-03ef568a8a85
+  property: property#health
+  segmentTableViewConfig:
+    linearProject:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Projects by health
+  type: entities-pie-chart
+- blueprint: linearIssue
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: linearIssue
+  description: Status, priority, assignee, resolution
+  displayMode: widget
+  id: 1e2e4991-0235-4848-ac64-c8730402ed3d
+  title: Issues
+  type: table-entities-explorer
+- blueprint: linearProject
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: linearProject
+  description: Health, progress, target date, lead
+  displayMode: widget
+  id: 209da42a-4f7a-43ef-8219-6469f506ae5c
+  title: Projects
+  type: table-entities-explorer
+- blueprint: linearCycle
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: linearCycle
+  description: Active/future/past, progress, dates
+  displayMode: widget
+  id: 17d66c73-4103-402d-82f9-269e8463abc9
+  title: Cycles
+  type: table-entities-explorer
+- blueprint: linearTeam
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: linearTeam
+  description: Key, workspace
+  displayMode: widget
+  id: a80539dc-bf11-4e7e-b5ae-ebe8695b7a47
+  title: Teams
+  type: table-entities-explorer
+- description: Reads open
+  id: f8a863f7-8e57-4ba1-899f-5e87da15f93c
+  items:
+  - workflowIdentifier: linear_list_issues
+  - workflowIdentifier: linear_list_projects
+  title: Read — list (Ocean catalog)
+  type: workflow-card-widget
+- id: fe122f97-c0ff-4bd2-a76a-679aa69ed72d
+  links:
+  - description: Port console
+    title: Vercel
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/vercel_console
+  - description: Port console
+    title: Neon
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/neon_console
+  - description: Port console
+    title: ServerOS
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/serveros_console
+  - description: Port console
+    title: Freestyle
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/freestyle_console
+  - description: Port console
+    title: GitHub
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/github_console
+  - description: Port console
+    title: Factory
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/factory_console
+  title: Consoles
+  type: links-widget
+- blueprint: deliveryProject
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: deliveryProject
+  description: linearProjects → linearProject · repositories · hostingProjects
+  displayMode: widget
+  id: 01e360ff-bf6e-4afd-b7c1-1efe81283ec4
+  title: Delivery projects (relations)
+  type: table-entities-explorer

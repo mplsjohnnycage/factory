@@ -1,0 +1,30 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:38:25.461Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: projectDeployment
+mirrorProperties: {}
+relations:
+  deploymentEnvironment:
+    description: 'Runs in environment: traverse from this Project Deployment to its deploymentEnvironment to resolve ownership,
+      placement, dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: deploymentEnvironment
+    title: Runs in environment
+schema:
+  properties:
+    status:
+      description: Status of this Project Deployment. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: Status
+      type: string
+    url:
+      description: URL of this Project Deployment. Navigable link to the external resource/dashboard; open it to verify live
+        state.
+      title: URL
+      type: string
+  required: []
+title: Project Deployment
+updatedAt: '2026-12-29T19:24:23.758Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

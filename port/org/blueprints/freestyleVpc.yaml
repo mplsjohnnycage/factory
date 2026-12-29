@@ -1,0 +1,62 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-29T18:35:39.217Z'
+createdBy: user_WoDXLqoJZfRpqTyj
+identifier: freestyleVpc
+mirrorProperties: {}
+relations:
+  provider:
+    description: 'Provided by: traverse from this Freestyle VPC to its sandboxProvider to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Required relation. '
+    many: false
+    required: true
+    target: sandboxProvider
+    title: Provided by
+schema:
+  properties:
+    cidr:
+      description: IPv4 CIDR ('' if none) of this Freestyle VPC. Synced from the provider/integration or set by a governed
+        Port workflow; treat as observed state, recheck before acting.
+      title: IPv4 CIDR ('' if none)
+      type: string
+    cidrV6:
+      description: IPv6 CIDR of this Freestyle VPC. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      title: IPv6 CIDR
+      type: string
+    lastSyncedAt:
+      description: Last sync of this Freestyle VPC. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Last sync
+      type: string
+    providerVpcId:
+      description: VPC id (vpc-<uuid>) of this Freestyle VPC. External provider identifier, copied exactly from the provider;
+        not a Port entity relation.
+      title: VPC id (vpc-<uuid>)
+      type: string
+    slug:
+      description: Slug ('' if none) of this Freestyle VPC. Synced from the provider/integration or set by a governed Port
+        workflow; treat as observed state, recheck before acting.
+      title: Slug ('' if none)
+      type: string
+    syncStatus:
+      description: 'Sync status of this Freestyle VPC. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: live, stale, missing, held. sync state; stale/failed means
+        catalog data may not match the provider; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - live
+      - stale
+      - missing
+      - held
+      title: Sync status
+      type: string
+  required:
+  - providerVpcId
+  - slug
+  - cidrV6
+  - lastSyncedAt
+  - syncStatus
+title: Freestyle VPC
+updatedAt: '2026-12-29T19:22:45.238Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

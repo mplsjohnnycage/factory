@@ -1,0 +1,365 @@
+after: github_console
+description: 'Mirror Freestyle dashboard: VMs, snapshots, domains, VPCs. Host-management only for ServerOS.'
+icon: Apps
+identifier: freestyle_console
+layout:
+- columns:
+  - id: 01dfdd4a-fd00-41bc-95ec-f51bd6c1f5f7
+    size: 12
+  height: 400
+- columns:
+  - id: 3e4a2321-f44f-494a-b138-b27e560f8076
+    size: 3
+  - id: 63246c3e-f266-40d2-9e44-299b867ea4b2
+    size: 3
+  - id: a42a832e-6a24-4420-a6ab-9f181a912b78
+    size: 3
+  - id: d9d2ec97-2045-436e-80fb-0b81782a73d8
+    size: 3
+  height: 400
+- columns:
+  - id: a8015cf4-17bb-4513-8c9e-16a6fd887f0a
+    size: 6
+  - id: 829b9ce8-d985-46eb-920f-4a696375c67d
+    size: 6
+  height: 500
+- columns:
+  - id: 0fd0f2fa-84b4-47e0-8751-c604511b8c65
+    size: 12
+  height: 600
+- columns:
+  - id: dc8f4f5a-c252-456f-a757-384cf407bfc4
+    size: 6
+  - id: 2cf8da5b-8d78-4112-a8fc-984ffbe41486
+    size: 6
+  height: 500
+- columns:
+  - id: 1851dff0-e98a-4076-a37d-2b4573a72f38
+    size: 6
+  - id: 1780cd90-3e46-4671-8dbb-ee02a5225318
+    size: 6
+  height: 500
+- columns:
+  - id: 8fbaa33a-1ee7-42a0-82ea-75469f38b734
+    size: 6
+  - id: df6152bc-dbd9-4e75-af9f-f70a76ca02a0
+    size: 6
+  height: 500
+- columns:
+  - id: beff947e-5b63-4e5a-9f1a-a1912f102355
+    size: 6
+  - id: be72d028-4ff3-4b86-84c3-0b1e1ce7427c
+    size: 6
+  height: 500
+protected: false
+sidebar: catalog
+tabs: []
+title: Freestyle Console
+type: dashboard
+visibility: org
+widgets:
+- id: 01dfdd4a-fd00-41bc-95ec-f51bd6c1f5f7
+  markdown: '## Freestyle — host-management only
+
+    **VMs · Snapshots · VPCs · Identities · Domains/TLS · Firewall**
+
+
+    VMs host the ServerOS panel + node only — never general execution. Pause by default; allowance rationed; panel VM auto-delete
+    risk ~Jan 27, 2027. Resume/pause/snapshot/fork/delete are approval-gated (delete/fork/resize = spend/destructive).
+
+
+    Relations: `freestyleVm → hostsExecutionNode (ServerOS) · panelManages · vpc · sourceSnapshot` · `freestyleIdentity →
+    grantedVms`'
+  source: custom
+  title: Freestyle
+  type: markdown
+- blueprint: freestyleVm
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: freestyleVm
+  func: count
+  id: 3e4a2321-f44f-494a-b138-b27e560f8076
+  segmentTableViewConfig:
+    freestyleVm:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: VMs
+  type: entities-number-chart
+  unit: none
+- blueprint: freestyleSnapshot
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: freestyleSnapshot
+  func: count
+  id: 63246c3e-f266-40d2-9e44-299b867ea4b2
+  segmentTableViewConfig:
+    freestyleSnapshot:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Snapshots
+  type: entities-number-chart
+  unit: none
+- blueprint: freestyleVpc
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: freestyleVpc
+  func: count
+  id: a42a832e-6a24-4420-a6ab-9f181a912b78
+  segmentTableViewConfig:
+    freestyleVpc:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: VPCs
+  type: entities-number-chart
+  unit: none
+- blueprint: freestyleIdentity
+  calculationBy: entities
+  chartType: countEntities
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: freestyleIdentity
+  func: count
+  id: d9d2ec97-2045-436e-80fb-0b81782a73d8
+  segmentTableViewConfig:
+    freestyleIdentity:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: Identities
+  type: entities-number-chart
+  unit: none
+- blueprint: freestyleVm
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: freestyleVm
+  id: a8015cf4-17bb-4513-8c9e-16a6fd887f0a
+  property: property#state
+  segmentTableViewConfig:
+    freestyleVm:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: VMs by state
+  type: entities-pie-chart
+- blueprint: freestyleVm
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: freestyleVm
+  id: 829b9ce8-d985-46eb-920f-4a696375c67d
+  property: property#role
+  segmentTableViewConfig:
+    freestyleVm:
+      filterSettings:
+        filterBy:
+          combinator: and
+          rules: []
+      groupSettings:
+        groupBy: []
+      propertiesSettings:
+        hidden:
+        - $identifier
+        - $createdAt
+        - $updatedAt
+        order: []
+      sortSettings:
+        sortBy: []
+  title: VMs by role
+  type: entities-pie-chart
+- blueprint: freestyleVm
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: freestyleVm
+  description: State, role, CPU/memory/storage, run-seconds, TTL
+  displayMode: widget
+  id: 0fd0f2fa-84b4-47e0-8751-c604511b8c65
+  title: VMs
+  type: table-entities-explorer
+- blueprint: freestyleSnapshot
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: freestyleSnapshot
+  description: Source VM, public, ration class
+  displayMode: widget
+  id: dc8f4f5a-c252-456f-a757-384cf407bfc4
+  title: Snapshots
+  type: table-entities-explorer
+- blueprint: freestyleVpc
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: freestyleVpc
+  description: CIDR v4/v6
+  displayMode: widget
+  id: 2cf8da5b-8d78-4112-a8fc-984ffbe41486
+  title: VPCs
+  type: table-entities-explorer
+- blueprint: freestyleIdentity
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: freestyleIdentity
+  description: Grants / tokens (counts only)
+  displayMode: widget
+  id: 1851dff0-e98a-4076-a37d-2b4573a72f38
+  title: Identities
+  type: table-entities-explorer
+- blueprint: freestyleTlsRule
+  dataset:
+    combinator: and
+    rules:
+    - operator: '='
+      property: $blueprint
+      value: freestyleTlsRule
+  description: Domain TLS posture
+  displayMode: widget
+  id: 1780cd90-3e46-4671-8dbb-ee02a5225318
+  title: TLS rules
+  type: table-entities-explorer
+- description: Reads open
+  id: 8fbaa33a-1ee7-42a0-82ea-75469f38b734
+  items:
+  - workflowIdentifier: freestyle_list_vms
+  - workflowIdentifier: freestyle_get_vm
+  - workflowIdentifier: freestyle_list_snapshots
+  - workflowIdentifier: freestyle_list_vpcs
+  - workflowIdentifier: freestyle_list_identities
+  - workflowIdentifier: freestyle_list_domains
+  - workflowIdentifier: freestyle_list_certificates
+  - workflowIdentifier: freestyle_list_firewall_rules
+  - workflowIdentifier: freestyle_list_tls_rules
+  title: Read — list / inspect
+  type: workflow-card-widget
+- description: Allowance rationed — pause when done
+  id: df6152bc-dbd9-4e75-af9f-f70a76ca02a0
+  items:
+  - workflowIdentifier: freestyle_pause_vm
+  - workflowIdentifier: freestyle_resume_vm
+  - workflowIdentifier: freestyle_snapshot_vm
+  - workflowIdentifier: freestyle_update_vm
+  title: Write — pause / resume / snapshot (gated)
+  type: workflow-card-widget
+- description: Never dispatch without explicit approval
+  id: beff947e-5b63-4e5a-9f1a-a1912f102355
+  items:
+  - workflowIdentifier: freestyle_create_vm
+  - workflowIdentifier: freestyle_fork_vm
+  - workflowIdentifier: freestyle_resize_vm
+  - workflowIdentifier: freestyle_delete_vm
+  - workflowIdentifier: freestyle_delete_snapshot
+  - workflowIdentifier: freestyle_kill_switch
+  title: Write — destructive / spend (typed-name gated)
+  type: workflow-card-widget
+- id: be72d028-4ff3-4b86-84c3-0b1e1ce7427c
+  links:
+  - description: Port console
+    title: Vercel
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/vercel_console
+  - description: Port console
+    title: Neon
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/neon_console
+  - description: Port console
+    title: ServerOS
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/serveros_console
+  - description: Port console
+    title: GitHub
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/github_console
+  - description: Port console
+    title: Linear
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/linear_console
+  - description: Port console
+    title: Factory
+    url: https://app.getport.io/org_gorbjlcdS2vByAui/factory_console
+  title: Consoles
+  type: links-widget

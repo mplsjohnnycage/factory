@@ -1,0 +1,50 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:43:24.281Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+description: A Linear team
+icon: Linear
+identifier: linearTeam
+mirrorProperties: {}
+relations:
+  members:
+    description: Users who are members of this team
+    many: true
+    required: false
+    target: linearUser
+    title: Member
+  parentTeam:
+    description: The parent team in Linear's team hierarchy
+    many: false
+    required: false
+    target: linearTeam
+    title: Belongs to team
+  subTeams:
+    description: Sub-teams nested under this team
+    many: true
+    required: false
+    target: linearTeam
+    title: Belongs to team
+schema:
+  properties:
+    description:
+      description: Team description
+      title: Description
+      type: string
+    key:
+      description: The Linear team key (e.g. GET, POR)
+      title: Team key
+      type: string
+    url:
+      description: URL to the team in Linear
+      format: url
+      title: Team URL
+      type: string
+    workspaceName:
+      description: The name of the workspace this team belongs to
+      title: Workspace Name
+      type: string
+  required: []
+title: Linear Team
+updatedAt: '2026-12-29T19:23:54.503Z'
+updatedBy: user_WoDXLqoJZfRpqTyj

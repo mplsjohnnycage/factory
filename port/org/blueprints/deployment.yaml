@@ -1,0 +1,83 @@
+aggregationProperties: {}
+calculationProperties: {}
+createdAt: '2026-12-22T14:38:37.511Z'
+createdBy: Gx91NWaZMYQpDH0g32cWmUb6mqJSYsBD
+description: A production deployment created from a merged PR to the default branch
+icon: Deployment
+identifier: deployment
+mirrorProperties:
+  github_lead_time_hours:
+    path: github_pull_request.cycle_time_hours
+    title: Lead Time for Changes (Hours)
+  github_repo_id:
+    path: github_pull_request.repository.$identifier
+    title: GitHub Repository ID
+relations:
+  deploymentEnvironment:
+    description: 'Runs in environment: traverse from this Deployment to its deploymentEnvironment to resolve ownership, placement,
+      dependency or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: deploymentEnvironment
+    title: Runs in environment
+  github_pull_request:
+    description: 'Pull Request: traverse from this Deployment to its githubPullRequest to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: githubPullRequest
+    title: Pull Request
+  service:
+    description: 'Depends on service: traverse from this Deployment to its service to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: service
+    title: Depends on service
+  vercelDeployment:
+    description: 'Deployed as: traverse from this Deployment to its projectDeployment to resolve ownership, placement, dependency
+      or blast radius before acting. Single target. Optional; absence means unknown, not none.'
+    many: false
+    required: false
+    target: projectDeployment
+    title: Deployed as
+schema:
+  properties:
+    createdAt:
+      description: Deployment Time of this Deployment. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting.
+      format: date-time
+      title: Deployment Time
+      type: string
+    deploymentStatus:
+      description: 'Deployment Status of this Deployment. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: Success, Failure, Pending. current state; agents must check
+        it before acting and never assume a stale value is live; Set by provider sync or governed workflow, not free text.'
+      enum:
+      - Success
+      - Failure
+      - Pending
+      enumColors:
+        Failure: red
+        Pending: yellow
+        Success: green
+      title: Deployment Status
+      type: string
+    environment:
+      description: 'Environment of this Deployment. Synced from the provider/integration or set by a governed Port workflow;
+        treat as observed state, recheck before acting. Values: Production, Staging, Development. Set by provider sync or
+        governed workflow, not free text.'
+      enum:
+      - Production
+      - Staging
+      - Development
+      enumColors:
+        Development: blue
+        Production: green
+        Staging: yellow
+      title: Environment
+      type: string
+  required: []
+title: Deployment
+updatedAt: '2026-12-29T19:21:54.593Z'
+updatedBy: user_WoDXLqoJZfRpqTyj
