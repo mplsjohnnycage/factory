@@ -1,0 +1,287 @@
+count: 1
+provider: idea
+workflows:
+- allowAnyoneToViewRuns: true
+  category: AI
+  connections:
+  - description: null
+    sourceIdentifier: trigger
+    targetIdentifier: extract_context_with_ai
+  - description: null
+    sourceIdentifier: extract_context_with_ai
+    targetIdentifier: has_ai_context
+  - description: null
+    sourceIdentifier: has_ai_context
+    sourceOutletIdentifier: 'yes'
+    targetIdentifier: create_github_issue
+  - description: null
+    fallback: true
+    sourceIdentifier: has_ai_context
+    targetIdentifier: comment_on_linear_failure
+  - description: null
+    sourceIdentifier: create_github_issue
+    targetIdentifier: comment_on_linear
+  - description: null
+    sourceIdentifier: comment_on_linear
+    targetIdentifier: mark_sent_to_agent
+  - description: null
+    sourceIdentifier: mark_sent_to_agent
+    targetIdentifier: success_summary
+  - description: null
+    sourceIdentifier: comment_on_linear_failure
+    targetIdentifier: mark_needs_attention
+  createdAt: '2026-12-22T14:45:25.107Z'
+  createdBy: user_WoDXLqoJZfRpqTyj
+  description: 'Turn a Linear ticket into a context-rich GitHub issue for a coding agent: Port AI enriches the ticket from
+    the catalog, a GitHub issue is opened, and the link is posted back to Linear.'
+  icon: AI
+  identifier: idea_to_production
+  nodes:
+  - config:
+      contexts:
+      - 'on': ENTITY
+        userInput: issue
+      - 'on': SELF_SERVICE_HUB
+        visible: true
+      executeActionButtonText: Send to agent
+      permissions:
+        roles:
+        - Member
+      published: true
+      type: SELF_SERVE_TRIGGER
+      userInputs:
+        order:
+        - issue
+        - repository
+        - github_org
+        properties:
+          github_org:
+            default: Make-It-Happen-Ent-LLC
+            description: Owner of the repository.
+            title: GitHub organization
+            type: string
+          issue:
+            blueprint: linearIssue
+            description: The ticket the coding agent should resolve.
+            format: entity
+            title: Linear ticket
+            type: string
+          repository:
+            blueprint: githubRepository
+            description: The GitHub repository where the issue is created.
+            format: entity
+            title: Repository
+            type: string
+        required:
+        - issue
+        - repository
+        - github_org
+    description: null
+    icon: null
+    identifier: trigger
+    links: []
+    testOutputs: null
+    title: null
+    uid: wfn_wa99qGGnrSqhKFMj
+    variables: {}
+    verbose: false
+  - config:
+      outputSchema:
+        properties:
+          body:
+            type: string
+          title:
+            type: string
+        required:
+        - title
+        - body
+        type: object
+      systemPrompt: You extract contextual information from the Port catalog and prepare coding-agent-ready GitHub issues.
+        You must return ONLY a valid JSON object and nothing else.
+      timeoutMinutes: 1440
+      tools:
+      - ^(list|get|search|load|describe)_.*
+      type: AI
+      userPrompt: 'A Linear ticket must be resolved by a coding agent.
+
+
+        Ticket identifier in Port (blueprint linearIssue): {{ .outputs.trigger.issue }}
+
+        Target repository identifier in Port (blueprint githubRepository): {{ .outputs.trigger.repository }}
+
+
+        Your task:
+
+        1. Use the Port catalog tools to read the linearIssue entity above (title, status, priority, url, team, labels, assignee)
+        and the githubRepository entity above. Always read the blueprint first, then fetch ALL available properties of each
+        entity.
+
+        2. Extract ONLY context that actually exists and is directly related via Port relationships: repository description,
+        language, default branch, README summary, CODEOWNERS / owning teams, and aggregated delivery signals (open pull requests,
+        stale pull requests, recent workflow failure rate). Aggregate, do not list. Do not include categories with no data.
+
+        3. Prepare a GitHub issue:
+
+        - title: starts with the ticket identifier in this exact format: {{ .outputs.trigger.issue }} - <what needs to be
+        done>
+
+        - body: developer-friendly summary of the ticket, the ticket URL, concise Port context (ownership, repository health,
+        conventions from the README / PR template), clear acceptance criteria, and a closing instruction that the pull request
+        title must start with {{ .outputs.trigger.issue }}. Do not invent facts.
+
+
+        Return ONLY a valid JSON object with this exact shape and nothing else:
+
+        {"title":"<title>","body":"<body>"}'
+    description: Enriches the Linear ticket with context from the Port catalog and drafts the GitHub issue.
+    icon: AI
+    identifier: extract_context_with_ai
+    links: []
+    testOutputs: null
+    title: Extract context with Port AI
+    uid: wfn_R7sEotx5ua6MY5tj
+    variables: {}
+    verbose: false
+  - config:
+      outlets:
+      - expression: .outputs.extract_context_with_ai.response != null
+        identifier: 'yes'
+        title: AI context available
+      timeoutMinutes: 60
+      type: CONDITION
+    description: Continues only when the AI step returned a usable issue draft.
+    icon: null
+    identifier: has_ai_context
+    links: []
+    testOutputs: null
+    title: Has AI response
+    uid: wfn_xzM37rdu6OZK3nks
+    variables: {}
+    verbose: false
+  - config:
+      installationId: github-ocean
+      integrationActionExecutionProperties:
+        body: '{{ .outputs.extract_context_with_ai.response | fromjson | .body }}'
+        labels:
+        - auto_assign
+        - idea-to-production
+        org: '{{ .outputs.trigger.github_org }}'
+        repo: '{{ .outputs.trigger.repository }}'
+        title: '{{ .outputs.extract_context_with_ai.response | fromjson | .title }}'
+      integrationInvocationType: create_issue
+      integrationProvider: github-ocean
+      onFailure: terminate
+      type: INTEGRATION_ACTION
+    description: Opens the enriched issue in the selected repository. The auto_assign label hands it to the coding agent.
+    icon: Github
+    identifier: create_github_issue
+    links: []
+    testOutputs: null
+    title: Create GitHub issue
+    uid: wfn_PgJXmEOrJvTOtlZO
+    variables: {}
+    verbose: false
+  - config:
+      installationId: linear
+      integrationActionExecutionProperties:
+        body: ✅ A context-rich GitHub issue was created for this ticket in https://github.com/{{ .outputs.trigger.github_org
+          }}/{{ .outputs.trigger.repository }}/issues and handed to the coding agent. Started by {{ .workflowRun.trigger.by.email
+          }} via Port.
+        issueId: '{{ .outputs.trigger.issue }}'
+      integrationInvocationType: add_issue_comment
+      integrationProvider: linear
+      onFailure: continue
+      type: INTEGRATION_ACTION
+    description: Links the GitHub work back to the original ticket for traceability.
+    icon: Linear
+    identifier: comment_on_linear
+    links: []
+    testOutputs: null
+    title: Comment on Linear ticket
+    uid: wfn_WE8AZkKZV5opjb9x
+    variables: {}
+    verbose: false
+  - config:
+      blueprintIdentifier: linearIssue
+      mapping:
+        identifier: '{{ .outputs.trigger.issue }}'
+        properties:
+          resolution_status: Sent to coding agent
+        relations:
+          repository: '{{ .outputs.trigger.repository }}'
+      onFailure: continue
+      timeoutMinutes: 60
+      type: UPSERT_ENTITY
+    description: Records the hand-off on the Linear issue entity in Port.
+    icon: null
+    identifier: mark_sent_to_agent
+    links: []
+    testOutputs: null
+    title: Mark ticket as sent to agent
+    uid: wfn_3iAPm5LYKBW2f6El
+    variables: {}
+    verbose: false
+  - config:
+      onFailure: continue
+      summary: '### Idea to Production
+
+
+        Ticket **{{ .outputs.trigger.issue }}** was enriched with Port catalog context and a GitHub issue was opened in **{{
+        .outputs.trigger.github_org }}/{{ .outputs.trigger.repository }}** with the `auto_assign` label.
+
+
+        [Open the repository issues](https://github.com/{{ .outputs.trigger.github_org }}/{{ .outputs.trigger.repository }}/issues)'
+      timeoutMinutes: 60
+      type: SUMMARY
+    description: null
+    icon: null
+    identifier: success_summary
+    links: []
+    testOutputs: null
+    title: Run summary
+    uid: wfn_iE2LJhsDGO54f0nG
+    variables: {}
+    verbose: false
+  - config:
+      installationId: linear
+      integrationActionExecutionProperties:
+        body: ⚠️ Automated GitHub issue creation was skipped because Port AI could not enrich this ticket. You can retry the
+          Idea to Production workflow from Port, or create the GitHub issue manually.
+        issueId: '{{ .outputs.trigger.issue }}'
+      integrationInvocationType: add_issue_comment
+      integrationProvider: linear
+      onFailure: continue
+      type: INTEGRATION_ACTION
+    description: Explains that issue creation was skipped because context enrichment failed.
+    icon: Linear
+    identifier: comment_on_linear_failure
+    links: []
+    testOutputs: null
+    title: Comment on Linear — AI context failed
+    uid: wfn_Jgqy2gevOe5jyGzC
+    variables: {}
+    verbose: false
+  - config:
+      blueprintIdentifier: linearIssue
+      mapping:
+        identifier: '{{ .outputs.trigger.issue }}'
+        properties:
+          resolution_status: Needs attention
+      onFailure: continue
+      timeoutMinutes: 60
+      type: UPSERT_ENTITY
+    description: null
+    icon: null
+    identifier: mark_needs_attention
+    links: []
+    testOutputs: null
+    title: Mark ticket as needs attention
+    uid: wfn_eLvOllRigYkMGE3Z
+    variables: {}
+    verbose: false
+  orgId: org_gorbjlcdS2vByAui
+  title: Idea to Production with AI
+  uid: wf_YWQPItnEX9ViH06V
+  updatedAt: '2026-12-22T14:45:25.107Z'
+  updatedBy: user_WoDXLqoJZfRpqTyj
+  workflowVersionIdentifier: wfv_lB4vWM2VyfbtvAWb
