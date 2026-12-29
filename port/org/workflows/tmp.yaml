@@ -1,0 +1,66 @@
+count: 1
+provider: tmp
+workflows:
+- allowAnyoneToViewRuns: false
+  category: null
+  connections:
+  - description: null
+    sourceIdentifier: trigger
+    targetIdentifier: dispatch
+  createdAt: '2026-12-29T20:29:05.663Z'
+  createdBy: user_WoDXLqoJZfRpqTyj
+  identifier: tmp_neon_secret_names
+  nodes:
+  - config:
+      contexts:
+      - 'on': ENTITY
+        userInput: entity
+      permissions: {}
+      published: true
+      type: SELF_SERVE_TRIGGER
+      userInputs:
+        order:
+        - entity
+        properties:
+          entity:
+            blueprint: databaseProvider
+            format: entity
+            title: entity
+            type: string
+        required:
+        - entity
+      variant: DEFAULT
+    description: null
+    icon: null
+    identifier: trigger
+    links: []
+    testOutputs: null
+    title: tmp
+    uid: wfn_Sf27wOiEuM9GedTq
+    variables: {}
+    verbose: false
+  - config:
+      agent: false
+      headers:
+        Content-Type: application/json
+      method: GET
+      onFailure: terminate
+      onTimeout: fail
+      synchronized: true
+      type: WEBHOOK
+      url: https://api.port.io/v1/organization/secrets
+    description: null
+    icon: null
+    identifier: dispatch
+    links: []
+    testOutputs: null
+    title: Dispatch
+    uid: wfn_RVzyxcZzZb69bHnb
+    variables: {}
+    verbose: false
+  orgId: org_gorbjlcdS2vByAui
+  title: tmp neon secret names
+  uid: wf_VydPbGB7hmEUz8sR
+  updatedAt: '2026-12-29T20:29:05.663Z'
+  updatedBy: user_WoDXLqoJZfRpqTyj
+  workflowVersionIdentifier: wfv_uyfIcD8k08dGVSiT
